@@ -1,0 +1,111 @@
+import torch.nn as nn
+
+from modules.clip_backbone import CLIPBackbone
+from modules.semantic_aggregator import SharedSemanticQueryAggregator
+
+class SemanticUnitEncoder(nn.Module):
+    """
+    发送端/语义编码器：
+    CLIP hidden states -> fixed number of semantic units.
+
+    注意：
+    这里不接 retrieval head。
+    """
+
+    def __init__(
+        self,
+        clip_model_path: str,
+        num_units: int = 8,
+        num_heads: int = 8,
+        aggregator_layers: int = 1,
+        dropout: float = 0.1,
+        freeze_clip: bool = True,
+        use_cls_in_tokens: bool = False,
+    ):
+        super().__init__()
+
+        self.clip_backbone = CLIPBackbone(
+            clip_model_path=clip_model_path,
+            freeze_clip=freeze_clip,
+        )
+
+        self.proj_dim = self.clip_backbone.proj_dim
+        self.vision_hidden_dim = self.clip_backbone.vision_hidden_dim
+        self.text_hidden_dim = self.clip_backbone.text_hidden_dim
+
+        self.use_cls_in_tokens = use_cls_in_tokens
+
+        self.vision_token_proj = nn.Sequential(
+            nn.LayerNorm(self.vision_hidden_dim),
+            nn.Linear(self.vision_hidden_dim, self.proj_dim),
+        )
+
+        self.text_token_proj = nn.Sequential(
+            nn.LayerNorm(self.text_hidden_dim),
+            nn.Linear(self.text_hidden_dim, self.proj_dim),
+        )
+
+        self.shared_aggregator = SharedSemanticQueryAggregator(
+            hidden_dim=self.proj_dim,
+            num_units=num_units,
+            num_heads=num_heads,
+            dropout=dropout,
+            num_layers=aggregator_layers,
+            use_ffn=True,
+        )
+
+    @property
+    def clip(self):
+        """
+        为了兼容 evaluation 里 model.clip.xxx 的写法。
+        """
+        return self.clip_backbone.clip
+
+    def forward(
+        self,
+        input_ids,
+        pixel_values,
+        attention_mask=None,
+    ):
+        clip_out = self.clip_backbone(
+            input_ids=input_ids,
+            pixel_values=pixel_values,
+            attention_mask=attention_mask,
+        )
+
+        image_global = clip_out["image_global"]
+        text_global = clip_out["text_global"]
+
+        v_hidden_minus_2 = clip_out["vision_hidden_minus_2"]
+        t_hidden_minus_2 = clip_out["text_hidden_minus_2"]
+
+        if self.use_cls_in_tokens:
+            vision_tokens = v_hidden_minus_2
+        else:
+            vision_tokens = v_hidden_minus_2[:, 1:, :]
+
+        text_tokens = t_hidden_minus_2
+
+        vision_tokens = self.vision_token_proj(vision_tokens)
+        text_tokens = self.text_token_proj(text_tokens)
+
+        text_key_padding_mask = None
+        if attention_mask is not None:
+            text_key_padding_mask = attention_mask == 0
+
+        image_units = self.shared_aggregator(
+            tokens=vision_tokens,
+            key_padding_mask=None,
+        )
+
+        text_units = self.shared_aggregator(
+            tokens=text_tokens,
+            key_padding_mask=text_key_padding_mask,
+        )
+
+        return {
+            "image_global": image_global,
+            "text_global": text_global,
+            "image_units": image_units,
+            "text_units": text_units,
+        }
