@@ -1,0 +1,90 @@
+{
+  "checkpoint": "/home/yuhualong/SSQA/clip_semantic_unit_ckpt/epoch_5/pytorch_model.bin",
+  "device": "cuda",
+  "images_dir": "/619_public/Dataset/flickr30k/flickr30k-images",
+  "sentences_dir": "/619_public/Dataset/flickr30k/Sentences",
+  "split_file": "/619_public/Dataset/flickr30k/splits/flickr30k_custom_test_1k.txt",
+  "num_images": 1000,
+  "num_captions": 5000,
+  "ks": [
+    1,
+    5,
+    10
+  ],
+  "score_weights": {
+    "global": 0.3157201111316681,
+    "unit": 0.6842799186706543
+  },
+  "logit_scale": 23.89769744873047,
+  "semantic_unit_diagnostics": {
+    "image": {
+      "mean_pairwise_cosine": 0.7196863889694214,
+      "mean_abs_pairwise_cosine": 0.7204023003578186,
+      "max_pairwise_cosine": 0.9523115158081055,
+      "effective_rank": 2.1941137313842773,
+      "centered_mean_abs_pairwise_cosine": 0.46506404876708984,
+      "centered_max_pairwise_cosine": 0.7714366912841797,
+      "centered_effective_rank": 3.8848049640655518,
+      "centered_energy_ratio": 0.2452743947505951
+    },
+    "text": {
+      "mean_pairwise_cosine": 0.7148886919021606,
+      "mean_abs_pairwise_cosine": 0.7158142924308777,
+      "max_pairwise_cosine": 0.9596437215805054,
+      "effective_rank": 2.2042555809020996,
+      "centered_mean_abs_pairwise_cosine": 0.46657654643058777,
+      "centered_max_pairwise_cosine": 0.8328461647033691,
+      "centered_effective_rank": 3.8715522289276123,
+      "centered_energy_ratio": 0.2494724541902542
+    }
+  },
+  "assignment_diagnostics": {
+    "image": {
+      "balance": 0.12000787544250488,
+      "sharpness": 0.5969609537124634,
+      "overlap": 0.15660798323154448,
+      "unit_mass_cv": 0.25120888638496397,
+      "min_relative_unit_mass": 0.6800040640830993,
+      "max_relative_unit_mass": 1.4121658401489259,
+      "near_inactive_unit_fraction": 0.0
+    },
+    "text": {
+      "balance": 0.06311665442585945,
+      "sharpness": 0.30375920886993407,
+      "overlap": 0.027510073855519294,
+      "unit_mass_cv": 0.17160144305229186,
+      "min_relative_unit_mass": 0.7398521114349366,
+      "max_relative_unit_mass": 1.2603448616027833,
+      "near_inactive_unit_fraction": 0.0
+    }
+  },
+  "metrics": {
+    "global_only": {
+      "i2t_R@1": 63.7,
+      "i2t_R@5": 86.2,
+      "i2t_R@10": 92.4,
+      "t2i_R@1": 42.68,
+      "t2i_R@5": 68.8,
+      "t2i_R@10": 77.8,
+      "rsum": 431.58
+    },
+    "unit_only": {
+      "i2t_R@1": 66.0,
+      "i2t_R@5": 92.3,
+      "i2t_R@10": 96.4,
+      "t2i_R@1": 51.54,
+      "t2i_R@5": 83.98,
+      "t2i_R@10": 91.54,
+      "rsum": 481.76
+    },
+    "weighted": {
+      "i2t_R@1": 71.9,
+      "i2t_R@5": 94.0,
+      "i2t_R@10": 97.4,
+      "t2i_R@1": 55.44,
+      "t2i_R@5": 85.58,
+      "t2i_R@10": 92.34,
+      "rsum": 496.66
+    }
+  }
+}

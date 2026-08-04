@@ -105,10 +105,16 @@ def build_frozen_semantic_system(
         clip_model_path=clip_model_path,
         num_units=ckpt_config.get("num_units", train_cfg.num_units),
         num_heads=ckpt_config.get("num_heads", train_cfg.num_heads),
+        aggregator_type=ckpt_config.get(
+            "aggregator_type", "legacy_semantic_query"
+        ),
         aggregator_layers=ckpt_config.get("aggregator_layers", train_cfg.aggregator_layers),
         dropout=ckpt_config.get("dropout", train_cfg.dropout),
         freeze_clip=ckpt_config.get("freeze_clip", train_cfg.freeze_clip),
         use_cls_in_tokens=False,
+        aggregation_temperature=ckpt_config.get(
+            "aggregation_temperature", train_cfg.aggregation_temperature
+        ),
     ).to(device)
 
     receiver = RetrievalReceiver(

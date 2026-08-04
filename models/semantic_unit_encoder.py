@@ -1,7 +1,7 @@
 import torch.nn as nn
 
 from modules.clip_backbone import CLIPBackbone
-from modules.semantic_aggregator import SharedSemanticQueryAggregator
+from modules.semantic_aggregator import ContentDrivenSemanticSetAggregator
 
 class SemanticUnitEncoder(nn.Module):
     """
@@ -17,12 +17,20 @@ class SemanticUnitEncoder(nn.Module):
         clip_model_path: str,
         num_units: int = 8,
         num_heads: int = 8,
+        aggregator_type: str = "content_driven_set_v1",
         aggregator_layers: int = 1,
         dropout: float = 0.1,
         freeze_clip: bool = True,
         use_cls_in_tokens: bool = False,
+        aggregation_temperature: float = 0.7,
     ):
         super().__init__()
+
+        if aggregator_type != "content_driven_set_v1":
+            raise ValueError(
+                f"unsupported aggregator_type={aggregator_type!r}; "
+                "旧 semantic-query/slot checkpoint 不能用于内容驱动集合聚合器"
+            )
 
         self.clip_backbone = CLIPBackbone(
             clip_model_path=clip_model_path,
@@ -45,13 +53,14 @@ class SemanticUnitEncoder(nn.Module):
             nn.Linear(self.text_hidden_dim, self.proj_dim),
         )
 
-        self.shared_aggregator = SharedSemanticQueryAggregator(
+        self.shared_aggregator = ContentDrivenSemanticSetAggregator(
             hidden_dim=self.proj_dim,
             num_units=num_units,
             num_heads=num_heads,
             dropout=dropout,
             num_layers=aggregator_layers,
             use_ffn=True,
+            assignment_temperature=aggregation_temperature,
         )
 
     @property
@@ -93,14 +102,16 @@ class SemanticUnitEncoder(nn.Module):
         if attention_mask is not None:
             text_key_padding_mask = attention_mask == 0
 
-        image_units = self.shared_aggregator(
+        image_units, image_aggregation = self.shared_aggregator(
             tokens=vision_tokens,
             key_padding_mask=None,
+            return_details=True,
         )
 
-        text_units = self.shared_aggregator(
+        text_units, text_aggregation = self.shared_aggregator(
             tokens=text_tokens,
             key_padding_mask=text_key_padding_mask,
+            return_details=True,
         )
 
         return {
@@ -108,4 +119,7 @@ class SemanticUnitEncoder(nn.Module):
             "text_global": text_global,
             "image_units": image_units,
             "text_units": text_units,
+            "image_aggregation": image_aggregation,
+            "text_aggregation": text_aggregation,
+            "text_key_padding_mask": text_key_padding_mask,
         }

@@ -1,24 +1,137 @@
+import math
+from typing import Dict
+
 import torch
 import torch.nn.functional as F
 
 from utils.common import l2norm
 
+
 def bidirectional_contrastive_loss(logits):
-    B = logits.size(0)
-    labels = torch.arange(B, device=logits.device)
+    batch_size = logits.size(0)
+    labels = torch.arange(batch_size, device=logits.device)
 
     loss_i2t = F.cross_entropy(logits, labels)
     loss_t2i = F.cross_entropy(logits.t(), labels)
 
     return 0.5 * (loss_i2t + loss_t2i)
 
-def diversity_loss(units):
-    units = l2norm(units, dim=-1)
-    B, K, D = units.shape
 
-    gram = torch.bmm(units, units.transpose(1, 2))
+def diversity_loss(units: torch.Tensor, cosine_margin: float = 0.2) -> torch.Tensor:
+    normalized = l2norm(units, dim=-1)
+    num_units = normalized.size(1)
+    similarity = torch.bmm(normalized, normalized.transpose(1, 2))
+    off_diagonal = ~torch.eye(num_units, dtype=torch.bool, device=units.device)
+    redundant_similarity = similarity[:, off_diagonal].abs()
+    return F.relu(redundant_similarity - cosine_margin).pow(2).mean()
 
-    eye = torch.eye(K, device=units.device).unsqueeze(0)
-    loss = ((gram - eye) ** 2).mean()
 
-    return loss
+def assignment_regularization(
+    assignment: torch.Tensor,
+    key_padding_mask: torch.Tensor | None = None,
+) -> Dict[str, torch.Tensor]:
+    if assignment.dim() != 4:
+        raise ValueError("assignment must be [batch, heads, units, tokens]")
+
+    valid = torch.ones(
+        assignment.size(0),
+        1,
+        1,
+        assignment.size(-1),
+        dtype=assignment.dtype,
+        device=assignment.device,
+    )
+    if key_padding_mask is not None:
+        valid = (~key_padding_mask).to(assignment.dtype).view(
+            assignment.size(0), 1, 1, assignment.size(-1)
+        )
+
+    valid_token_count = valid.sum(dim=-1).clamp_min(1.0)
+    unit_mass = (assignment * valid).sum(dim=-1) / valid_token_count
+    relative_unit_mass = unit_mass * assignment.size(-2)
+    balance = (relative_unit_mass - 1.0).pow(2).mean()
+
+    token_entropy = -(
+        assignment.clamp_min(1e-8) * assignment.clamp_min(1e-8).log()
+    ).sum(dim=-2)
+    normalized_entropy = token_entropy / math.log(assignment.size(-2))
+    valid_per_head = valid.squeeze(-2).expand(-1, assignment.size(1), -1)
+    entropy_per_sample = (normalized_entropy * valid_per_head).sum(dim=(1, 2))
+    entropy_per_sample = entropy_per_sample / valid_per_head.sum(
+        dim=(1, 2)
+    ).clamp_min(1.0)
+    sharpness = entropy_per_sample.mean()
+
+    normalized_assignment = assignment / assignment.norm(
+        dim=-1, keepdim=True
+    ).clamp_min(1e-8)
+    overlap = torch.matmul(normalized_assignment, normalized_assignment.transpose(-1, -2))
+    off_diagonal = ~torch.eye(
+        assignment.size(-2),
+        dtype=torch.bool,
+        device=assignment.device,
+    )
+    overlap = overlap[..., off_diagonal].pow(2).mean()
+
+    mean_unit_mass = unit_mass.mean(dim=1)
+    relative_mean_unit_mass = mean_unit_mass * assignment.size(-2)
+    unit_mass_cv = mean_unit_mass.std(dim=-1) / mean_unit_mass.mean(
+        dim=-1
+    ).clamp_min(1e-8)
+
+    return {
+        "balance": balance,
+        "sharpness": sharpness,
+        "overlap": overlap,
+        "unit_mass_cv": unit_mass_cv.mean(),
+        "min_relative_unit_mass": relative_mean_unit_mass.min(
+            dim=-1
+        ).values.mean(),
+        "max_relative_unit_mass": relative_mean_unit_mass.max(
+            dim=-1
+        ).values.mean(),
+        "near_inactive_unit_fraction": (relative_mean_unit_mass < 0.1).to(
+            assignment.dtype
+        ).mean(),
+    }
+
+
+def _effective_rank(vectors: torch.Tensor) -> torch.Tensor:
+    singular_values = torch.linalg.svdvals(vectors.float())
+    spectrum = singular_values.pow(2)
+    total = spectrum.sum(dim=-1, keepdim=True)
+    probabilities = spectrum / total.clamp_min(1e-8)
+    entropy = -(probabilities * probabilities.clamp_min(1e-8).log()).sum(dim=-1)
+    rank = torch.exp(entropy)
+    return torch.where(total.squeeze(-1) > 1e-8, rank, torch.zeros_like(rank))
+
+
+def semantic_unit_statistics(units: torch.Tensor) -> Dict[str, torch.Tensor]:
+    normalized = l2norm(units, dim=-1)
+    num_units = normalized.size(1)
+    off_diagonal = ~torch.eye(num_units, dtype=torch.bool, device=units.device)
+
+    similarity = torch.bmm(normalized, normalized.transpose(1, 2))
+    pairwise = similarity[:, off_diagonal]
+    effective_rank = _effective_rank(normalized)
+
+    centered = units - units.mean(dim=1, keepdim=True)
+    centered_normalized = l2norm(centered, dim=-1)
+    centered_similarity = torch.bmm(
+        centered_normalized, centered_normalized.transpose(1, 2)
+    )
+    centered_pairwise = centered_similarity[:, off_diagonal]
+    centered_effective_rank = _effective_rank(centered_normalized)
+    centered_energy = centered.float().pow(2).sum(dim=(1, 2))
+    total_energy = units.float().pow(2).sum(dim=(1, 2)).clamp_min(1e-8)
+
+    return {
+        "mean_pairwise_cosine": pairwise.mean(),
+        "mean_abs_pairwise_cosine": pairwise.abs().mean(),
+        "max_pairwise_cosine": pairwise.max(dim=-1).values.mean(),
+        "effective_rank": effective_rank.mean(),
+        "centered_mean_abs_pairwise_cosine": centered_pairwise.abs().mean(),
+        "centered_max_pairwise_cosine": centered_pairwise.max(dim=-1).values.mean(),
+        "centered_effective_rank": centered_effective_rank.mean(),
+        "centered_energy_ratio": (centered_energy / total_energy).mean(),
+    }

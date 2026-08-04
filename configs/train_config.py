@@ -29,13 +29,19 @@ class TrainConfig:
 
     num_units: int = 8
     num_heads: int = 8
-    aggregator_layers: int = 1
+    aggregator_type: str = "content_driven_set_v1"
+    aggregator_layers: int = 2
+    aggregation_temperature: float = 0.7
     dropout: float = 0.1
 
     freeze_clip: bool = True
 
     alpha_align: float = 0.05
-    beta_div: float = 0.01
+    beta_div: float = 0.1
+    beta_assignment_balance: float = 0.1
+    beta_assignment_sharpness: float = 0.02
+    beta_assignment_overlap: float = 0.05
+    diversity_cosine_margin: float = 0.2
 
     ot_eps: float = 0.05
     ot_iters: int = 20
