@@ -25,7 +25,7 @@ class QuantTrainConfig:
 
     num_units: int = 8
     num_heads: int = 8
-    aggregator_layers: int = 1
+    aggregator_layers: int = 2
     dropout: float = 0.1
     freeze_clip: bool = True
 
