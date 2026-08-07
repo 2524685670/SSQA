@@ -45,6 +45,7 @@ class SplitRetrievalEvalData:
         sentences_dir: str,
         split_file: str,
         captions_per_image: int = DEFAULT_CAPTIONS_PER_IMAGE,
+        max_images: Optional[int] = None,
     ):
         self.images_dir = images_dir
         self.sentences_dir = sentences_dir
@@ -52,10 +53,14 @@ class SplitRetrievalEvalData:
         self.captions_per_image = captions_per_image
 
         image_ids = read_split_ids(split_file)
-        if len(image_ids) != DEFAULT_TEST_IMAGES:
+        if max_images is None and len(image_ids) != DEFAULT_TEST_IMAGES:
             raise ValueError(
                 f"默认评估固定为 {DEFAULT_TEST_IMAGES} 张图，当前 split 有 {len(image_ids)} 张: {split_file}"
             )
+        if max_images is not None:
+            if max_images <= 0:
+                raise ValueError("max_images must be positive")
+            image_ids = image_ids[:max_images]
 
         self.images = []
         self.captions = []

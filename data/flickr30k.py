@@ -15,6 +15,7 @@ class Flickr30KDataset(Dataset):
         split: str = "train",
         max_samples: int = None,
         captions_per_image: int = 5,
+        shuffle: bool = True,
     ):
         super().__init__()
         self.images_dir = images_dir
@@ -45,7 +46,8 @@ class Flickr30KDataset(Dataset):
             for cap in captions:
                 pairs.append((img_path, cap))
 
-        random.shuffle(pairs)
+        if shuffle:
+            random.shuffle(pairs)
 
         if max_samples is not None:
             pairs = pairs[:max_samples]
@@ -81,6 +83,7 @@ class Flickr30KDataset(Dataset):
             "image": image,
             "text": caption,
             "image_path": img_path,
+            "sample_id": f"{os.path.abspath(img_path)}\t{caption}",
         }
 
 class Flickr30KRetrievalEvalDataset:

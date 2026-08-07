@@ -145,9 +145,11 @@ def encode_images_raw(
     image_paths: List[str],
     batch_size: int,
     device: torch.device,
-) -> Tuple[torch.Tensor, torch.Tensor]:
+    return_attention: bool = False,
+) -> Tuple[torch.Tensor, ...]:
     all_globals = []
     all_units = []
+    all_attention = []
 
     for start, end in tqdm(list(iter_chunks(len(image_paths), batch_size)), desc="Encoding images"):
         images = []
@@ -169,12 +171,22 @@ def encode_images_raw(
         if not encoder.use_cls_in_tokens:
             vision_tokens = vision_tokens[:, 1:, :]
         vision_tokens = encoder.vision_token_proj(vision_tokens)
-        image_units = encoder.shared_aggregator(tokens=vision_tokens, key_padding_mask=None)
+        if return_attention:
+            image_units, aggregation = encoder.shared_aggregator(
+                tokens=vision_tokens, key_padding_mask=None, return_details=True
+            )
+            attention = aggregation["assignment"].sum(dim=(1, 3))
+            all_attention.append((attention / attention.sum(dim=1, keepdim=True).clamp_min(1e-8)).cpu())
+        else:
+            image_units = encoder.shared_aggregator(tokens=vision_tokens, key_padding_mask=None)
 
         all_globals.append(l2norm(image_global, dim=-1).cpu())
         all_units.append(image_units.cpu())
 
-    return torch.cat(all_globals, dim=0), torch.cat(all_units, dim=0)
+    result = (torch.cat(all_globals, dim=0), torch.cat(all_units, dim=0))
+    if return_attention:
+        return (*result, torch.cat(all_attention, dim=0))
+    return result
 
 
 @torch.inference_mode()
@@ -184,9 +196,11 @@ def encode_texts_raw(
     texts: List[str],
     batch_size: int,
     device: torch.device,
-) -> Tuple[torch.Tensor, torch.Tensor]:
+    return_attention: bool = False,
+) -> Tuple[torch.Tensor, ...]:
     all_globals = []
     all_units = []
+    all_attention = []
 
     for start, end in tqdm(list(iter_chunks(len(texts), batch_size)), desc="Encoding texts"):
         inputs = processor(
@@ -208,12 +222,26 @@ def encode_texts_raw(
         text_global = encoder.clip.text_projection(outputs.pooler_output)
         text_tokens = encoder.text_token_proj(outputs.hidden_states[-2])
         text_key_padding_mask = attention_mask == 0
-        text_units = encoder.shared_aggregator(tokens=text_tokens, key_padding_mask=text_key_padding_mask)
+        if return_attention:
+            text_units, aggregation = encoder.shared_aggregator(
+                tokens=text_tokens,
+                key_padding_mask=text_key_padding_mask,
+                return_details=True,
+            )
+            attention = aggregation["assignment"].sum(dim=(1, 3))
+            all_attention.append((attention / attention.sum(dim=1, keepdim=True).clamp_min(1e-8)).cpu())
+        else:
+            text_units = encoder.shared_aggregator(
+                tokens=text_tokens, key_padding_mask=text_key_padding_mask
+            )
 
         all_globals.append(l2norm(text_global, dim=-1).cpu())
         all_units.append(text_units.cpu())
 
-    return torch.cat(all_globals, dim=0), torch.cat(all_units, dim=0)
+    result = (torch.cat(all_globals, dim=0), torch.cat(all_units, dim=0))
+    if return_attention:
+        return (*result, torch.cat(all_attention, dim=0))
+    return result
 
 
 @torch.inference_mode()
