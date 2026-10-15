@@ -70,6 +70,20 @@ class SemanticUnitEncoder(nn.Module):
         """
         return self.clip_backbone.clip
 
+    def text_padding_mask(self, attention_mask):
+        """Mask padding and, when feasible, CLIP BOS/EOS boundary tokens."""
+        text_key_padding_mask = attention_mask == 0
+        valid_counts = attention_mask.sum(dim=1)
+        for row in range(attention_mask.size(0)):
+            remaining = int(valid_counts[row].item())
+            if remaining - 1 >= self.shared_aggregator.num_units:
+                text_key_padding_mask[row, 0] = True
+                remaining -= 1
+            eos_index = int(valid_counts[row].item()) - 1
+            if remaining - 1 >= self.shared_aggregator.num_units:
+                text_key_padding_mask[row, eos_index] = True
+        return text_key_padding_mask
+
     def forward(
         self,
         input_ids,
@@ -100,7 +114,7 @@ class SemanticUnitEncoder(nn.Module):
 
         text_key_padding_mask = None
         if attention_mask is not None:
-            text_key_padding_mask = attention_mask == 0
+            text_key_padding_mask = self.text_padding_mask(attention_mask)
 
         image_units, image_aggregation = self.shared_aggregator(
             tokens=vision_tokens,

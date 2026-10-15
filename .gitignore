@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Generated training artifacts are reproducible from scripts and manifests.
+clip_semantic_unit_ckpt*/
+rvq_simvq_ckpt*/
+importance_labels*/
+importance_ckpt*/
+global_anchor_ckpt*/
+*_smoke*/
+
+# Local logs and editor state.
+*.log
+.idea/
+.vscode/

@@ -1,0 +1,32 @@
+{
+  "archive_resume_verified": [
+    "artifacts/transmission/protected_rate_sweep.json",
+    "artifacts/transmission/protected_stop_quality_first_sweep.json",
+    "artifacts/transmission/protected_stop_quality_snr10_loss03_sweep.json",
+    "artifacts/transmission/protected_stop_quality_snr10_loss0_sweep.json",
+    "artifacts/transmission/protected_stop_quality_snr20_loss03_sweep.json"
+  ],
+  "frozen_calibrations_verified": 4,
+  "reselection_verified": true,
+  "raw_artifacts_modified": false,
+  "date": "2026-10-15",
+  "evaluation_entries_updated": 6,
+  "original_tests_passed": 59,
+  "new_path_and_compatibility_tests_passed": 17,
+  "archived_files_verified_unchanged": 148,
+  "published_metrics_unchanged": true,
+  "model_and_training_artifacts_unchanged": true,
+  "root_log_files": 0,
+  "documentation_outputs_and_tee_paths_aligned": true,
+  "reviewed_changes": [
+    "scripts/eval_head_ablation.py",
+    "scripts/eval_importance_full_retrieval.py",
+    "scripts/eval_protected_transmission.py",
+    "scripts/eval_counterfactual_importance.py",
+    "scripts/eval_importance_allocation.py",
+    "scripts/eval_rvq_simvq.py",
+    "utils/stop_calibration.py",
+    "utils/transmission_reporting.py"
+  ],
+  "audit_source_inventory_matches": true
+}

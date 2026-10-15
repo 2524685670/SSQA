@@ -2,10 +2,6 @@ import argparse
 import json
 import math
 import os
-
-DEFAULT_CUDA_VISIBLE_DEVICES = "1"
-os.environ.setdefault("CUDA_VISIBLE_DEVICES", DEFAULT_CUDA_VISIBLE_DEVICES)
-
 import re
 import sys
 from typing import Dict, Iterable, List, Optional, Tuple
@@ -35,6 +31,9 @@ from scripts.eval_head_ablation import (
     resolve_checkpoint_path,
 )
 from utils.common import l2norm, set_seed
+from utils.checkpoints import load_encoder_checkpoint_state
+from utils.importance_io import file_fingerprint
+from utils.artifact_paths import evaluation_output
 
 
 def iter_chunks(total: int, chunk_size: int) -> Iterable[Tuple[int, int]]:
@@ -52,6 +51,7 @@ def resolve_rvq_checkpoint_path(checkpoint: Optional[str]) -> str:
         return path
 
     ckpt_roots = [
+        os.path.join(PROJECT_ROOT, "rvq_simvq_ckpt_clean_v2"),
         os.path.join(PROJECT_ROOT, "rvq_simvq_ckpt_8stage"),
         os.path.join(PROJECT_ROOT, "rvq_simvq_ckpt"),
     ]
@@ -112,7 +112,7 @@ def build_models(
         ot_iters=encoder_config.get("ot_iters", train_cfg.ot_iters),
     ).to(device)
 
-    encoder.load_state_dict(encoder_checkpoint["encoder_state_dict"], strict=True)
+    load_encoder_checkpoint_state(encoder, encoder_checkpoint)
     receiver.load_state_dict(encoder_checkpoint["receiver_state_dict"], strict=True)
     encoder.eval()
     receiver.eval()
@@ -221,7 +221,7 @@ def encode_texts_raw(
         )
         text_global = encoder.clip.text_projection(outputs.pooler_output)
         text_tokens = encoder.text_token_proj(outputs.hidden_states[-2])
-        text_key_padding_mask = attention_mask == 0
+        text_key_padding_mask = encoder.text_padding_mask(attention_mask)
         if return_attention:
             text_units, aggregation = encoder.shared_aggregator(
                 tokens=text_tokens,
@@ -395,7 +395,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--text-chunk-size", type=int, default=512)
     parser.add_argument("--ks", default="1,5,10")
     parser.add_argument("--device", default=None)
-    parser.add_argument("--output-json", default="rvq_simvq_eval.json")
+    parser.add_argument("--output-json", default=str(evaluation_output("rvq", "test_stage_sweep.json")))
     parser.add_argument("--stage-sweep", action="store_true", help="评估 stage=1..S 的截断曲线")
     return parser.parse_args()
 
@@ -566,6 +566,10 @@ def main() -> None:
     payload = {
         "encoder_checkpoint": encoder_checkpoint_path,
         "rvq_checkpoint": rvq_checkpoint_path,
+        "encoder_checkpoint_sha256": file_fingerprint(encoder_checkpoint_path),
+        "rvq_checkpoint_sha256": file_fingerprint(rvq_checkpoint_path),
+        "split_file": os.path.abspath(os.path.expanduser(args.split_file)),
+        "split_sha256": file_fingerprint(os.path.abspath(os.path.expanduser(args.split_file))),
         "quant_config": quant_config,
         "score_weights": weights,
         "quantization": {

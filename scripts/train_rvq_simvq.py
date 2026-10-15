@@ -1,11 +1,10 @@
 import argparse
+import json
 import os
-
-DEFAULT_CUDA_VISIBLE_DEVICES = "1"
-os.environ.setdefault("CUDA_VISIBLE_DEVICES", DEFAULT_CUDA_VISIBLE_DEVICES)
-
 import re
 import sys
+from dataclasses import asdict
+from functools import partial
 from typing import Dict, Optional, Tuple
 
 PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -19,12 +18,14 @@ from transformers import CLIPProcessor
 
 from configs.quant_config import QuantTrainConfig
 from configs.train_config import TrainConfig
-from data.flickr30k import Flickr30KDataset, collate_fn
+from data.flickr30k import Flickr30KDataset, collate_fn, validate_disjoint_splits
 from models.semantic_unit_encoder import SemanticUnitEncoder
-from modules.losses import bidirectional_contrastive_loss
+from modules.losses import multi_positive_contrastive_loss
 from modules.rvq_simvq import RVQSimVQ
 from receiver.retrieval_receiver import RetrievalReceiver
 from utils.common import l2norm, set_seed
+from utils.checkpoints import load_encoder_checkpoint_state
+from utils.importance_io import config_fingerprint, file_fingerprint
 
 
 def parse_args():
@@ -35,6 +36,9 @@ def parse_args():
     parser.add_argument("--epochs", type=int, default=None, help="覆盖默认训练轮数")
     parser.add_argument("--batch-size", type=int, default=None, help="覆盖默认 batch size")
     parser.add_argument("--device", default=None, help="覆盖默认 device")
+    parser.add_argument("--train-split", default=None)
+    parser.add_argument("--validation-split", default=None)
+    parser.add_argument("--num-workers", type=int, default=None)
     return parser.parse_args()
 
 
@@ -51,6 +55,12 @@ def apply_args(cfg: QuantTrainConfig, args) -> QuantTrainConfig:
         cfg.batch_size = args.batch_size
     if args.device is not None:
         cfg.device = args.device
+    if args.train_split is not None:
+        cfg.train_split_file = args.train_split
+    if args.validation_split is not None:
+        cfg.validation_split_file = args.validation_split
+    if args.num_workers is not None:
+        cfg.num_workers = args.num_workers
     return cfg
 
 
@@ -63,7 +73,7 @@ def resolve_checkpoint_path(checkpoint: Optional[str]) -> str:
             raise FileNotFoundError(f"checkpoint 不存在: {path}")
         return path
 
-    ckpt_root = os.path.join(PROJECT_ROOT, "clip_semantic_unit_ckpt")
+    ckpt_root = os.path.join(PROJECT_ROOT, "clip_semantic_unit_ckpt_clean_v2")
     best_path = os.path.join(ckpt_root, "best", "pytorch_model.bin")
     if os.path.exists(best_path):
         return best_path
@@ -125,7 +135,7 @@ def build_frozen_semantic_system(
         ot_iters=ckpt_config.get("ot_iters", train_cfg.ot_iters),
     ).to(device)
 
-    encoder.load_state_dict(checkpoint["encoder_state_dict"], strict=True)
+    load_encoder_checkpoint_state(encoder, checkpoint)
     receiver.load_state_dict(checkpoint["receiver_state_dict"], strict=True)
 
     freeze_module(encoder)
@@ -158,6 +168,23 @@ def progressive_stage_loss(units: torch.Tensor, stage_quantized: torch.Tensor) -
     return ((cumulative - target).pow(2) * weights).mean()
 
 
+def positive_mask(groups, device: torch.device) -> torch.Tensor:
+    groups = list(groups)
+    return torch.tensor(
+        [[left == right for right in groups] for left in groups],
+        dtype=torch.bool,
+        device=device,
+    )
+
+
+def tensor_batch(batch: Dict, device: torch.device) -> Dict[str, torch.Tensor]:
+    return {
+        key: value.to(device, non_blocking=True)
+        for key, value in batch.items()
+        if torch.is_tensor(value)
+    }
+
+
 @torch.no_grad()
 def collect_units_for_codebook_init(
     encoder: SemanticUnitEncoder,
@@ -171,7 +198,7 @@ def collect_units_for_codebook_init(
     for batch_id, batch in enumerate(tqdm(dataloader, desc="Collecting units for RVQ init")):
         if batch_id >= max_batches:
             break
-        batch = {k: v.to(cfg.device, non_blocking=True) for k, v in batch.items()}
+        batch = tensor_batch(batch, torch.device(cfg.device))
         semantic_features = encoder(
             input_ids=batch["input_ids"],
             attention_mask=batch.get("attention_mask", None),
@@ -236,6 +263,105 @@ def initialize_rvq_codebooks(
         print(f"[RVQ Init] stage={stage_id + 1}, residual_mse={residual.pow(2).mean().item():.6f}")
 
 
+@torch.no_grad()
+def validate_quantizer(
+    encoder: SemanticUnitEncoder,
+    receiver: RetrievalReceiver,
+    quantizer: RVQSimVQ,
+    dataloader: DataLoader,
+    cfg: QuantTrainConfig,
+    device: torch.device,
+) -> Dict[str, float]:
+    encoder.eval()
+    receiver.eval()
+    quantizer.eval()
+    totals = {"loss": 0.0, "task": 0.0, "recon": 0.0, "cosine": 0.0, "perplexity": 0.0}
+    batches = 0
+    validation_stages = sorted({1, max(1, cfg.rvq_stages // 2), cfg.rvq_stages})
+    for raw_batch in tqdm(dataloader, desc="RVQ validation", leave=False):
+        batch = tensor_batch(raw_batch, device)
+        semantic_features = encoder(
+            input_ids=batch["input_ids"],
+            attention_mask=batch.get("attention_mask"),
+            pixel_values=batch["pixel_values"],
+        )
+        image_units = semantic_features["image_units"]
+        text_units = semantic_features["text_units"]
+        if cfg.quantize_normalized_units:
+            image_units = l2norm(image_units, dim=-1)
+            text_units = l2norm(text_units, dim=-1)
+        image_out = quantizer(image_units)
+        text_out = quantizer(text_units)
+        task_losses = []
+        for stage_count in validation_stages:
+            features = build_quantized_features(
+                semantic_features,
+                image_out["stage_quantized"][..., :stage_count, :].sum(dim=-2),
+                text_out["stage_quantized"][..., :stage_count, :].sum(dim=-2),
+            )
+            task_losses.append(
+                multi_positive_contrastive_loss(
+                    receiver(features)["logits"],
+                    positive_mask(raw_batch["positive_groups"], device),
+                )
+            )
+        task_loss = torch.stack(task_losses).mean()
+        recon_loss = 0.5 * (
+            F.mse_loss(image_out["quantized"], image_units)
+            + F.mse_loss(text_out["quantized"], text_units)
+        )
+        cosine_loss = 0.5 * (
+            1.0 - F.cosine_similarity(image_out["quantized"].flatten(0, 1), image_units.flatten(0, 1), dim=-1).mean()
+            + 1.0 - F.cosine_similarity(text_out["quantized"].flatten(0, 1), text_units.flatten(0, 1), dim=-1).mean()
+        )
+        selection_loss = (
+            cfg.lambda_recon * recon_loss
+            + cfg.lambda_cosine * cosine_loss
+            + cfg.lambda_task * task_loss
+        )
+        totals["loss"] += float(selection_loss.item())
+        totals["task"] += float(task_loss.item())
+        totals["recon"] += float(recon_loss.item())
+        totals["cosine"] += float(cosine_loss.item())
+        totals["perplexity"] += 0.5 * float(
+            image_out["stats"]["perplexity"].item() + text_out["stats"]["perplexity"].item()
+        )
+        batches += 1
+    return {key: value / max(batches, 1) for key, value in totals.items()}
+
+
+def save_quantizer_checkpoint(
+    destination: str,
+    quantizer: RVQSimVQ,
+    processor: CLIPProcessor,
+    cfg: QuantTrainConfig,
+    encoder_config: Dict,
+    encoder_checkpoint: str,
+    encoder_checkpoint_sha256: str,
+    epoch: int,
+    validation_metrics: Dict[str, float],
+    provenance: Dict,
+) -> None:
+    os.makedirs(destination, exist_ok=True)
+    torch.save(
+        {
+            "format_version": "rvq-simvq-clean-split-task-aware-v2",
+            "epoch": epoch,
+            "rvq_simvq_state_dict": quantizer.state_dict(),
+            "quant_config": asdict(cfg),
+            "encoder_config": encoder_config,
+            "encoder_checkpoint": encoder_checkpoint,
+            "encoder_checkpoint_sha256": encoder_checkpoint_sha256,
+            "hidden_dim": quantizer.hidden_dim,
+            "bits_per_unit": quantizer.bits_per_unit,
+            "validation_metrics": validation_metrics,
+            "provenance": provenance,
+        },
+        os.path.join(destination, "pytorch_model.bin"),
+    )
+    processor.save_pretrained(destination)
+
+
 def train():
     args = parse_args()
     cfg = apply_args(QuantTrainConfig(), args)
@@ -243,6 +369,10 @@ def train():
 
     set_seed(cfg.seed)
     os.makedirs(cfg.output_dir, exist_ok=True)
+    validate_disjoint_splits(
+        train=cfg.train_split_file,
+        validation=cfg.validation_split_file,
+    )
 
     checkpoint_path = resolve_checkpoint_path(cfg.encoder_checkpoint)
     encoder, receiver, processor, encoder_config = build_frozen_semantic_system(
@@ -254,19 +384,41 @@ def train():
     dataset = Flickr30KDataset(
         images_dir=cfg.images_dir,
         sentences_dir=cfg.sentences_dir,
+        split="train",
+        split_file=cfg.train_split_file,
         max_samples=cfg.max_samples,
+        shuffle=False,
     )
+    validation_dataset = Flickr30KDataset(
+        images_dir=cfg.images_dir,
+        sentences_dir=cfg.sentences_dir,
+        split="validation",
+        split_file=cfg.validation_split_file,
+        shuffle=False,
+    )
+    collator = partial(collate_fn, processor=processor, include_metadata=True)
     dataloader = DataLoader(
         dataset,
         batch_size=cfg.batch_size,
         shuffle=True,
         num_workers=cfg.num_workers,
         pin_memory=True,
-        collate_fn=lambda batch: collate_fn(batch, processor),
+        collate_fn=collator,
         drop_last=True,
+    )
+    validation_dataloader = DataLoader(
+        validation_dataset,
+        batch_size=cfg.batch_size,
+        shuffle=False,
+        num_workers=cfg.num_workers,
+        pin_memory=device.type == "cuda",
+        collate_fn=collator,
+        drop_last=False,
     )
     if len(dataloader) == 0:
         raise ValueError("训练数据为空，或 batch_size 大于样本数且 drop_last=True")
+    if len(validation_dataloader) == 0:
+        raise ValueError("验证数据为空")
 
     quantizer = RVQSimVQ(
         hidden_dim=encoder.proj_dim,
@@ -304,6 +456,18 @@ def train():
     print(f"[RVQ-SimVQ] Trainable parameters: {sum(p.numel() for p in quantizer.parameters()):,}")
 
     global_step = 0
+    encoder_checkpoint_sha256 = file_fingerprint(checkpoint_path)
+    provenance = {
+        "config_sha256": config_fingerprint(asdict(cfg)),
+        "encoder_checkpoint_sha256": encoder_checkpoint_sha256,
+        "train_split_sha256": file_fingerprint(cfg.train_split_file),
+        "validation_split_sha256": file_fingerprint(cfg.validation_split_file),
+        "train_pairs": len(dataset),
+        "validation_pairs": len(validation_dataset),
+    }
+    log_path = os.path.join(cfg.output_dir, "train_log.jsonl")
+    best_loss = float("inf")
+    stale_epochs = 0
 
     for epoch in range(cfg.epochs):
         quantizer.train()
@@ -323,8 +487,9 @@ def train():
         }
 
         pbar = tqdm(dataloader, desc=f"RVQ-SimVQ Epoch {epoch + 1}/{cfg.epochs}")
-        for batch in pbar:
-            batch = {k: v.to(device, non_blocking=True) for k, v in batch.items()}
+        for raw_batch in pbar:
+            groups = raw_batch["positive_groups"]
+            batch = tensor_batch(raw_batch, device)
 
             with torch.no_grad():
                 semantic_features = encoder(
@@ -342,13 +507,21 @@ def train():
             text_out = quantizer(text_units)
 
             if cfg.lambda_task > 0.0:
+                # Optimize a randomly selected prefix, not only the full RVQ.
+                # Use the real codebook vectors so task gradients reach SimVQ.
+                active_stages = int(
+                    torch.randint(1, cfg.rvq_stages + 1, (1,), device=device).item()
+                )
                 quantized_features = build_quantized_features(
                     semantic_features=semantic_features,
-                    image_quantized=image_out["quantized_st"],
-                    text_quantized=text_out["quantized_st"],
+                    image_quantized=image_out["stage_quantized"][..., :active_stages, :].sum(dim=-2),
+                    text_quantized=text_out["stage_quantized"][..., :active_stages, :].sum(dim=-2),
                 )
                 receiver_out = receiver(quantized_features)
-                task_loss = bidirectional_contrastive_loss(receiver_out["logits"])
+                task_loss = multi_positive_contrastive_loss(
+                    receiver_out["logits"],
+                    positive_mask(groups, device),
+                )
             else:
                 task_loss = image_units.new_tensor(0.0)
             recon_loss = 0.5 * (
@@ -414,22 +587,53 @@ def train():
                 for key in running:
                     running[key] = 0.0
 
-        if (epoch + 1) % cfg.save_interval_epochs == 0:
-            save_path = os.path.join(cfg.output_dir, f"epoch_{epoch + 1}")
-            os.makedirs(save_path, exist_ok=True)
-            torch.save(
-                {
-                    "rvq_simvq_state_dict": quantizer.state_dict(),
-                    "quant_config": cfg.__dict__,
-                    "encoder_config": encoder_config,
-                    "encoder_checkpoint": checkpoint_path,
-                    "hidden_dim": encoder.proj_dim,
-                    "bits_per_unit": quantizer.bits_per_unit,
-                },
-                os.path.join(save_path, "pytorch_model.bin"),
+        validation_metrics = validate_quantizer(
+            encoder, receiver, quantizer, validation_dataloader, cfg, device
+        )
+        record = {
+            "epoch": epoch + 1,
+            "global_step": global_step,
+            "learning_rate": optimizer.param_groups[0]["lr"],
+            "validation": validation_metrics,
+            "provenance": provenance,
+        }
+        with open(log_path, "a", encoding="utf-8") as stream:
+            stream.write(json.dumps(record, ensure_ascii=False) + "\n")
+        save_quantizer_checkpoint(
+            os.path.join(cfg.output_dir, "last"), quantizer, processor, cfg,
+            encoder_config, checkpoint_path, encoder_checkpoint_sha256,
+            epoch + 1, validation_metrics, provenance,
+        )
+        if validation_metrics["loss"] < best_loss:
+            best_loss = validation_metrics["loss"]
+            stale_epochs = 0
+            save_quantizer_checkpoint(
+                os.path.join(cfg.output_dir, "best"), quantizer, processor, cfg,
+                encoder_config, checkpoint_path, encoder_checkpoint_sha256,
+                epoch + 1, validation_metrics, provenance,
             )
-            processor.save_pretrained(save_path)
-            print(f"[Save] RVQ-SimVQ checkpoint saved to {save_path}")
+            marker = "best"
+        else:
+            stale_epochs += 1
+            marker = f"stale={stale_epochs}"
+        print(
+            f"[RVQ epoch {epoch + 1}] val_loss={validation_metrics['loss']:.5f}, "
+            f"task={validation_metrics['task']:.5f}, cosine={validation_metrics['cosine']:.5f}, {marker}"
+        )
+        if stale_epochs >= cfg.early_stopping_patience:
+            print(f"[Early stop] no validation improvement for {stale_epochs} epochs")
+            break
+
+    summary = {
+        "best_validation_loss": best_loss,
+        "best_checkpoint": os.path.join(cfg.output_dir, "best", "pytorch_model.bin"),
+        "last_checkpoint": os.path.join(cfg.output_dir, "last", "pytorch_model.bin"),
+        "log": log_path,
+        "provenance": provenance,
+    }
+    with open(os.path.join(cfg.output_dir, "summary.json"), "w", encoding="utf-8") as stream:
+        json.dump(summary, stream, indent=2, ensure_ascii=False)
+    print(json.dumps(summary, indent=2, ensure_ascii=False))
 
 
 if __name__ == "__main__":

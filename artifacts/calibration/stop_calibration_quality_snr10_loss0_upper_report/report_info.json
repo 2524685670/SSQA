@@ -1,0 +1,30 @@
+{
+  "source": "/home/yuhualong/SSQA/global_anchor_ckpt_v2/stop_calibration_quality_snr10_loss0_upper.json",
+  "evaluation_status": "complete",
+  "progress": {
+    "completed": 180,
+    "expected": 180
+  },
+  "statistics": {
+    "method": "two-sided Student t interval for the mean, df=n-1",
+    "confidence_level": 0.95,
+    "paired_differences": "within the same budget, SNR, loss and channel realization",
+    "scope": "channel randomness only; fixed test set, checkpoints and random allocation seed",
+    "multiple_comparisons": "pointwise intervals; no family-wise correction or automatic significance claim",
+    "single_realization": "sample_std and confidence interval are null"
+  },
+  "x_axis": "configured wire-bit cap per object; actual image/text bits are in summary.csv",
+  "baselines": "horizontal full-local-stage references are not budget-matched",
+  "protocol": {
+    "global_features": "all anchor RVQ indices in one CRC packet, independently repeated; no clean receiver bypass",
+    "local_features": "prefix-valid RVQ indices; 1/2/3 independent copies selected with prefix-dependency utility",
+    "importance": "V3 ranking scores are surrogate utility weights, not calibrated absolute task loss",
+    "channel": "per-copy independent block-Rayleigh and iid erasure; BPSK/ideal CRC link model, no assumed coding gain",
+    "manifest": "two charged control copies; reliable control is assumed (not simulated)",
+    "sender_context": "paired other modality known at sender; never used in receiver scoring",
+    "retry": "optional one extra copy per eligible lost packet; 32-bit reliable NACK charged for each, prerequisite-aware sequential attempts",
+    "baselines": "oracle_clean_global and quantized_no_channel use all local stages; not budget-matched channel baselines"
+  },
+  "stop_diagnostics": "next best action at STOP, not all future actions removed; absent action gains have count=0 and mean=null",
+  "fallback_actions": "executed actions after the raw best action's family failed its gate; counts, not object probabilities"
+}

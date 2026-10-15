@@ -34,7 +34,12 @@ class BasePacketChannel(nn.Module, ABC):
             raise ValueError("indices and sent_mask must have identical shapes")
         if indices.ndim < 3:
             raise ValueError("packet tensors must end with [unit, stage]")
-        return sent_mask.to(device=indices.device, dtype=torch.bool)
+        if indices.is_floating_point():
+            raise ValueError("packet indices must use an integer dtype")
+        sent = sent_mask.to(device=indices.device, dtype=torch.bool)
+        if sent.ndim == 3 and bool((sent[:, :, 1:] & ~sent[:, :, :-1]).any()):
+            raise ValueError("sent_mask must obey the RVQ prefix constraint")
+        return sent
 
     @staticmethod
     def package(

@@ -4,7 +4,7 @@ import hashlib
 import json
 import os
 import re
-from typing import Dict, Optional, Tuple
+from typing import Any, Dict, Iterable, Optional, Sequence, Tuple
 
 import torch
 
@@ -51,6 +51,38 @@ def file_fingerprint(path: str, chunk_size: int = 1024 * 1024) -> str:
 def config_fingerprint(payload: Dict) -> str:
     encoded = json.dumps(payload, sort_keys=True, ensure_ascii=True, default=str).encode("utf-8")
     return hashlib.sha256(encoded).hexdigest()
+
+
+def stable_seed(base_seed: int, *parts: Any) -> int:
+    payload = json.dumps([int(base_seed), *parts], ensure_ascii=True, default=str)
+    return int.from_bytes(hashlib.sha256(payload.encode("utf-8")).digest()[:8], "big") % (2**63)
+
+
+def sample_uniforms(
+    sample_ids: Sequence[str],
+    packet_shape: Tuple[int, ...],
+    base_seed: int,
+    realization: int,
+    device: torch.device,
+) -> torch.Tensor:
+    if not sample_ids:
+        return torch.empty((0, *packet_shape), device=device)
+    rows = []
+    for sample_id in sample_ids:
+        generator = torch.Generator(device="cpu")
+        generator.manual_seed(stable_seed(base_seed, realization, sample_id))
+        rows.append(torch.rand(packet_shape, generator=generator, dtype=torch.float32))
+    return torch.stack(rows).to(device=device)
+
+
+def dataset_fingerprint(records: Iterable[Dict[str, Any]]) -> str:
+    digest = hashlib.sha256()
+    for record in records:
+        digest.update(
+            json.dumps(record, sort_keys=True, ensure_ascii=True, separators=(",", ":")).encode("utf-8")
+        )
+        digest.update(b"\n")
+    return digest.hexdigest()
 
 
 def freeze_module(module: torch.nn.Module) -> None:

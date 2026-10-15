@@ -17,6 +17,43 @@ def bidirectional_contrastive_loss(logits):
     return 0.5 * (loss_i2t + loss_t2i)
 
 
+def multi_positive_contrastive_loss(
+    logits: torch.Tensor,
+    positive_mask: torch.Tensor,
+) -> torch.Tensor:
+    """Symmetric InfoNCE where all captions of the same image are positives."""
+    if logits.dim() != 2 or logits.size(0) != logits.size(1):
+        raise ValueError("logits must be a square [batch, batch] matrix")
+    if positive_mask.shape != logits.shape:
+        raise ValueError("positive_mask must have the same shape as logits")
+    positive_mask = positive_mask.to(device=logits.device, dtype=torch.bool)
+    if not positive_mask.any(dim=1).all() or not positive_mask.any(dim=0).all():
+        raise ValueError("every row and column must contain at least one positive")
+
+    def directional(scores: torch.Tensor, mask: torch.Tensor) -> torch.Tensor:
+        positive_scores = scores.masked_fill(~mask, float("-inf"))
+        return (
+            torch.logsumexp(scores, dim=-1)
+            - torch.logsumexp(positive_scores, dim=-1)
+        ).mean()
+
+    return 0.5 * (
+        directional(logits, positive_mask)
+        + directional(logits.t(), positive_mask.t())
+    )
+
+
+def unit_covariance_loss(units: torch.Tensor) -> torch.Tensor:
+    """Penalize squared cross-unit cosine covariance."""
+    if units.dim() != 3:
+        raise ValueError("units must be [batch, units, hidden_dim]")
+    normalized = l2norm(units, dim=-1)
+    covariance = torch.bmm(normalized, normalized.transpose(1, 2))
+    num_units = covariance.size(-1)
+    off_diagonal = ~torch.eye(num_units, dtype=torch.bool, device=units.device)
+    return covariance[:, off_diagonal].pow(2).mean()
+
+
 def diversity_loss(units: torch.Tensor, cosine_margin: float = 0.2) -> torch.Tensor:
     normalized = l2norm(units, dim=-1)
     num_units = normalized.size(1)

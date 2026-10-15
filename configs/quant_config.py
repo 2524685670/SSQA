@@ -1,7 +1,13 @@
 import os
 from dataclasses import dataclass
 
-from configs.train_config import PROJECT_ROOT, local_model_path, images_dir, sentences_dir
+from configs.train_config import (
+    PROJECT_ROOT,
+    images_dir,
+    local_model_path,
+    sentences_dir,
+    splits_dir,
+)
 
 
 @dataclass
@@ -9,15 +15,18 @@ class QuantTrainConfig:
     clip_model_path: str = local_model_path
     images_dir: str = images_dir
     sentences_dir: str = sentences_dir
+    train_split_file: str = os.path.join(splits_dir, "flickr30k_custom_train.txt")
+    validation_split_file: str = os.path.join(splits_dir, "flickr30k_custom_val.txt")
 
     encoder_checkpoint: str = None
-    output_dir: str = os.path.join(PROJECT_ROOT, "rvq_simvq_ckpt_8stage")
+    output_dir: str = os.path.join(PROJECT_ROOT, "rvq_simvq_ckpt_clean_v2")
 
     seed: int = 42
 
     batch_size: int = 64
     num_workers: int = 4
-    epochs: int = 5
+    epochs: int = 20
+    early_stopping_patience: int = 4
     max_samples: int = None
 
     lr: float = 1e-4
@@ -36,7 +45,7 @@ class QuantTrainConfig:
 
     lambda_recon: float = 1.0
     lambda_cosine: float = 2.0
-    lambda_task: float = 0.0
+    lambda_task: float = 0.25
     lambda_codebook: float = 1.0
     lambda_commitment: float = 0.25
     lambda_usage: float = 0.05

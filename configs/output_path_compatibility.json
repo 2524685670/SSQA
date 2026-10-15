@@ -1,0 +1,50 @@
+{
+  "version": "output_paths_2026_10_15",
+  "scope": "Audited output destinations, parent-directory creation and source-check compatibility only. No model, channel, scheduling, scoring, random seed or threshold-selection computation changed.",
+  "previous_sources": {
+    "modules/packet_protection.py": "9cf5f4cb9a89dca747621d956bd89f73b33a38872e7c140bf894bf2d84c44140",
+    "scripts/eval_protected_transmission.py": "74a34b241ed034294dffa2ce69e2bdc4a03ad8bc7191fb83abab65b309f49552",
+    "scripts/eval_importance_full_retrieval.py": "31442083cb6cfb90cb706b992397e22a8a8fb0026768485cf76a5694feb8914a",
+    "utils/importance_io.py": "6052ed2eb305f9ff7c3bd6041cf95159a54bf79ffb74fd4e4c5a4473cce8ab6d",
+    "channels/base_channel.py": "9f5f0f68524bf92e840245d0069413dd6e96e68007ed581dd47a595535f4d888",
+    "channels/rayleigh_packet_channel.py": "880b01269c1c9ebb82fad4fd5f7bc5d50e9579610b10537557786b3f47845ae7",
+    "modules/counterfactual_importance.py": "80cbfabc4f2df24e65c4f29031443bdd1642028fe2372b6613a3c79b71beebd3",
+    "modules/rvq_simvq.py": "dc0ea9d6f7d71b5d46dcbf86a5c2f996fef8d66ff8c1af833e0612a2c845f8ca",
+    "models/semantic_unit_encoder.py": "a22ba3b4a235670fbb5a3f4135075aefb05215f15f33340bd86f809053b7090e",
+    "receiver/retrieval_receiver.py": "fa11e0fc6fc8ed20d7aa91c5d12a7b9ba07c6b9dc938f75c6e0418772097ba4d",
+    "scripts/eval_head_ablation.py": "93fabc2eae92395ee5e6005550b6c54d185c95ec194fec2dcd73aee2c46fff32",
+    "scripts/eval_rvq_simvq.py": "1b586e9ee10ce168c41e887a32ce98c896038648f6db2d64bb2839bf5e09cc5c",
+    "scripts/train_rvq_simvq.py": "9c8eb48b9e2081ba88e80f61361e45dc27ac2c43839bef35957bf78931dfcecd",
+    "utils/common.py": "32ea95e4b3e478b67d42e4d775968eb679e0121e40b2dbd1ceac28471c2944ee",
+    "configs/quant_config.py": "c8f6b60c472a414c88f41231c188e56428b471977a27395f329b748a17dd0579",
+    "configs/train_config.py": "e0b373975aab602e0bdd94e19c6e7be624b509b3f3822b679f50af3e8d48dc53",
+    "utils/transmission_reporting.py": "05d749f6cd9a1a26019927dd9760eacaea2b4824cb357a0ada31c828e67291b8",
+    "utils/stop_calibration.py": "875e5e79ce75733c5c3dc6cb0038709bda28b89db206347f7663c58c0575b543"
+  },
+  "current_sources": {
+    "modules/packet_protection.py": "9cf5f4cb9a89dca747621d956bd89f73b33a38872e7c140bf894bf2d84c44140",
+    "scripts/eval_protected_transmission.py": "17ae8916446b632b4cee0e3b4bdeffd3b971ba3d1c05c8dcd16f8f0f062802d1",
+    "scripts/eval_importance_full_retrieval.py": "5f1cb825572106c27fc5f82e2c7628abb617e7159d93722c3f3355ee596e3f0b",
+    "utils/importance_io.py": "6052ed2eb305f9ff7c3bd6041cf95159a54bf79ffb74fd4e4c5a4473cce8ab6d",
+    "channels/base_channel.py": "9f5f0f68524bf92e840245d0069413dd6e96e68007ed581dd47a595535f4d888",
+    "channels/rayleigh_packet_channel.py": "880b01269c1c9ebb82fad4fd5f7bc5d50e9579610b10537557786b3f47845ae7",
+    "modules/counterfactual_importance.py": "80cbfabc4f2df24e65c4f29031443bdd1642028fe2372b6613a3c79b71beebd3",
+    "modules/rvq_simvq.py": "dc0ea9d6f7d71b5d46dcbf86a5c2f996fef8d66ff8c1af833e0612a2c845f8ca",
+    "models/semantic_unit_encoder.py": "a22ba3b4a235670fbb5a3f4135075aefb05215f15f33340bd86f809053b7090e",
+    "receiver/retrieval_receiver.py": "fa11e0fc6fc8ed20d7aa91c5d12a7b9ba07c6b9dc938f75c6e0418772097ba4d",
+    "scripts/eval_head_ablation.py": "72fdc87cdc82841f0aa5fe27ed1f419e5143cf6e1a90a8ff21da49be4f2703b1",
+    "scripts/eval_rvq_simvq.py": "4311bd8b2acfa457d5196ca42f740c79224835b54744f16a6b8ac6154346380b",
+    "scripts/train_rvq_simvq.py": "9c8eb48b9e2081ba88e80f61361e45dc27ac2c43839bef35957bf78931dfcecd",
+    "utils/common.py": "32ea95e4b3e478b67d42e4d775968eb679e0121e40b2dbd1ceac28471c2944ee",
+    "configs/quant_config.py": "c8f6b60c472a414c88f41231c188e56428b471977a27395f329b748a17dd0579",
+    "configs/train_config.py": "e0b373975aab602e0bdd94e19c6e7be624b509b3f3822b679f50af3e8d48dc53",
+    "utils/transmission_reporting.py": "45bccb770466397a078bb3633dc50249dfe659697f678bc1bc6f640ed80d7a30",
+    "utils/stop_calibration.py": "883bd7ffe791a945b79dfc3b8dd11d14684b7001b04bfecd942410643ff27a13",
+    "utils/artifact_paths.py": "91dd378016376a847e5d188a25b1cac91b9f9e7a96f35b84e0455b86af2c8aee",
+    "utils/source_compatibility.py": "97222559dc5612f1b483d1b41427bcfb90c89c712836a21a208b408684c18bf1"
+  },
+  "added_sources": [
+    "utils/artifact_paths.py",
+    "utils/source_compatibility.py"
+  ]
+}

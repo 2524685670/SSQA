@@ -1,0 +1,312 @@
+{
+  "status": "complete",
+  "model_version": "joint_state_conditioned_task_utility_v3",
+  "importance_checkpoint": "/home/yuhualong/SSQA/importance_ckpt_v3/best/pytorch_model.bin",
+  "importance_checkpoint_sha256": "10fec01fc624ec44c6f8ece0f3ff2b3f42094733cf01dfa5f471909835d2cbc9",
+  "encoder_checkpoint_sha256": "7734ae46318f0ca985a28ff3e857530b3575d6b4ad873667c45b256517c6c724",
+  "rvq_checkpoint_sha256": "36ce123bebf944ec4e763cd938b3ea94bfc67bb3ac8b797d8319ef565c84e4d0",
+  "test_split": "/619_public/Dataset/flickr30k/splits/flickr30k_custom_test_1k.txt",
+  "test_split_sha256": "c178eb0f4cfe44b0d30775c57dec6192127d21d092d889220146bb2d39bb2c10",
+  "candidate_pool": {
+    "unique_images": 1000,
+    "captions": 5000,
+    "captions_per_image": 5
+  },
+  "evaluation_protocol": {
+    "metric": "full-candidate-pool Recall@K",
+    "image_candidates_are_unique": true,
+    "allocation_budget": "fixed independently and equally per gallery object",
+    "image_sender_context_caption_ordinal": 0,
+    "text_sender_context": "the caption's paired image",
+    "retrieval_scorer_uses_sender_context": false,
+    "global_features": "clean frozen encoder globals, matching the current receiver protocol",
+    "interpretation": "paired-source full-pool retrieval; not a partner-free unimodal allocator"
+  },
+  "budget_ratios": [
+    0.25,
+    0.5,
+    0.75
+  ],
+  "policies": [
+    "predicted",
+    "uniform",
+    "attention",
+    "random"
+  ],
+  "ks": [
+    1,
+    5,
+    10
+  ],
+  "score_weights": {
+    "global": 0.3789166212081909,
+    "unit": 0.6210833787918091
+  },
+  "results": {
+    "budget_0.250/predicted": {
+      "i2t_R@1": 59.4,
+      "t2i_R@1": 43.16,
+      "i2t_R@5": 83.7,
+      "t2i_R@5": 75.68,
+      "i2t_R@10": 90.7,
+      "t2i_R@10": 85.22,
+      "rsum": 437.86,
+      "packet_accounting": {
+        "image": {
+          "objects": 1000,
+          "packets_per_object": 16,
+          "packets_total": 16000
+        },
+        "text": {
+          "objects": 5000,
+          "packets_per_object": 16,
+          "packets_total": 80000
+        },
+        "total_packets": 96000
+      }
+    },
+    "budget_0.250/uniform": {
+      "i2t_R@1": 50.9,
+      "t2i_R@1": 35.08,
+      "i2t_R@5": 77.6,
+      "t2i_R@5": 66.28,
+      "i2t_R@10": 84.2,
+      "t2i_R@10": 77.46,
+      "rsum": 391.52,
+      "packet_accounting": {
+        "image": {
+          "objects": 1000,
+          "packets_per_object": 16,
+          "packets_total": 16000
+        },
+        "text": {
+          "objects": 5000,
+          "packets_per_object": 16,
+          "packets_total": 80000
+        },
+        "total_packets": 96000
+      }
+    },
+    "budget_0.250/attention": {
+      "i2t_R@1": 44.9,
+      "t2i_R@1": 31.22,
+      "i2t_R@5": 72.7,
+      "t2i_R@5": 60.68,
+      "i2t_R@10": 82.3,
+      "t2i_R@10": 72.64,
+      "rsum": 364.44,
+      "packet_accounting": {
+        "image": {
+          "objects": 1000,
+          "packets_per_object": 16,
+          "packets_total": 16000
+        },
+        "text": {
+          "objects": 5000,
+          "packets_per_object": 16,
+          "packets_total": 80000
+        },
+        "total_packets": 96000
+      }
+    },
+    "budget_0.250/random": {
+      "i2t_R@1": 50.0,
+      "t2i_R@1": 35.42,
+      "i2t_R@5": 77.3,
+      "t2i_R@5": 65.76,
+      "i2t_R@10": 85.4,
+      "t2i_R@10": 76.68,
+      "rsum": 390.56,
+      "packet_accounting": {
+        "image": {
+          "objects": 1000,
+          "packets_per_object": 16,
+          "packets_total": 16000
+        },
+        "text": {
+          "objects": 5000,
+          "packets_per_object": 16,
+          "packets_total": 80000
+        },
+        "total_packets": 96000
+      }
+    },
+    "budget_0.500/predicted": {
+      "i2t_R@1": 65.9,
+      "t2i_R@1": 51.14,
+      "i2t_R@5": 88.2,
+      "t2i_R@5": 80.48,
+      "i2t_R@10": 94.7,
+      "t2i_R@10": 88.96,
+      "rsum": 469.38,
+      "packet_accounting": {
+        "image": {
+          "objects": 1000,
+          "packets_per_object": 32,
+          "packets_total": 32000
+        },
+        "text": {
+          "objects": 5000,
+          "packets_per_object": 32,
+          "packets_total": 160000
+        },
+        "total_packets": 192000
+      }
+    },
+    "budget_0.500/uniform": {
+      "i2t_R@1": 56.5,
+      "t2i_R@1": 42.94,
+      "i2t_R@5": 80.4,
+      "t2i_R@5": 72.76,
+      "i2t_R@10": 89.4,
+      "t2i_R@10": 82.54,
+      "rsum": 424.54,
+      "packet_accounting": {
+        "image": {
+          "objects": 1000,
+          "packets_per_object": 32,
+          "packets_total": 32000
+        },
+        "text": {
+          "objects": 5000,
+          "packets_per_object": 32,
+          "packets_total": 160000
+        },
+        "total_packets": 192000
+      }
+    },
+    "budget_0.500/attention": {
+      "i2t_R@1": 50.2,
+      "t2i_R@1": 35.74,
+      "i2t_R@5": 79.4,
+      "t2i_R@5": 67.42,
+      "i2t_R@10": 87.9,
+      "t2i_R@10": 79.1,
+      "rsum": 399.76,
+      "packet_accounting": {
+        "image": {
+          "objects": 1000,
+          "packets_per_object": 32,
+          "packets_total": 32000
+        },
+        "text": {
+          "objects": 5000,
+          "packets_per_object": 32,
+          "packets_total": 160000
+        },
+        "total_packets": 192000
+      }
+    },
+    "budget_0.500/random": {
+      "i2t_R@1": 54.1,
+      "t2i_R@1": 41.16,
+      "i2t_R@5": 81.1,
+      "t2i_R@5": 72.12,
+      "i2t_R@10": 89.1,
+      "t2i_R@10": 81.7,
+      "rsum": 419.28,
+      "packet_accounting": {
+        "image": {
+          "objects": 1000,
+          "packets_per_object": 32,
+          "packets_total": 32000
+        },
+        "text": {
+          "objects": 5000,
+          "packets_per_object": 32,
+          "packets_total": 160000
+        },
+        "total_packets": 192000
+      }
+    },
+    "budget_0.750/predicted": {
+      "i2t_R@1": 64.9,
+      "t2i_R@1": 51.26,
+      "i2t_R@5": 89.2,
+      "t2i_R@5": 80.92,
+      "i2t_R@10": 95.2,
+      "t2i_R@10": 88.5,
+      "rsum": 469.98,
+      "packet_accounting": {
+        "image": {
+          "objects": 1000,
+          "packets_per_object": 48,
+          "packets_total": 48000
+        },
+        "text": {
+          "objects": 5000,
+          "packets_per_object": 48,
+          "packets_total": 240000
+        },
+        "total_packets": 288000
+      }
+    },
+    "budget_0.750/uniform": {
+      "i2t_R@1": 62.2,
+      "t2i_R@1": 46.64,
+      "i2t_R@5": 84.6,
+      "t2i_R@5": 75.9,
+      "i2t_R@10": 91.2,
+      "t2i_R@10": 84.7,
+      "rsum": 445.24,
+      "packet_accounting": {
+        "image": {
+          "objects": 1000,
+          "packets_per_object": 48,
+          "packets_total": 48000
+        },
+        "text": {
+          "objects": 5000,
+          "packets_per_object": 48,
+          "packets_total": 240000
+        },
+        "total_packets": 288000
+      }
+    },
+    "budget_0.750/attention": {
+      "i2t_R@1": 56.0,
+      "t2i_R@1": 42.36,
+      "i2t_R@5": 83.0,
+      "t2i_R@5": 73.64,
+      "i2t_R@10": 89.1,
+      "t2i_R@10": 83.4,
+      "rsum": 427.5,
+      "packet_accounting": {
+        "image": {
+          "objects": 1000,
+          "packets_per_object": 48,
+          "packets_total": 48000
+        },
+        "text": {
+          "objects": 5000,
+          "packets_per_object": 48,
+          "packets_total": 240000
+        },
+        "total_packets": 288000
+      }
+    },
+    "budget_0.750/random": {
+      "i2t_R@1": 61.2,
+      "t2i_R@1": 46.16,
+      "i2t_R@5": 84.3,
+      "t2i_R@5": 75.06,
+      "i2t_R@10": 90.3,
+      "t2i_R@10": 84.3,
+      "rsum": 441.32,
+      "packet_accounting": {
+        "image": {
+          "objects": 1000,
+          "packets_per_object": 48,
+          "packets_total": 48000
+        },
+        "text": {
+          "objects": 5000,
+          "packets_per_object": 48,
+          "packets_total": 240000
+        },
+        "total_packets": 288000
+      }
+    }
+  },
+  "progress_log": "/home/yuhualong/SSQA/importance_ckpt_v3/full_pool_retrieval_v3_progress.jsonl"
+}

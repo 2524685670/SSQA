@@ -1,0 +1,2437 @@
+{
+  "date": "2026-10-15",
+  "state": "AWAITING_USER_APPROVAL",
+  "executed": false,
+  "root": "/home/yuhualong/SSQA",
+  "recommended_delete": [
+    {
+      "path": "global_anchor_ckpt_v1/protected_smoke.json",
+      "bytes": 6000,
+      "sha256": "d1c19fae238eaedc9d230e7002e75de4e45e15f790dbe86c5f5c2abb8b2348ac",
+      "reason": "V1 旧评测采用了后来修正的全局评分归一化口径，不能用于当前正式性能比较；其中 smoke 还是小样本接口测试。保留 V1 模型和训练记录。",
+      "category": "V1旧口径评测",
+      "id": "A001"
+    },
+    {
+      "path": "global_anchor_ckpt_v1/protected_smoke.jsonl",
+      "bytes": 2889,
+      "sha256": "4b576403ef3c25cbc6019da3960e5e756a10ec90ff20ce9bf367d6cef7800575",
+      "reason": "V1 旧评测采用了后来修正的全局评分归一化口径，不能用于当前正式性能比较；其中 smoke 还是小样本接口测试。保留 V1 模型和训练记录。",
+      "category": "V1旧口径评测",
+      "id": "A002"
+    },
+    {
+      "path": "global_anchor_ckpt_v1/protected_full_pool.json",
+      "bytes": 16983,
+      "sha256": "5aed62c94c50f095f33a491670bea3a714f54f830791ab079b1676027726b8e5",
+      "reason": "V1 旧评测采用了后来修正的全局评分归一化口径，不能用于当前正式性能比较；其中 smoke 还是小样本接口测试。保留 V1 模型和训练记录。",
+      "category": "V1旧口径评测",
+      "id": "A003"
+    },
+    {
+      "path": "global_anchor_ckpt_v1/protected_full_pool.jsonl",
+      "bytes": 11177,
+      "sha256": "31ab1aa06196c17de6e5893c0bad3b05fc071db2dfd5a183c65f3a5734029278",
+      "reason": "V1 旧评测采用了后来修正的全局评分归一化口径，不能用于当前正式性能比较；其中 smoke 还是小样本接口测试。保留 V1 模型和训练记录。",
+      "category": "V1旧口径评测",
+      "id": "A004"
+    },
+    {
+      "path": "global_anchor_eval_console.log",
+      "bytes": 201933,
+      "sha256": "86308ba012e7f893cea98217941c923c7c9d1dde67e1b680ae882c1621d2ed7b",
+      "reason": "对应 V1 旧口径或小样本 smoke 评测，当前正式结果不采用这些分数。",
+      "category": "V1旧口径控制台",
+      "id": "A005"
+    },
+    {
+      "path": "global_anchor_smoke_console.log",
+      "bytes": 123456,
+      "sha256": "0c523423c33bdf09b191f82cf32cb792ba5c34656f48a1916733990b092c04a4",
+      "reason": "对应 V1 旧口径或小样本 smoke 评测，当前正式结果不采用这些分数。",
+      "category": "V1旧口径控制台",
+      "id": "A006"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/protected_full_pool.json",
+      "bytes": 203771,
+      "sha256": "888fe0d5aaa81b7822a8bab5980c3c508a3f2cd48fefbfe96079032bb2aa2219",
+      "reason": "初轮 3 次信道实现结果的 62/62 条记录已逐条确认完整包含于正式 protected_rate_sweep.json；保留正式 1002 条结果及其 reused_from 元数据。删除后不再保有初轮独立源文件，数值记录仍在正式结果中。",
+      "category": "V2已覆盖初轮结果",
+      "covered_by": "global_anchor_ckpt_v2/protected_rate_sweep.json",
+      "id": "A007"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/protected_full_pool.jsonl",
+      "bytes": 129877,
+      "sha256": "72610bd01c16b78a6b1f086e1e9d0ffdd3cc0a30eb062c650ad4da13e8c5d6ae",
+      "reason": "初轮 3 次信道实现结果的 62/62 条记录已逐条确认完整包含于正式 protected_rate_sweep.json；保留正式 1002 条结果及其 reused_from 元数据。删除后不再保有初轮独立源文件，数值记录仍在正式结果中。",
+      "category": "V2已覆盖初轮结果",
+      "covered_by": "global_anchor_ckpt_v2/protected_rate_sweep.json",
+      "id": "A008"
+    },
+    {
+      "path": "global_anchor_v2_eval_console.log",
+      "bytes": 775817,
+      "sha256": "9206a74676a706388e8af15a5c7d47a2b4d0af097f28ea513c1d567750d11fc4",
+      "reason": "初轮 3 次信道实现结果的 62/62 条记录已逐条确认完整包含于正式 protected_rate_sweep.json；保留正式 1002 条结果及其 reused_from 元数据。删除后不再保有初轮独立源文件，数值记录仍在正式结果中。",
+      "category": "V2已覆盖初轮结果",
+      "covered_by": "global_anchor_ckpt_v2/protected_rate_sweep.json",
+      "id": "A009"
+    },
+    {
+      "path": "importance_ckpt_v3/allocation_eval_v3.json",
+      "bytes": 4378,
+      "sha256": "41e7a94d51f1efa2f1644bf95161bb8a57d31d576fec7b2c50b458e7d7f921a9",
+      "reason": "早期 25 批/1000 行批内分配检查；其 26 行审计日志（含起始记录）是完整 125 批日志的逐行相同前缀。保留完整批内评测和完整候选库评测；best 目录内该日志也与小样本日志完全相同。",
+      "category": "已覆盖小规模分配检查",
+      "covered_by": "importance_ckpt_v3/allocation_eval_v3_full_batches.jsonl",
+      "id": "A010"
+    },
+    {
+      "path": "importance_ckpt_v3/allocation_eval_v3_batches.jsonl",
+      "bytes": 68708,
+      "sha256": "4b749e1de332111eaa4b347fcbdabf6948b2f557ae1e7f99cc63ccf17b4214a6",
+      "reason": "早期 25 批/1000 行批内分配检查；其 26 行审计日志（含起始记录）是完整 125 批日志的逐行相同前缀。保留完整批内评测和完整候选库评测；best 目录内该日志也与小样本日志完全相同。",
+      "category": "已覆盖小规模分配检查",
+      "covered_by": "importance_ckpt_v3/allocation_eval_v3_full_batches.jsonl",
+      "id": "A011"
+    },
+    {
+      "path": "importance_ckpt_v3/best/allocation_eval_log.jsonl",
+      "bytes": 68708,
+      "sha256": "4b749e1de332111eaa4b347fcbdabf6948b2f557ae1e7f99cc63ccf17b4214a6",
+      "reason": "早期 25 批/1000 行批内分配检查；其 26 行审计日志（含起始记录）是完整 125 批日志的逐行相同前缀。保留完整批内评测和完整候选库评测；best 目录内该日志也与小样本日志完全相同。",
+      "category": "已覆盖小规模分配检查",
+      "covered_by": "importance_ckpt_v3/allocation_eval_v3_full_batches.jsonl",
+      "id": "A012"
+    },
+    {
+      "path": "importance_v3_allocation_console.log",
+      "bytes": 126598,
+      "sha256": "080371029c5f1d6bb849e08535af775d2218fb8827e729cd295786be8c0e1e69",
+      "reason": "早期 25 批/1000 行批内分配检查；其 26 行审计日志（含起始记录）是完整 125 批日志的逐行相同前缀。保留完整批内评测和完整候选库评测；best 目录内该日志也与小样本日志完全相同。",
+      "category": "已覆盖小规模分配检查",
+      "covered_by": "importance_ckpt_v3/allocation_eval_v3_full_batches.jsonl",
+      "id": "A013"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration.jsonl",
+      "bytes": 950704,
+      "sha256": "4687db58c5cde9277735c07daab30686d7145b3c184e6009a2511ebdd5bed9e7",
+      "reason": "逐条验证 JSONL 全部内容已包含于同名 JSON 的 results，且行数一致。默认保留原始 JSON；此重复逐项日志可删除。早期单阈值粗网格，旧选择规则；保留其独有验证扫描记录作历史证据。",
+      "category": "旧研究重复JSONL",
+      "covered_by": "global_anchor_ckpt_v2/stop_calibration.json",
+      "id": "A014"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_report/paired_differences.csv",
+      "bytes": 80,
+      "sha256": "64dcaea8a8a869c471683ec392f2c12325681694fb464bbdb2c89942faa4b0eb",
+      "reason": "旧研究的派生图表/统计表，不用于当前正式结论；默认保留同名原始 JSON。早期单阈值粗网格，旧选择规则；保留其独有验证扫描记录作历史证据。",
+      "category": "旧研究派生报告",
+      "derived_from": "global_anchor_ckpt_v2/stop_calibration.json",
+      "id": "A015"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_report/rate_i2t_R1.pdf",
+      "bytes": 32005,
+      "sha256": "f9912aa80be876a80705fccc5b5b01daaba207745e603c110eab11b37ea7367b",
+      "reason": "旧研究的派生图表/统计表，不用于当前正式结论；默认保留同名原始 JSON。早期单阈值粗网格，旧选择规则；保留其独有验证扫描记录作历史证据。",
+      "category": "旧研究派生报告",
+      "derived_from": "global_anchor_ckpt_v2/stop_calibration.json",
+      "id": "A016"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_report/rate_i2t_R1.png",
+      "bytes": 204622,
+      "sha256": "c9d564c5bbe4d2a434d4b567df974eae112397a615fa5afd0fb97d0f9b78297c",
+      "reason": "旧研究的派生图表/统计表，不用于当前正式结论；默认保留同名原始 JSON。早期单阈值粗网格，旧选择规则；保留其独有验证扫描记录作历史证据。",
+      "category": "旧研究派生报告",
+      "derived_from": "global_anchor_ckpt_v2/stop_calibration.json",
+      "id": "A017"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_report/rate_rsum.pdf",
+      "bytes": 32344,
+      "sha256": "759692e8894f9aa9131cf4110862623c3467f8f3dff060ce4b35523f6fb51a51",
+      "reason": "旧研究的派生图表/统计表，不用于当前正式结论；默认保留同名原始 JSON。早期单阈值粗网格，旧选择规则；保留其独有验证扫描记录作历史证据。",
+      "category": "旧研究派生报告",
+      "derived_from": "global_anchor_ckpt_v2/stop_calibration.json",
+      "id": "A018"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_report/rate_rsum.png",
+      "bytes": 222393,
+      "sha256": "f9616139310012f62145786a4629587157608ea405eb432e7338f8de4d85be6e",
+      "reason": "旧研究的派生图表/统计表，不用于当前正式结论；默认保留同名原始 JSON。早期单阈值粗网格，旧选择规则；保留其独有验证扫描记录作历史证据。",
+      "category": "旧研究派生报告",
+      "derived_from": "global_anchor_ckpt_v2/stop_calibration.json",
+      "id": "A019"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_report/rate_t2i_R1.pdf",
+      "bytes": 31759,
+      "sha256": "997cc53d3ce99fb89b44419f70ec5c7510c8f57683580a04895aeda159eb0a0e",
+      "reason": "旧研究的派生图表/统计表，不用于当前正式结论；默认保留同名原始 JSON。早期单阈值粗网格，旧选择规则；保留其独有验证扫描记录作历史证据。",
+      "category": "旧研究派生报告",
+      "derived_from": "global_anchor_ckpt_v2/stop_calibration.json",
+      "id": "A020"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_report/rate_t2i_R1.png",
+      "bytes": 202641,
+      "sha256": "972481858ef46c2f3aa0ae90585c5a39c3559c2e991b6f04a1122bdee1ae7281",
+      "reason": "旧研究的派生图表/统计表，不用于当前正式结论；默认保留同名原始 JSON。早期单阈值粗网格，旧选择规则；保留其独有验证扫描记录作历史证据。",
+      "category": "旧研究派生报告",
+      "derived_from": "global_anchor_ckpt_v2/stop_calibration.json",
+      "id": "A021"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_report/report_info.json",
+      "bytes": 1770,
+      "sha256": "beee1f078b6bde1c4e9db69066a1e17634d18695761120c9169468f0d88d4d8d",
+      "reason": "旧研究的派生图表/统计表，不用于当前正式结论；默认保留同名原始 JSON。早期单阈值粗网格，旧选择规则；保留其独有验证扫描记录作历史证据。",
+      "category": "旧研究派生报告",
+      "derived_from": "global_anchor_ckpt_v2/stop_calibration.json",
+      "id": "A022"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_report/summary.csv",
+      "bytes": 475564,
+      "sha256": "e33e9ae7842cb858f961bf923a178bb3663935a2661ac3a810245f44e53087b2",
+      "reason": "旧研究的派生图表/统计表，不用于当前正式结论；默认保留同名原始 JSON。早期单阈值粗网格，旧选择规则；保留其独有验证扫描记录作历史证据。",
+      "category": "旧研究派生报告",
+      "derived_from": "global_anchor_ckpt_v2/stop_calibration.json",
+      "id": "A023"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_fine.jsonl",
+      "bytes": 2261138,
+      "sha256": "e93ed3a200ce8d93e70f133c49a814f681653a4732c83114bf921cfd7027672d",
+      "reason": "逐条验证 JSONL 全部内容已包含于同名 JSON 的 results，且行数一致。默认保留原始 JSON；此重复逐项日志可删除。第二轮单阈值细网格；已被动作分类双阈值与质量优先规则取代，但有独有扫描点。",
+      "category": "旧研究重复JSONL",
+      "covered_by": "global_anchor_ckpt_v2/stop_calibration_fine.json",
+      "id": "A024"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_fine_report/calibration_candidates.csv",
+      "bytes": 20402,
+      "sha256": "41c736224ae2f293ccf5785ade252da5d9bf9ba657f344d29d6680e0b2ef7fb9",
+      "reason": "旧研究的派生图表/统计表，不用于当前正式结论；默认保留同名原始 JSON。第二轮单阈值细网格；已被动作分类双阈值与质量优先规则取代，但有独有扫描点。",
+      "category": "旧研究派生报告",
+      "derived_from": "global_anchor_ckpt_v2/stop_calibration_fine.json",
+      "id": "A025"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_fine_report/paired_differences.csv",
+      "bytes": 80,
+      "sha256": "64dcaea8a8a869c471683ec392f2c12325681694fb464bbdb2c89942faa4b0eb",
+      "reason": "旧研究的派生图表/统计表，不用于当前正式结论；默认保留同名原始 JSON。第二轮单阈值细网格；已被动作分类双阈值与质量优先规则取代，但有独有扫描点。",
+      "category": "旧研究派生报告",
+      "derived_from": "global_anchor_ckpt_v2/stop_calibration_fine.json",
+      "id": "A026"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_fine_report/rate_i2t_R1.pdf",
+      "bytes": 40174,
+      "sha256": "e364728d21be78fbfbb34a0c61c8ef5f6ec37322efa9c08dfcf587e4cd9d1599",
+      "reason": "旧研究的派生图表/统计表，不用于当前正式结论；默认保留同名原始 JSON。第二轮单阈值细网格；已被动作分类双阈值与质量优先规则取代，但有独有扫描点。",
+      "category": "旧研究派生报告",
+      "derived_from": "global_anchor_ckpt_v2/stop_calibration_fine.json",
+      "id": "A027"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_fine_report/rate_i2t_R1.png",
+      "bytes": 282219,
+      "sha256": "e207d8da3fbcb84e18b94bcee86bea5959f9ea209b1c43c5bf531abfe84b84f4",
+      "reason": "旧研究的派生图表/统计表，不用于当前正式结论；默认保留同名原始 JSON。第二轮单阈值细网格；已被动作分类双阈值与质量优先规则取代，但有独有扫描点。",
+      "category": "旧研究派生报告",
+      "derived_from": "global_anchor_ckpt_v2/stop_calibration_fine.json",
+      "id": "A028"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_fine_report/rate_rsum.pdf",
+      "bytes": 40003,
+      "sha256": "7aa24f50965d4e1ab17032da6fae8b6f09e6f351fae7a0649c27223a952123f0",
+      "reason": "旧研究的派生图表/统计表，不用于当前正式结论；默认保留同名原始 JSON。第二轮单阈值细网格；已被动作分类双阈值与质量优先规则取代，但有独有扫描点。",
+      "category": "旧研究派生报告",
+      "derived_from": "global_anchor_ckpt_v2/stop_calibration_fine.json",
+      "id": "A029"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_fine_report/rate_rsum.png",
+      "bytes": 314818,
+      "sha256": "8ebbbbab3d8c2d81d3351ad9a11856efe7bffcedac06a89f5922020d6632f1b8",
+      "reason": "旧研究的派生图表/统计表，不用于当前正式结论；默认保留同名原始 JSON。第二轮单阈值细网格；已被动作分类双阈值与质量优先规则取代，但有独有扫描点。",
+      "category": "旧研究派生报告",
+      "derived_from": "global_anchor_ckpt_v2/stop_calibration_fine.json",
+      "id": "A030"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_fine_report/rate_t2i_R1.pdf",
+      "bytes": 40336,
+      "sha256": "a32e90b32d7c54e9f6b582c5078e1d84082ce29b25a29ea2ac32b6a16dd80f12",
+      "reason": "旧研究的派生图表/统计表，不用于当前正式结论；默认保留同名原始 JSON。第二轮单阈值细网格；已被动作分类双阈值与质量优先规则取代，但有独有扫描点。",
+      "category": "旧研究派生报告",
+      "derived_from": "global_anchor_ckpt_v2/stop_calibration_fine.json",
+      "id": "A031"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_fine_report/rate_t2i_R1.png",
+      "bytes": 293403,
+      "sha256": "4cc5f1469468622268fd1601c7be66a2d5661a0a288b88c634c633baa8b020e6",
+      "reason": "旧研究的派生图表/统计表，不用于当前正式结论；默认保留同名原始 JSON。第二轮单阈值细网格；已被动作分类双阈值与质量优先规则取代，但有独有扫描点。",
+      "category": "旧研究派生报告",
+      "derived_from": "global_anchor_ckpt_v2/stop_calibration_fine.json",
+      "id": "A032"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_fine_report/report_info.json",
+      "bytes": 1905,
+      "sha256": "21e6b9040d33759a6529c9e250bfe645fe03dd8dc9100973e96c6e7417f42e64",
+      "reason": "旧研究的派生图表/统计表，不用于当前正式结论；默认保留同名原始 JSON。第二轮单阈值细网格；已被动作分类双阈值与质量优先规则取代，但有独有扫描点。",
+      "category": "旧研究派生报告",
+      "derived_from": "global_anchor_ckpt_v2/stop_calibration_fine.json",
+      "id": "A033"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_fine_report/stop_action_diagnostics.csv",
+      "bytes": 259322,
+      "sha256": "dd77aa823963af1fce14165f641c3c2cd3c9c5bbf4e5afb93a7ebed60800f1a1",
+      "reason": "旧研究的派生图表/统计表，不用于当前正式结论；默认保留同名原始 JSON。第二轮单阈值细网格；已被动作分类双阈值与质量优先规则取代，但有独有扫描点。",
+      "category": "旧研究派生报告",
+      "derived_from": "global_anchor_ckpt_v2/stop_calibration_fine.json",
+      "id": "A034"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_fine_report/summary.csv",
+      "bytes": 870047,
+      "sha256": "e50e02a196f0751dd60810cb1150550ea79a8764e78bf908b2075983f7c4c490",
+      "reason": "旧研究的派生图表/统计表，不用于当前正式结论；默认保留同名原始 JSON。第二轮单阈值细网格；已被动作分类双阈值与质量优先规则取代，但有独有扫描点。",
+      "category": "旧研究派生报告",
+      "derived_from": "global_anchor_ckpt_v2/stop_calibration_fine.json",
+      "id": "A035"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_actions.jsonl",
+      "bytes": 1064220,
+      "sha256": "4a265507d860a2fc8401181ee0a761018b1ce10298c5d83c39e698b3e0d67275",
+      "reason": "逐条验证 JSONL 全部内容已包含于同名 JSON 的 results，且行数一致。默认保留原始 JSON；此重复逐项日志可删除。20 dB/0% 初始双阈值 16 组合；后续网格改变，当前正式选择不直接依赖它，但它有独有组合。",
+      "category": "旧研究重复JSONL",
+      "covered_by": "global_anchor_ckpt_v2/stop_calibration_actions.json",
+      "id": "A036"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_actions_report/calibration_candidates.csv",
+      "bytes": 17876,
+      "sha256": "a022bac85df6128983f79b8407bdbbcbceaecdb843ffc1c209a62c3831ab2de5",
+      "reason": "旧研究的派生图表/统计表，不用于当前正式结论；默认保留同名原始 JSON。20 dB/0% 初始双阈值 16 组合；后续网格改变，当前正式选择不直接依赖它，但它有独有组合。",
+      "category": "旧研究派生报告",
+      "derived_from": "global_anchor_ckpt_v2/stop_calibration_actions.json",
+      "id": "A037"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_actions_report/paired_differences.csv",
+      "bytes": 80,
+      "sha256": "64dcaea8a8a869c471683ec392f2c12325681694fb464bbdb2c89942faa4b0eb",
+      "reason": "旧研究的派生图表/统计表，不用于当前正式结论；默认保留同名原始 JSON。20 dB/0% 初始双阈值 16 组合；后续网格改变，当前正式选择不直接依赖它，但它有独有组合。",
+      "category": "旧研究派生报告",
+      "derived_from": "global_anchor_ckpt_v2/stop_calibration_actions.json",
+      "id": "A038"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_actions_report/rate_i2t_R1.pdf",
+      "bytes": 28070,
+      "sha256": "2a9a16bb3d5b23b62f4dbd34da99e9262067cc14f7ae2b084e85d8718689c185",
+      "reason": "旧研究的派生图表/统计表，不用于当前正式结论；默认保留同名原始 JSON。20 dB/0% 初始双阈值 16 组合；后续网格改变，当前正式选择不直接依赖它，但它有独有组合。",
+      "category": "旧研究派生报告",
+      "derived_from": "global_anchor_ckpt_v2/stop_calibration_actions.json",
+      "id": "A039"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_actions_report/rate_i2t_R1.png",
+      "bytes": 114162,
+      "sha256": "fcca590a7e54f1b93d37010c3de6ad30326980be450a7b185cc9fc2c9d21a245",
+      "reason": "旧研究的派生图表/统计表，不用于当前正式结论；默认保留同名原始 JSON。20 dB/0% 初始双阈值 16 组合；后续网格改变，当前正式选择不直接依赖它，但它有独有组合。",
+      "category": "旧研究派生报告",
+      "derived_from": "global_anchor_ckpt_v2/stop_calibration_actions.json",
+      "id": "A040"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_actions_report/rate_rsum.pdf",
+      "bytes": 28156,
+      "sha256": "63689ca635e3e080f8e328ea0270caa129dcd801370342df9b6123812c7f70b1",
+      "reason": "旧研究的派生图表/统计表，不用于当前正式结论；默认保留同名原始 JSON。20 dB/0% 初始双阈值 16 组合；后续网格改变，当前正式选择不直接依赖它，但它有独有组合。",
+      "category": "旧研究派生报告",
+      "derived_from": "global_anchor_ckpt_v2/stop_calibration_actions.json",
+      "id": "A041"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_actions_report/rate_rsum.png",
+      "bytes": 107217,
+      "sha256": "392134362aa5300a5d714f31332b5f96bf866831b9a3bbfe95b0630245cba82a",
+      "reason": "旧研究的派生图表/统计表，不用于当前正式结论；默认保留同名原始 JSON。20 dB/0% 初始双阈值 16 组合；后续网格改变，当前正式选择不直接依赖它，但它有独有组合。",
+      "category": "旧研究派生报告",
+      "derived_from": "global_anchor_ckpt_v2/stop_calibration_actions.json",
+      "id": "A042"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_actions_report/rate_t2i_R1.pdf",
+      "bytes": 28477,
+      "sha256": "3a5890b843751477195a66971888a552eae2d4e81cb6a5077e22e3163b0e9cd7",
+      "reason": "旧研究的派生图表/统计表，不用于当前正式结论；默认保留同名原始 JSON。20 dB/0% 初始双阈值 16 组合；后续网格改变，当前正式选择不直接依赖它，但它有独有组合。",
+      "category": "旧研究派生报告",
+      "derived_from": "global_anchor_ckpt_v2/stop_calibration_actions.json",
+      "id": "A043"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_actions_report/rate_t2i_R1.png",
+      "bytes": 110036,
+      "sha256": "25649d9ef344d26c2eecba252d8896925feede4e111f24748c087e5ef9e49acc",
+      "reason": "旧研究的派生图表/统计表，不用于当前正式结论；默认保留同名原始 JSON。20 dB/0% 初始双阈值 16 组合；后续网格改变，当前正式选择不直接依赖它，但它有独有组合。",
+      "category": "旧研究派生报告",
+      "derived_from": "global_anchor_ckpt_v2/stop_calibration_actions.json",
+      "id": "A044"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_actions_report/report_info.json",
+      "bytes": 2035,
+      "sha256": "78f3f019f15f70dc545b59d301c0b069e59ab4fbd7707316419c3766d3b38570",
+      "reason": "旧研究的派生图表/统计表，不用于当前正式结论；默认保留同名原始 JSON。20 dB/0% 初始双阈值 16 组合；后续网格改变，当前正式选择不直接依赖它，但它有独有组合。",
+      "category": "旧研究派生报告",
+      "derived_from": "global_anchor_ckpt_v2/stop_calibration_actions.json",
+      "id": "A045"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_actions_report/stop_action_diagnostics.csv",
+      "bytes": 112187,
+      "sha256": "04ad19750b4fc053a6ae5621e2c27b4e23b136c0d5924ea93611664ac4881b0f",
+      "reason": "旧研究的派生图表/统计表，不用于当前正式结论；默认保留同名原始 JSON。20 dB/0% 初始双阈值 16 组合；后续网格改变，当前正式选择不直接依赖它，但它有独有组合。",
+      "category": "旧研究派生报告",
+      "derived_from": "global_anchor_ckpt_v2/stop_calibration_actions.json",
+      "id": "A046"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_actions_report/summary.csv",
+      "bytes": 471437,
+      "sha256": "83178944e36044393133ab470c8952041ac9ab182b2f10b78fca4fb9db193a03",
+      "reason": "旧研究的派生图表/统计表，不用于当前正式结论；默认保留同名原始 JSON。20 dB/0% 初始双阈值 16 组合；后续网格改变，当前正式选择不直接依赖它，但它有独有组合。",
+      "category": "旧研究派生报告",
+      "derived_from": "global_anchor_ckpt_v2/stop_calibration_actions.json",
+      "id": "A047"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_quality_snr10.jsonl",
+      "bytes": 3341844,
+      "sha256": "03f141234b28188905d4919ec770842b971c087470ab897bb2302a46df333066",
+      "reason": "逐条验证 JSONL 全部内容已包含于同名 JSON 的 results，且行数一致。默认保留原始 JSON；此重复逐项日志可删除。10 dB 两条件初始 750 项验证扫描；最新阈值来自扩展/上界扫描，但此文件包含扩展网格没有的组合。",
+      "category": "旧研究重复JSONL",
+      "covered_by": "global_anchor_ckpt_v2/stop_calibration_quality_snr10.json",
+      "id": "A048"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_quality_snr10_report/calibration_candidates.csv",
+      "bytes": 78537,
+      "sha256": "336c1dd0f6532eb080577554d5fed407ca6897d70c5eb62630da09a0185e2f51",
+      "reason": "旧研究的派生图表/统计表，不用于当前正式结论；默认保留同名原始 JSON。10 dB 两条件初始 750 项验证扫描；最新阈值来自扩展/上界扫描，但此文件包含扩展网格没有的组合。",
+      "category": "旧研究派生报告",
+      "derived_from": "global_anchor_ckpt_v2/stop_calibration_quality_snr10.json",
+      "id": "A049"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_quality_snr10_report/paired_differences.csv",
+      "bytes": 80,
+      "sha256": "64dcaea8a8a869c471683ec392f2c12325681694fb464bbdb2c89942faa4b0eb",
+      "reason": "旧研究的派生图表/统计表，不用于当前正式结论；默认保留同名原始 JSON。10 dB 两条件初始 750 项验证扫描；最新阈值来自扩展/上界扫描，但此文件包含扩展网格没有的组合。",
+      "category": "旧研究派生报告",
+      "derived_from": "global_anchor_ckpt_v2/stop_calibration_quality_snr10.json",
+      "id": "A050"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_quality_snr10_report/rate_i2t_R1.pdf",
+      "bytes": 46287,
+      "sha256": "0f4f1e3c76404c35569256d610bace878e270602fef58eef34274d1e0fd5afa0",
+      "reason": "旧研究的派生图表/统计表，不用于当前正式结论；默认保留同名原始 JSON。10 dB 两条件初始 750 项验证扫描；最新阈值来自扩展/上界扫描，但此文件包含扩展网格没有的组合。",
+      "category": "旧研究派生报告",
+      "derived_from": "global_anchor_ckpt_v2/stop_calibration_quality_snr10.json",
+      "id": "A051"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_quality_snr10_report/rate_i2t_R1.png",
+      "bytes": 207529,
+      "sha256": "3ee8d59a95656ad3167907d8a699ba6389903c978211760a4431ed2160db96ac",
+      "reason": "旧研究的派生图表/统计表，不用于当前正式结论；默认保留同名原始 JSON。10 dB 两条件初始 750 项验证扫描；最新阈值来自扩展/上界扫描，但此文件包含扩展网格没有的组合。",
+      "category": "旧研究派生报告",
+      "derived_from": "global_anchor_ckpt_v2/stop_calibration_quality_snr10.json",
+      "id": "A052"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_quality_snr10_report/rate_rsum.pdf",
+      "bytes": 46389,
+      "sha256": "f4153fa3f700c50a0defa9a4f7227f579b9b7171a654e124adb1d29a92bf6f31",
+      "reason": "旧研究的派生图表/统计表，不用于当前正式结论；默认保留同名原始 JSON。10 dB 两条件初始 750 项验证扫描；最新阈值来自扩展/上界扫描，但此文件包含扩展网格没有的组合。",
+      "category": "旧研究派生报告",
+      "derived_from": "global_anchor_ckpt_v2/stop_calibration_quality_snr10.json",
+      "id": "A053"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_quality_snr10_report/rate_rsum.png",
+      "bytes": 203277,
+      "sha256": "8a31dcabdb0d3ecdf2ac0f036ee82934d43a8f5389cb8f40884a009aa84f519f",
+      "reason": "旧研究的派生图表/统计表，不用于当前正式结论；默认保留同名原始 JSON。10 dB 两条件初始 750 项验证扫描；最新阈值来自扩展/上界扫描，但此文件包含扩展网格没有的组合。",
+      "category": "旧研究派生报告",
+      "derived_from": "global_anchor_ckpt_v2/stop_calibration_quality_snr10.json",
+      "id": "A054"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_quality_snr10_report/rate_t2i_R1.pdf",
+      "bytes": 46075,
+      "sha256": "4c0dabeb79cc0ed65265838624a8bc9bca6df1bffefccd9f11380c0017e0dd96",
+      "reason": "旧研究的派生图表/统计表，不用于当前正式结论；默认保留同名原始 JSON。10 dB 两条件初始 750 项验证扫描；最新阈值来自扩展/上界扫描，但此文件包含扩展网格没有的组合。",
+      "category": "旧研究派生报告",
+      "derived_from": "global_anchor_ckpt_v2/stop_calibration_quality_snr10.json",
+      "id": "A055"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_quality_snr10_report/rate_t2i_R1.png",
+      "bytes": 190074,
+      "sha256": "0a11ff7281fec58cc01feae6c8c32b8562a85af8f3b39a4297de62776442a2fe",
+      "reason": "旧研究的派生图表/统计表，不用于当前正式结论；默认保留同名原始 JSON。10 dB 两条件初始 750 项验证扫描；最新阈值来自扩展/上界扫描，但此文件包含扩展网格没有的组合。",
+      "category": "旧研究派生报告",
+      "derived_from": "global_anchor_ckpt_v2/stop_calibration_quality_snr10.json",
+      "id": "A056"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_quality_snr10_report/report_info.json",
+      "bytes": 2041,
+      "sha256": "5430d1712685359d25e9d5375397ce730687be76baa18f36851baa8cdb46dedf",
+      "reason": "旧研究的派生图表/统计表，不用于当前正式结论；默认保留同名原始 JSON。10 dB 两条件初始 750 项验证扫描；最新阈值来自扩展/上界扫描，但此文件包含扩展网格没有的组合。",
+      "category": "旧研究派生报告",
+      "derived_from": "global_anchor_ckpt_v2/stop_calibration_quality_snr10.json",
+      "id": "A057"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_quality_snr10_report/stop_action_diagnostics.csv",
+      "bytes": 344705,
+      "sha256": "53e95365fee543b3ab192776e4f7fb8f12a13e1da444ebd49bbe5d0caf6a7987",
+      "reason": "旧研究的派生图表/统计表，不用于当前正式结论；默认保留同名原始 JSON。10 dB 两条件初始 750 项验证扫描；最新阈值来自扩展/上界扫描，但此文件包含扩展网格没有的组合。",
+      "category": "旧研究派生报告",
+      "derived_from": "global_anchor_ckpt_v2/stop_calibration_quality_snr10.json",
+      "id": "A058"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_quality_snr10_report/summary.csv",
+      "bytes": 1496501,
+      "sha256": "bf8684cb9e869027edb55165aa04d6eea6494791f8d44ac7de75d3633625f03b",
+      "reason": "旧研究的派生图表/统计表，不用于当前正式结论；默认保留同名原始 JSON。10 dB 两条件初始 750 项验证扫描；最新阈值来自扩展/上界扫描，但此文件包含扩展网格没有的组合。",
+      "category": "旧研究派生报告",
+      "derived_from": "global_anchor_ckpt_v2/stop_calibration_quality_snr10.json",
+      "id": "A059"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_quality_snr20_loss03.jsonl",
+      "bytes": 1668385,
+      "sha256": "2e7cf19ca4d386b29fb590777df6e1845ad79fa2724aec9c716d4c49f6e46ea8",
+      "reason": "逐条验证 JSONL 全部内容已包含于同名 JSON 的 results，且行数一致。默认保留原始 JSON；此重复逐项日志可删除。20 dB/30% 初始 375 项扫描；最新选择采用扩展结果，此文件仍含独有网格点。",
+      "category": "旧研究重复JSONL",
+      "covered_by": "global_anchor_ckpt_v2/stop_calibration_quality_snr20_loss03.json",
+      "id": "A060"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_quality_snr20_loss03_report/calibration_candidates.csv",
+      "bytes": 38492,
+      "sha256": "6623d16060a6b3cf4fbb577e9d7b8e229ab6cdc06b7296a13a165dabcefa11b7",
+      "reason": "旧研究的派生图表/统计表，不用于当前正式结论；默认保留同名原始 JSON。20 dB/30% 初始 375 项扫描；最新选择采用扩展结果，此文件仍含独有网格点。",
+      "category": "旧研究派生报告",
+      "derived_from": "global_anchor_ckpt_v2/stop_calibration_quality_snr20_loss03.json",
+      "id": "A061"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_quality_snr20_loss03_report/paired_differences.csv",
+      "bytes": 80,
+      "sha256": "64dcaea8a8a869c471683ec392f2c12325681694fb464bbdb2c89942faa4b0eb",
+      "reason": "旧研究的派生图表/统计表，不用于当前正式结论；默认保留同名原始 JSON。20 dB/30% 初始 375 项扫描；最新选择采用扩展结果，此文件仍含独有网格点。",
+      "category": "旧研究派生报告",
+      "derived_from": "global_anchor_ckpt_v2/stop_calibration_quality_snr20_loss03.json",
+      "id": "A062"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_quality_snr20_loss03_report/rate_i2t_R1.pdf",
+      "bytes": 33642,
+      "sha256": "af6a9538961f88bc69eadd084be540f57f9313c6e9e727e236e0d4a2b4a93f41",
+      "reason": "旧研究的派生图表/统计表，不用于当前正式结论；默认保留同名原始 JSON。20 dB/30% 初始 375 项扫描；最新选择采用扩展结果，此文件仍含独有网格点。",
+      "category": "旧研究派生报告",
+      "derived_from": "global_anchor_ckpt_v2/stop_calibration_quality_snr20_loss03.json",
+      "id": "A063"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_quality_snr20_loss03_report/rate_i2t_R1.png",
+      "bytes": 143601,
+      "sha256": "3013cff09196e4c18a29d963df97739dc177535a6fdd7d0232ecbc0750b1a80a",
+      "reason": "旧研究的派生图表/统计表，不用于当前正式结论；默认保留同名原始 JSON。20 dB/30% 初始 375 项扫描；最新选择采用扩展结果，此文件仍含独有网格点。",
+      "category": "旧研究派生报告",
+      "derived_from": "global_anchor_ckpt_v2/stop_calibration_quality_snr20_loss03.json",
+      "id": "A064"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_quality_snr20_loss03_report/rate_rsum.pdf",
+      "bytes": 33427,
+      "sha256": "82e0aabee4ff07842b6af415849d58714eddfcb982c9690751f0b0d4db9dbbf7",
+      "reason": "旧研究的派生图表/统计表，不用于当前正式结论；默认保留同名原始 JSON。20 dB/30% 初始 375 项扫描；最新选择采用扩展结果，此文件仍含独有网格点。",
+      "category": "旧研究派生报告",
+      "derived_from": "global_anchor_ckpt_v2/stop_calibration_quality_snr20_loss03.json",
+      "id": "A065"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_quality_snr20_loss03_report/rate_rsum.png",
+      "bytes": 141596,
+      "sha256": "56b8c186128d80bef2b1a538d6bbd1436951104769bc14ca83481c6a682ae51d",
+      "reason": "旧研究的派生图表/统计表，不用于当前正式结论；默认保留同名原始 JSON。20 dB/30% 初始 375 项扫描；最新选择采用扩展结果，此文件仍含独有网格点。",
+      "category": "旧研究派生报告",
+      "derived_from": "global_anchor_ckpt_v2/stop_calibration_quality_snr20_loss03.json",
+      "id": "A066"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_quality_snr20_loss03_report/rate_t2i_R1.pdf",
+      "bytes": 33560,
+      "sha256": "bd84add6f6a8d0de18fea9cb4d07062bf9079641c6283d69f4854817d1a58caa",
+      "reason": "旧研究的派生图表/统计表，不用于当前正式结论；默认保留同名原始 JSON。20 dB/30% 初始 375 项扫描；最新选择采用扩展结果，此文件仍含独有网格点。",
+      "category": "旧研究派生报告",
+      "derived_from": "global_anchor_ckpt_v2/stop_calibration_quality_snr20_loss03.json",
+      "id": "A067"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_quality_snr20_loss03_report/rate_t2i_R1.png",
+      "bytes": 137387,
+      "sha256": "5f386b403808bb7741e0e3e2e4d122b226c3501f90832f08aa9a59b7b3103c5e",
+      "reason": "旧研究的派生图表/统计表，不用于当前正式结论；默认保留同名原始 JSON。20 dB/30% 初始 375 项扫描；最新选择采用扩展结果，此文件仍含独有网格点。",
+      "category": "旧研究派生报告",
+      "derived_from": "global_anchor_ckpt_v2/stop_calibration_quality_snr20_loss03.json",
+      "id": "A068"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_quality_snr20_loss03_report/report_info.json",
+      "bytes": 2048,
+      "sha256": "63d3671eb120f58a0ee49d9d64175fe5a4c752faabe3519ebd46856855e96af9",
+      "reason": "旧研究的派生图表/统计表，不用于当前正式结论；默认保留同名原始 JSON。20 dB/30% 初始 375 项扫描；最新选择采用扩展结果，此文件仍含独有网格点。",
+      "category": "旧研究派生报告",
+      "derived_from": "global_anchor_ckpt_v2/stop_calibration_quality_snr20_loss03.json",
+      "id": "A069"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_quality_snr20_loss03_report/stop_action_diagnostics.csv",
+      "bytes": 170945,
+      "sha256": "5dff507e395028870a54a65ee637bdca52a117462214206212039c286a6c63e2",
+      "reason": "旧研究的派生图表/统计表，不用于当前正式结论；默认保留同名原始 JSON。20 dB/30% 初始 375 项扫描；最新选择采用扩展结果，此文件仍含独有网格点。",
+      "category": "旧研究派生报告",
+      "derived_from": "global_anchor_ckpt_v2/stop_calibration_quality_snr20_loss03.json",
+      "id": "A070"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_quality_snr20_loss03_report/summary.csv",
+      "bytes": 749211,
+      "sha256": "43d922f0b601de20215ce57579cea869cd031e500a15eb49e8c9b1f082481883",
+      "reason": "旧研究的派生图表/统计表，不用于当前正式结论；默认保留同名原始 JSON。20 dB/30% 初始 375 项扫描；最新选择采用扩展结果，此文件仍含独有网格点。",
+      "category": "旧研究派生报告",
+      "derived_from": "global_anchor_ckpt_v2/stop_calibration_quality_snr20_loss03.json",
+      "id": "A071"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/protected_stop_sweep.jsonl",
+      "bytes": 2703583,
+      "sha256": "690a782dc8ab580a2f737304bd97d44e4287aada1ae1df4ceeaac561ba31bdd8",
+      "reason": "逐条验证 JSONL 全部内容已包含于同名 JSON 的 results，且行数一致。默认保留原始 JSON；此重复逐项日志可删除。早期单阈值冻结测试；当前正式 STOP 结果已采用新规则。历史测试包含独有失败诊断，不等同于新方案的重复记录。",
+      "category": "旧研究重复JSONL",
+      "covered_by": "global_anchor_ckpt_v2/protected_stop_sweep.json",
+      "id": "A072"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/protected_stop_sweep_report/paired_differences.csv",
+      "bytes": 713677,
+      "sha256": "55d43c3cce06c749f7968111c0b18014ca40b376ed8d53984d9594d388211025",
+      "reason": "旧研究的派生图表/统计表，不用于当前正式结论；默认保留同名原始 JSON。早期单阈值冻结测试；当前正式 STOP 结果已采用新规则。历史测试包含独有失败诊断，不等同于新方案的重复记录。",
+      "category": "旧研究派生报告",
+      "derived_from": "global_anchor_ckpt_v2/protected_stop_sweep.json",
+      "id": "A073"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/protected_stop_sweep_report/rate_i2t_R1.pdf",
+      "bytes": 34803,
+      "sha256": "715b27a8914a5ce5266118951654aa72a9fac0df83a1185f46ddfaec6eb69373",
+      "reason": "旧研究的派生图表/统计表，不用于当前正式结论；默认保留同名原始 JSON。早期单阈值冻结测试；当前正式 STOP 结果已采用新规则。历史测试包含独有失败诊断，不等同于新方案的重复记录。",
+      "category": "旧研究派生报告",
+      "derived_from": "global_anchor_ckpt_v2/protected_stop_sweep.json",
+      "id": "A074"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/protected_stop_sweep_report/rate_i2t_R1.png",
+      "bytes": 287275,
+      "sha256": "d0ac656ee0931a24d913e50266e41acf06b905f266823c801948028fce5d4ff2",
+      "reason": "旧研究的派生图表/统计表，不用于当前正式结论；默认保留同名原始 JSON。早期单阈值冻结测试；当前正式 STOP 结果已采用新规则。历史测试包含独有失败诊断，不等同于新方案的重复记录。",
+      "category": "旧研究派生报告",
+      "derived_from": "global_anchor_ckpt_v2/protected_stop_sweep.json",
+      "id": "A075"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/protected_stop_sweep_report/rate_rsum.pdf",
+      "bytes": 34485,
+      "sha256": "30d5bd28904683514bb98f230f597150d3a655304bcb26216b06726123a487ad",
+      "reason": "旧研究的派生图表/统计表，不用于当前正式结论；默认保留同名原始 JSON。早期单阈值冻结测试；当前正式 STOP 结果已采用新规则。历史测试包含独有失败诊断，不等同于新方案的重复记录。",
+      "category": "旧研究派生报告",
+      "derived_from": "global_anchor_ckpt_v2/protected_stop_sweep.json",
+      "id": "A076"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/protected_stop_sweep_report/rate_rsum.png",
+      "bytes": 298585,
+      "sha256": "27b5bb7e026581646c4162be2cd823a14579cdeff7873c32abb529e8d384c722",
+      "reason": "旧研究的派生图表/统计表，不用于当前正式结论；默认保留同名原始 JSON。早期单阈值冻结测试；当前正式 STOP 结果已采用新规则。历史测试包含独有失败诊断，不等同于新方案的重复记录。",
+      "category": "旧研究派生报告",
+      "derived_from": "global_anchor_ckpt_v2/protected_stop_sweep.json",
+      "id": "A077"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/protected_stop_sweep_report/rate_t2i_R1.pdf",
+      "bytes": 34297,
+      "sha256": "064219e2d9ffbc885114258c9cefb332eb3c2a388e8060bb72f09f8cc2159e5c",
+      "reason": "旧研究的派生图表/统计表，不用于当前正式结论；默认保留同名原始 JSON。早期单阈值冻结测试；当前正式 STOP 结果已采用新规则。历史测试包含独有失败诊断，不等同于新方案的重复记录。",
+      "category": "旧研究派生报告",
+      "derived_from": "global_anchor_ckpt_v2/protected_stop_sweep.json",
+      "id": "A078"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/protected_stop_sweep_report/rate_t2i_R1.png",
+      "bytes": 277824,
+      "sha256": "8a27a80f656a9bb33b5351cafaf280f2b6179b9d23799cfe72a72f662f770274",
+      "reason": "旧研究的派生图表/统计表，不用于当前正式结论；默认保留同名原始 JSON。早期单阈值冻结测试；当前正式 STOP 结果已采用新规则。历史测试包含独有失败诊断，不等同于新方案的重复记录。",
+      "category": "旧研究派生报告",
+      "derived_from": "global_anchor_ckpt_v2/protected_stop_sweep.json",
+      "id": "A079"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/protected_stop_sweep_report/report_info.json",
+      "bytes": 1776,
+      "sha256": "6dcd9e462068b2a0dd1d24e193e95405b5d9b72cf2e12dfc6e5ceb986615b3ff",
+      "reason": "旧研究的派生图表/统计表，不用于当前正式结论；默认保留同名原始 JSON。早期单阈值冻结测试；当前正式 STOP 结果已采用新规则。历史测试包含独有失败诊断，不等同于新方案的重复记录。",
+      "category": "旧研究派生报告",
+      "derived_from": "global_anchor_ckpt_v2/protected_stop_sweep.json",
+      "id": "A080"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/protected_stop_sweep_report/summary.csv",
+      "bytes": 400917,
+      "sha256": "1690b4386c0ad380afa6cda8470a1dea1faf45cbdebfce91fe9f483145918a51",
+      "reason": "旧研究的派生图表/统计表，不用于当前正式结论；默认保留同名原始 JSON。早期单阈值冻结测试；当前正式 STOP 结果已采用新规则。历史测试包含独有失败诊断，不等同于新方案的重复记录。",
+      "category": "旧研究派生报告",
+      "derived_from": "global_anchor_ckpt_v2/protected_stop_sweep.json",
+      "id": "A081"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/protected_stop_fine_sweep.jsonl",
+      "bytes": 314406,
+      "sha256": "095b8c2bfaad7b04fbed44d2be4c9e7b7e679290dee6c4091df076b1e8aa6565",
+      "reason": "逐条验证 JSONL 全部内容已包含于同名 JSON 的 results，且行数一致。默认保留原始 JSON；此重复逐项日志可删除。单阈值细化后的冻结测试；后来改为分类动作门限与质量优先选优，有独有旧阈值结果。",
+      "category": "旧研究重复JSONL",
+      "covered_by": "global_anchor_ckpt_v2/protected_stop_fine_sweep.json",
+      "id": "A082"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/protected_stop_fine_sweep_report/paired_differences.csv",
+      "bytes": 32900,
+      "sha256": "8ddace9b1df463b10198dbd90ec82d42c6ef68c4953aaf8093cf798e3a565346",
+      "reason": "旧研究的派生图表/统计表，不用于当前正式结论；默认保留同名原始 JSON。单阈值细化后的冻结测试；后来改为分类动作门限与质量优先选优，有独有旧阈值结果。",
+      "category": "旧研究派生报告",
+      "derived_from": "global_anchor_ckpt_v2/protected_stop_fine_sweep.json",
+      "id": "A083"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/protected_stop_fine_sweep_report/rate_i2t_R1.pdf",
+      "bytes": 20352,
+      "sha256": "9cc8ba072b25b61a1707c204db3331701e8844a5e34367e0b9e01b3bc5ac512e",
+      "reason": "旧研究的派生图表/统计表，不用于当前正式结论；默认保留同名原始 JSON。单阈值细化后的冻结测试；后来改为分类动作门限与质量优先选优，有独有旧阈值结果。",
+      "category": "旧研究派生报告",
+      "derived_from": "global_anchor_ckpt_v2/protected_stop_fine_sweep.json",
+      "id": "A084"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/protected_stop_fine_sweep_report/rate_i2t_R1.png",
+      "bytes": 80879,
+      "sha256": "f3f1fae0685331e83a73eebe3b885a94aa6635249a3312697ae14e951ca6e462",
+      "reason": "旧研究的派生图表/统计表，不用于当前正式结论；默认保留同名原始 JSON。单阈值细化后的冻结测试；后来改为分类动作门限与质量优先选优，有独有旧阈值结果。",
+      "category": "旧研究派生报告",
+      "derived_from": "global_anchor_ckpt_v2/protected_stop_fine_sweep.json",
+      "id": "A085"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/protected_stop_fine_sweep_report/rate_rsum.pdf",
+      "bytes": 20157,
+      "sha256": "563ec2d076a6d35a20954533c5b860713f94a7a7ad8cd108dce6eb77c76de076",
+      "reason": "旧研究的派生图表/统计表，不用于当前正式结论；默认保留同名原始 JSON。单阈值细化后的冻结测试；后来改为分类动作门限与质量优先选优，有独有旧阈值结果。",
+      "category": "旧研究派生报告",
+      "derived_from": "global_anchor_ckpt_v2/protected_stop_fine_sweep.json",
+      "id": "A086"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/protected_stop_fine_sweep_report/rate_rsum.png",
+      "bytes": 80996,
+      "sha256": "9ef99284b79e14ffe8b92c85bf22363e652f7c72e5b76fd862d73b613fa35d0c",
+      "reason": "旧研究的派生图表/统计表，不用于当前正式结论；默认保留同名原始 JSON。单阈值细化后的冻结测试；后来改为分类动作门限与质量优先选优，有独有旧阈值结果。",
+      "category": "旧研究派生报告",
+      "derived_from": "global_anchor_ckpt_v2/protected_stop_fine_sweep.json",
+      "id": "A087"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/protected_stop_fine_sweep_report/rate_t2i_R1.pdf",
+      "bytes": 19875,
+      "sha256": "314bf0b8b966917898353a8085d977b0839d0d5970b5c63a43d385dbaeb5d5a2",
+      "reason": "旧研究的派生图表/统计表，不用于当前正式结论；默认保留同名原始 JSON。单阈值细化后的冻结测试；后来改为分类动作门限与质量优先选优，有独有旧阈值结果。",
+      "category": "旧研究派生报告",
+      "derived_from": "global_anchor_ckpt_v2/protected_stop_fine_sweep.json",
+      "id": "A088"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/protected_stop_fine_sweep_report/rate_t2i_R1.png",
+      "bytes": 78182,
+      "sha256": "9dd3cba7d08a2692a648b4ceed3a00be8948e1f07736be07e1e30419dd730d4a",
+      "reason": "旧研究的派生图表/统计表，不用于当前正式结论；默认保留同名原始 JSON。单阈值细化后的冻结测试；后来改为分类动作门限与质量优先选优，有独有旧阈值结果。",
+      "category": "旧研究派生报告",
+      "derived_from": "global_anchor_ckpt_v2/protected_stop_fine_sweep.json",
+      "id": "A089"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/protected_stop_fine_sweep_report/report_info.json",
+      "bytes": 1909,
+      "sha256": "5f87eaed9216cca11d303436a8f91ae69811ec1ed8a83c15a3430a4cfd689b56",
+      "reason": "旧研究的派生图表/统计表，不用于当前正式结论；默认保留同名原始 JSON。单阈值细化后的冻结测试；后来改为分类动作门限与质量优先选优，有独有旧阈值结果。",
+      "category": "旧研究派生报告",
+      "derived_from": "global_anchor_ckpt_v2/protected_stop_fine_sweep.json",
+      "id": "A090"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/protected_stop_fine_sweep_report/stop_action_diagnostics.csv",
+      "bytes": 23224,
+      "sha256": "96695f0aaa75f048ffd39047e7671cf59fe6eddbd65d7a6f0857cc8fe7ad84b7",
+      "reason": "旧研究的派生图表/统计表，不用于当前正式结论；默认保留同名原始 JSON。单阈值细化后的冻结测试；后来改为分类动作门限与质量优先选优，有独有旧阈值结果。",
+      "category": "旧研究派生报告",
+      "derived_from": "global_anchor_ckpt_v2/protected_stop_fine_sweep.json",
+      "id": "A091"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/protected_stop_fine_sweep_report/summary.csv",
+      "bytes": 41113,
+      "sha256": "f2f19ed60fdf57671b50ad4d9d4f780714aeca103b69f4575ecb969fb33cb09b",
+      "reason": "旧研究的派生图表/统计表，不用于当前正式结论；默认保留同名原始 JSON。单阈值细化后的冻结测试；后来改为分类动作门限与质量优先选优，有独有旧阈值结果。",
+      "category": "旧研究派生报告",
+      "derived_from": "global_anchor_ckpt_v2/protected_stop_fine_sweep.json",
+      "id": "A092"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/protected_stop_actions_add_extended_sweep.jsonl",
+      "bytes": 552242,
+      "sha256": "3f2220c5d5493a858ec6606229da2a14bdcf812ea94e7335e682cae3a75fa77c",
+      "reason": "逐条验证 JSONL 全部内容已包含于同名 JSON 的 results，且行数一致。默认保留原始 JSON；此重复逐项日志可删除。旧选择规则选 [0.007,0] 的冻结测试；当前质量优先规则为 [0.006,0]。旧方案仍有独有测试记录，不能称为完全重复。",
+      "category": "旧研究重复JSONL",
+      "covered_by": "global_anchor_ckpt_v2/protected_stop_actions_add_extended_sweep.json",
+      "id": "A093"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/protected_stop_actions_add_extended_sweep_report/paired_differences.csv",
+      "bytes": 93928,
+      "sha256": "a0ce075b7212fe405ba873a1106db3ea0be8dab7622f9809c72748a8a45c337d",
+      "reason": "旧研究的派生图表/统计表，不用于当前正式结论；默认保留同名原始 JSON。旧选择规则选 [0.007,0] 的冻结测试；当前质量优先规则为 [0.006,0]。旧方案仍有独有测试记录，不能称为完全重复。",
+      "category": "旧研究派生报告",
+      "derived_from": "global_anchor_ckpt_v2/protected_stop_actions_add_extended_sweep.json",
+      "id": "A094"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/protected_stop_actions_add_extended_sweep_report/rate_i2t_R1.pdf",
+      "bytes": 21084,
+      "sha256": "a24009d71399c4cdca6834087df2446d2d2bb7048c7168d7c41343229dfba90a",
+      "reason": "旧研究的派生图表/统计表，不用于当前正式结论；默认保留同名原始 JSON。旧选择规则选 [0.007,0] 的冻结测试；当前质量优先规则为 [0.006,0]。旧方案仍有独有测试记录，不能称为完全重复。",
+      "category": "旧研究派生报告",
+      "derived_from": "global_anchor_ckpt_v2/protected_stop_actions_add_extended_sweep.json",
+      "id": "A095"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/protected_stop_actions_add_extended_sweep_report/rate_i2t_R1.png",
+      "bytes": 90203,
+      "sha256": "e3724399a95699887ca47d7bf4eafa6b73202153827d3744f5caad918be86e04",
+      "reason": "旧研究的派生图表/统计表，不用于当前正式结论；默认保留同名原始 JSON。旧选择规则选 [0.007,0] 的冻结测试；当前质量优先规则为 [0.006,0]。旧方案仍有独有测试记录，不能称为完全重复。",
+      "category": "旧研究派生报告",
+      "derived_from": "global_anchor_ckpt_v2/protected_stop_actions_add_extended_sweep.json",
+      "id": "A096"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/protected_stop_actions_add_extended_sweep_report/rate_rsum.pdf",
+      "bytes": 20876,
+      "sha256": "e0e9887f2c859f196cb14c1faccc3c548fc0f53522ea2a04e4f45547584b89ea",
+      "reason": "旧研究的派生图表/统计表，不用于当前正式结论；默认保留同名原始 JSON。旧选择规则选 [0.007,0] 的冻结测试；当前质量优先规则为 [0.006,0]。旧方案仍有独有测试记录，不能称为完全重复。",
+      "category": "旧研究派生报告",
+      "derived_from": "global_anchor_ckpt_v2/protected_stop_actions_add_extended_sweep.json",
+      "id": "A097"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/protected_stop_actions_add_extended_sweep_report/rate_rsum.png",
+      "bytes": 86521,
+      "sha256": "94f1f81c61a76351dfa3e780d1912d63b3dab8db939a713ff26fa6c5e3cc06cd",
+      "reason": "旧研究的派生图表/统计表，不用于当前正式结论；默认保留同名原始 JSON。旧选择规则选 [0.007,0] 的冻结测试；当前质量优先规则为 [0.006,0]。旧方案仍有独有测试记录，不能称为完全重复。",
+      "category": "旧研究派生报告",
+      "derived_from": "global_anchor_ckpt_v2/protected_stop_actions_add_extended_sweep.json",
+      "id": "A098"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/protected_stop_actions_add_extended_sweep_report/rate_t2i_R1.pdf",
+      "bytes": 20593,
+      "sha256": "89d92d45b213e6169f7ab77862c2b535b7b0bd7f928030f2dcf3e028421a9fa3",
+      "reason": "旧研究的派生图表/统计表，不用于当前正式结论；默认保留同名原始 JSON。旧选择规则选 [0.007,0] 的冻结测试；当前质量优先规则为 [0.006,0]。旧方案仍有独有测试记录，不能称为完全重复。",
+      "category": "旧研究派生报告",
+      "derived_from": "global_anchor_ckpt_v2/protected_stop_actions_add_extended_sweep.json",
+      "id": "A099"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/protected_stop_actions_add_extended_sweep_report/rate_t2i_R1.png",
+      "bytes": 83652,
+      "sha256": "24a18719185f30b08ab78f07cf6c2c09b219920f204415f9d6bd274e2c647507",
+      "reason": "旧研究的派生图表/统计表，不用于当前正式结论；默认保留同名原始 JSON。旧选择规则选 [0.007,0] 的冻结测试；当前质量优先规则为 [0.006,0]。旧方案仍有独有测试记录，不能称为完全重复。",
+      "category": "旧研究派生报告",
+      "derived_from": "global_anchor_ckpt_v2/protected_stop_actions_add_extended_sweep.json",
+      "id": "A100"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/protected_stop_actions_add_extended_sweep_report/report_info.json",
+      "bytes": 2052,
+      "sha256": "567dbada0b14c390edadcba1f41e895b2924de614bc89d14f2801486190c8397",
+      "reason": "旧研究的派生图表/统计表，不用于当前正式结论；默认保留同名原始 JSON。旧选择规则选 [0.007,0] 的冻结测试；当前质量优先规则为 [0.006,0]。旧方案仍有独有测试记录，不能称为完全重复。",
+      "category": "旧研究派生报告",
+      "derived_from": "global_anchor_ckpt_v2/protected_stop_actions_add_extended_sweep.json",
+      "id": "A101"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/protected_stop_actions_add_extended_sweep_report/stop_action_diagnostics.csv",
+      "bytes": 47702,
+      "sha256": "05c3ddffdba90f480ad5efe60d48565e42a5d15e4fb306edb8860b9c2166d6c0",
+      "reason": "旧研究的派生图表/统计表，不用于当前正式结论；默认保留同名原始 JSON。旧选择规则选 [0.007,0] 的冻结测试；当前质量优先规则为 [0.006,0]。旧方案仍有独有测试记录，不能称为完全重复。",
+      "category": "旧研究派生报告",
+      "derived_from": "global_anchor_ckpt_v2/protected_stop_actions_add_extended_sweep.json",
+      "id": "A102"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/protected_stop_actions_add_extended_sweep_report/summary.csv",
+      "bytes": 78206,
+      "sha256": "c442a3b6f71988872a374b8db8a662325019758a2fe1ece07656a1097fecf7e0",
+      "reason": "旧研究的派生图表/统计表，不用于当前正式结论；默认保留同名原始 JSON。旧选择规则选 [0.007,0] 的冻结测试；当前质量优先规则为 [0.006,0]。旧方案仍有独有测试记录，不能称为完全重复。",
+      "category": "旧研究派生报告",
+      "derived_from": "global_anchor_ckpt_v2/protected_stop_actions_add_extended_sweep.json",
+      "id": "A103"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_actions_add_extended.jsonl",
+      "bytes": 1068213,
+      "sha256": "6e92d0ac013188c5b3e85ae3c7b307cfdde0656ef77e7f2a615453f5271f6e5e",
+      "reason": "与同名源 JSON 的 240 条 results 完全重复；源 JSON 必须保留用于核验质量优先重选的 input_sha256。",
+      "category": "重选来源重复JSONL",
+      "covered_by": "global_anchor_ckpt_v2/stop_calibration_actions_add_extended.json",
+      "id": "A104"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_actions_add_extended_report/calibration_candidates.csv",
+      "bytes": 18680,
+      "sha256": "64a4c7a51caf2709b067d8920425e34a29731432c679ec8261e5b4e0a158c8de",
+      "reason": "旧选优规则的派生报告；相同 240 项原始验证测量已在 quality_first 中按当前规则重新选优和生成正式报告。保留原始来源 JSON 和重选记录。",
+      "category": "旧选优规则派生报告",
+      "derived_from": "global_anchor_ckpt_v2/stop_calibration_actions_add_extended.json",
+      "id": "A105"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_actions_add_extended_report/paired_differences.csv",
+      "bytes": 80,
+      "sha256": "64dcaea8a8a869c471683ec392f2c12325681694fb464bbdb2c89942faa4b0eb",
+      "reason": "旧选优规则的派生报告；相同 240 项原始验证测量已在 quality_first 中按当前规则重新选优和生成正式报告。保留原始来源 JSON 和重选记录。",
+      "category": "旧选优规则派生报告",
+      "derived_from": "global_anchor_ckpt_v2/stop_calibration_actions_add_extended.json",
+      "id": "A106"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_actions_add_extended_report/rate_i2t_R1.pdf",
+      "bytes": 29540,
+      "sha256": "af60f74d855c84845c8490213937613e1aed728e5fb705c399123019f3a3910e",
+      "reason": "旧选优规则的派生报告；相同 240 项原始验证测量已在 quality_first 中按当前规则重新选优和生成正式报告。保留原始来源 JSON 和重选记录。",
+      "category": "旧选优规则派生报告",
+      "derived_from": "global_anchor_ckpt_v2/stop_calibration_actions_add_extended.json",
+      "id": "A107"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_actions_add_extended_report/rate_i2t_R1.png",
+      "bytes": 131212,
+      "sha256": "5dbfd706386cbab66190b68ea65079c980c1bcac2c4aaa0483cebfdf24a795de",
+      "reason": "旧选优规则的派生报告；相同 240 项原始验证测量已在 quality_first 中按当前规则重新选优和生成正式报告。保留原始来源 JSON 和重选记录。",
+      "category": "旧选优规则派生报告",
+      "derived_from": "global_anchor_ckpt_v2/stop_calibration_actions_add_extended.json",
+      "id": "A108"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_actions_add_extended_report/rate_rsum.pdf",
+      "bytes": 28998,
+      "sha256": "1a4633b2861879f5eeebb80d7f0b175023c51f751c0f1a478beeb6fc809282b1",
+      "reason": "旧选优规则的派生报告；相同 240 项原始验证测量已在 quality_first 中按当前规则重新选优和生成正式报告。保留原始来源 JSON 和重选记录。",
+      "category": "旧选优规则派生报告",
+      "derived_from": "global_anchor_ckpt_v2/stop_calibration_actions_add_extended.json",
+      "id": "A109"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_actions_add_extended_report/rate_rsum.png",
+      "bytes": 126676,
+      "sha256": "3fa01460f02186f7720eb565d1d76d02f07f4d4dc08bde55109ddb79c5c49540",
+      "reason": "旧选优规则的派生报告；相同 240 项原始验证测量已在 quality_first 中按当前规则重新选优和生成正式报告。保留原始来源 JSON 和重选记录。",
+      "category": "旧选优规则派生报告",
+      "derived_from": "global_anchor_ckpt_v2/stop_calibration_actions_add_extended.json",
+      "id": "A110"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_actions_add_extended_report/rate_t2i_R1.pdf",
+      "bytes": 29556,
+      "sha256": "1f6ef3345d6a2396c8d629f3535d86439fff8fbbb6bafef951551e8df0f24c99",
+      "reason": "旧选优规则的派生报告；相同 240 项原始验证测量已在 quality_first 中按当前规则重新选优和生成正式报告。保留原始来源 JSON 和重选记录。",
+      "category": "旧选优规则派生报告",
+      "derived_from": "global_anchor_ckpt_v2/stop_calibration_actions_add_extended.json",
+      "id": "A111"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_actions_add_extended_report/rate_t2i_R1.png",
+      "bytes": 129132,
+      "sha256": "9680effe5edc8ed207a100cecd176960aea3661c5b8306aa129f3b719c162a18",
+      "reason": "旧选优规则的派生报告；相同 240 项原始验证测量已在 quality_first 中按当前规则重新选优和生成正式报告。保留原始来源 JSON 和重选记录。",
+      "category": "旧选优规则派生报告",
+      "derived_from": "global_anchor_ckpt_v2/stop_calibration_actions_add_extended.json",
+      "id": "A112"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_actions_add_extended_report/report_info.json",
+      "bytes": 2048,
+      "sha256": "cd4bd66ce788981913e9136033f3014e16cd5bfe86d3f14787e8db1966c29bb2",
+      "reason": "旧选优规则的派生报告；相同 240 项原始验证测量已在 quality_first 中按当前规则重新选优和生成正式报告。保留原始来源 JSON 和重选记录。",
+      "category": "旧选优规则派生报告",
+      "derived_from": "global_anchor_ckpt_v2/stop_calibration_actions_add_extended.json",
+      "id": "A113"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_actions_add_extended_report/stop_action_diagnostics.csv",
+      "bytes": 114137,
+      "sha256": "88e476f056d0c1abeb6b07b11d08a74df052225e4a4b502b6c5f8e04ae7ce649",
+      "reason": "旧选优规则的派生报告；相同 240 项原始验证测量已在 quality_first 中按当前规则重新选优和生成正式报告。保留原始来源 JSON 和重选记录。",
+      "category": "旧选优规则派生报告",
+      "derived_from": "global_anchor_ckpt_v2/stop_calibration_actions_add_extended.json",
+      "id": "A114"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_actions_add_extended_report/summary.csv",
+      "bytes": 471510,
+      "sha256": "863755133c783131a82c110dc10b6c1c43e98be47e55613ed4142b7c8a5cf2c5",
+      "reason": "旧选优规则的派生报告；相同 240 项原始验证测量已在 quality_first 中按当前规则重新选优和生成正式报告。保留原始来源 JSON 和重选记录。",
+      "category": "旧选优规则派生报告",
+      "derived_from": "global_anchor_ckpt_v2/stop_calibration_actions_add_extended.json",
+      "id": "A115"
+    },
+    {
+      "path": "global_anchor_v2_stop_calibration_console.log",
+      "bytes": 3143442,
+      "sha256": "ce50bbab607068eba989e3a516598a1f54662d7089071d4bc9f7e25904ad7b13",
+      "reason": "旧轮次控制台进度与摘要，不用于当前正式结论；对应原始 JSON 默认归档保留。早期单阈值粗网格，旧选择规则；保留其独有验证扫描记录作历史证据。",
+      "category": "旧研究控制台",
+      "covered_by": "global_anchor_ckpt_v2/stop_calibration.json",
+      "id": "A116"
+    },
+    {
+      "path": "global_anchor_v2_stop_eval_console.log",
+      "bytes": 2638608,
+      "sha256": "9cbee199a5c05bcd82ca209c431e759dcbe3a56696a3391514b5bb27ac2ebf87",
+      "reason": "旧轮次控制台进度与摘要，不用于当前正式结论；对应原始 JSON 默认归档保留。早期单阈值冻结测试；当前正式 STOP 结果已采用新规则。历史测试包含独有失败诊断，不等同于新方案的重复记录。",
+      "category": "旧研究控制台",
+      "covered_by": "global_anchor_ckpt_v2/protected_stop_sweep.json",
+      "id": "A117"
+    },
+    {
+      "path": "global_anchor_v2_stop_fine_console.log",
+      "bytes": 6954418,
+      "sha256": "7298d2e49118b4f9a1fe59f46ef9c68e8631c5ac0fd099872bd8535c99a17824",
+      "reason": "旧轮次控制台进度与摘要，不用于当前正式结论；对应原始 JSON 默认归档保留。第二轮单阈值细网格；已被动作分类双阈值与质量优先规则取代，但有独有扫描点。",
+      "category": "旧研究控制台",
+      "covered_by": "global_anchor_ckpt_v2/stop_calibration_fine.json",
+      "id": "A118"
+    },
+    {
+      "path": "global_anchor_v2_stop_fine_test_console.log",
+      "bytes": 802167,
+      "sha256": "c604ce2102627dff1be0b4e368d8e380e5e6473cd31ceb0f17adcca3c8c9b14f",
+      "reason": "旧轮次控制台进度与摘要，不用于当前正式结论；对应原始 JSON 默认归档保留。单阈值细化后的冻结测试；后来改为分类动作门限与质量优先选优，有独有旧阈值结果。",
+      "category": "旧研究控制台",
+      "covered_by": "global_anchor_ckpt_v2/protected_stop_fine_sweep.json",
+      "id": "A119"
+    },
+    {
+      "path": "global_anchor_v2_stop_actions_calibration_console.log",
+      "bytes": 3406571,
+      "sha256": "6e386099add50015ffbd298c49993f69d78f2817ed8389ba539d46a1acf7fb10",
+      "reason": "旧轮次控制台进度与摘要，不用于当前正式结论；对应原始 JSON 默认归档保留。20 dB/0% 初始双阈值 16 组合；后续网格改变，当前正式选择不直接依赖它，但它有独有组合。",
+      "category": "旧研究控制台",
+      "covered_by": "global_anchor_ckpt_v2/stop_calibration_actions.json",
+      "id": "A120"
+    },
+    {
+      "path": "global_anchor_v2_stop_actions_add_extended_test_console.log",
+      "bytes": 1677820,
+      "sha256": "34673658945eeb783c19d2192868e28aa952e173ac2320a133f79c8a155248e4",
+      "reason": "旧轮次控制台进度与摘要，不用于当前正式结论；对应原始 JSON 默认归档保留。旧选择规则选 [0.007,0] 的冻结测试；当前质量优先规则为 [0.006,0]。旧方案仍有独有测试记录，不能称为完全重复。",
+      "category": "旧研究控制台",
+      "covered_by": "global_anchor_ckpt_v2/protected_stop_actions_add_extended_sweep.json",
+      "id": "A121"
+    },
+    {
+      "path": "global_anchor_v2_stop_quality_snr10_console.log",
+      "bytes": 10372978,
+      "sha256": "6b381e3cb35195890d6f105d9f0863cf77eae9dc24426fffac15483ed97363b9",
+      "reason": "旧轮次控制台进度与摘要，不用于当前正式结论；对应原始 JSON 默认归档保留。10 dB 两条件初始 750 项验证扫描；最新阈值来自扩展/上界扫描，但此文件包含扩展网格没有的组合。",
+      "category": "旧研究控制台",
+      "covered_by": "global_anchor_ckpt_v2/stop_calibration_quality_snr10.json",
+      "id": "A122"
+    },
+    {
+      "path": "global_anchor_v2_stop_quality_snr20_loss03_console.log",
+      "bytes": 5240124,
+      "sha256": "67c6ac0afbd6a2d9f4cec596f1349e7d3247f8c29962edb84186372b65d48c14",
+      "reason": "旧轮次控制台进度与摘要，不用于当前正式结论；对应原始 JSON 默认归档保留。20 dB/30% 初始 375 项扫描；最新选择采用扩展结果，此文件仍含独有网格点。",
+      "category": "旧研究控制台",
+      "covered_by": "global_anchor_ckpt_v2/stop_calibration_quality_snr20_loss03.json",
+      "id": "A123"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/protected_rate_sweep.lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reason": "已完成输出遗留的 0 字节锁文件，本次检查可取得非阻塞独占锁。执行删除前必须再次核对无锁持有者；脚本运行时会重新创建。",
+      "category": "空闲锁文件",
+      "requires_unlocked_recheck": true,
+      "id": "A124"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/protected_stop_actions_add_extended_sweep.lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reason": "已完成输出遗留的 0 字节锁文件，本次检查可取得非阻塞独占锁。执行删除前必须再次核对无锁持有者；脚本运行时会重新创建。",
+      "category": "空闲锁文件",
+      "requires_unlocked_recheck": true,
+      "id": "A125"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/protected_stop_fine_sweep.lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reason": "已完成输出遗留的 0 字节锁文件，本次检查可取得非阻塞独占锁。执行删除前必须再次核对无锁持有者；脚本运行时会重新创建。",
+      "category": "空闲锁文件",
+      "requires_unlocked_recheck": true,
+      "id": "A126"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/protected_stop_quality_first_sweep.lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reason": "已完成输出遗留的 0 字节锁文件，本次检查可取得非阻塞独占锁。执行删除前必须再次核对无锁持有者；脚本运行时会重新创建。",
+      "category": "空闲锁文件",
+      "requires_unlocked_recheck": true,
+      "id": "A127"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/protected_stop_quality_snr10_loss03_sweep.lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reason": "已完成输出遗留的 0 字节锁文件，本次检查可取得非阻塞独占锁。执行删除前必须再次核对无锁持有者；脚本运行时会重新创建。",
+      "category": "空闲锁文件",
+      "requires_unlocked_recheck": true,
+      "id": "A128"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/protected_stop_quality_snr10_loss0_sweep.lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reason": "已完成输出遗留的 0 字节锁文件，本次检查可取得非阻塞独占锁。执行删除前必须再次核对无锁持有者；脚本运行时会重新创建。",
+      "category": "空闲锁文件",
+      "requires_unlocked_recheck": true,
+      "id": "A129"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/protected_stop_quality_snr20_loss03_sweep.lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reason": "已完成输出遗留的 0 字节锁文件，本次检查可取得非阻塞独占锁。执行删除前必须再次核对无锁持有者；脚本运行时会重新创建。",
+      "category": "空闲锁文件",
+      "requires_unlocked_recheck": true,
+      "id": "A130"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/protected_stop_sweep.lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reason": "已完成输出遗留的 0 字节锁文件，本次检查可取得非阻塞独占锁。执行删除前必须再次核对无锁持有者；脚本运行时会重新创建。",
+      "category": "空闲锁文件",
+      "requires_unlocked_recheck": true,
+      "id": "A131"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration.lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reason": "已完成输出遗留的 0 字节锁文件，本次检查可取得非阻塞独占锁。执行删除前必须再次核对无锁持有者；脚本运行时会重新创建。",
+      "category": "空闲锁文件",
+      "requires_unlocked_recheck": true,
+      "id": "A132"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_actions.lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reason": "已完成输出遗留的 0 字节锁文件，本次检查可取得非阻塞独占锁。执行删除前必须再次核对无锁持有者；脚本运行时会重新创建。",
+      "category": "空闲锁文件",
+      "requires_unlocked_recheck": true,
+      "id": "A133"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_actions_add_extended.lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reason": "已完成输出遗留的 0 字节锁文件，本次检查可取得非阻塞独占锁。执行删除前必须再次核对无锁持有者；脚本运行时会重新创建。",
+      "category": "空闲锁文件",
+      "requires_unlocked_recheck": true,
+      "id": "A134"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_fine.lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reason": "已完成输出遗留的 0 字节锁文件，本次检查可取得非阻塞独占锁。执行删除前必须再次核对无锁持有者；脚本运行时会重新创建。",
+      "category": "空闲锁文件",
+      "requires_unlocked_recheck": true,
+      "id": "A135"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_quality_first.lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reason": "已完成输出遗留的 0 字节锁文件，本次检查可取得非阻塞独占锁。执行删除前必须再次核对无锁持有者；脚本运行时会重新创建。",
+      "category": "空闲锁文件",
+      "requires_unlocked_recheck": true,
+      "id": "A136"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_quality_snr10.lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reason": "已完成输出遗留的 0 字节锁文件，本次检查可取得非阻塞独占锁。执行删除前必须再次核对无锁持有者；脚本运行时会重新创建。",
+      "category": "空闲锁文件",
+      "requires_unlocked_recheck": true,
+      "id": "A137"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_quality_snr10_extended.lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reason": "已完成输出遗留的 0 字节锁文件，本次检查可取得非阻塞独占锁。执行删除前必须再次核对无锁持有者；脚本运行时会重新创建。",
+      "category": "空闲锁文件",
+      "requires_unlocked_recheck": true,
+      "id": "A138"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_quality_snr10_loss0_upper.lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reason": "已完成输出遗留的 0 字节锁文件，本次检查可取得非阻塞独占锁。执行删除前必须再次核对无锁持有者；脚本运行时会重新创建。",
+      "category": "空闲锁文件",
+      "requires_unlocked_recheck": true,
+      "id": "A139"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_quality_snr20_loss03.lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reason": "已完成输出遗留的 0 字节锁文件，本次检查可取得非阻塞独占锁。执行删除前必须再次核对无锁持有者；脚本运行时会重新创建。",
+      "category": "空闲锁文件",
+      "requires_unlocked_recheck": true,
+      "id": "A140"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_quality_snr20_loss03_extended.lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reason": "已完成输出遗留的 0 字节锁文件，本次检查可取得非阻塞独占锁。执行删除前必须再次核对无锁持有者；脚本运行时会重新创建。",
+      "category": "空闲锁文件",
+      "requires_unlocked_recheck": true,
+      "id": "A141"
+    }
+  ],
+  "optional_delete_unique_history": [
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration.json",
+      "bytes": 2251344,
+      "sha256": "fb100025bf18994860759b6431783e80c95a5ad2674f544fa96f158d97fc9645",
+      "reason": "早期单阈值粗网格，旧选择规则；保留其独有验证扫描记录作历史证据。 仅在明确放弃历史原始测量时删除；这不是因结果较差而判为无效。",
+      "category": "可选放弃历史原始测量",
+      "id": "B001"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_fine.json",
+      "bytes": 5299455,
+      "sha256": "3995157ca55ce3c278a952ea900ccc339acdb719ac759e8ea951538d54948fcb",
+      "reason": "第二轮单阈值细网格；已被动作分类双阈值与质量优先规则取代，但有独有扫描点。 仅在明确放弃历史原始测量时删除；这不是因结果较差而判为无效。",
+      "category": "可选放弃历史原始测量",
+      "id": "B002"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_actions.json",
+      "bytes": 2604321,
+      "sha256": "ca21b5dfaffd218324327f5a656617c5e6482a204e7c2770a9ab8b92297c95f0",
+      "reason": "20 dB/0% 初始双阈值 16 组合；后续网格改变，当前正式选择不直接依赖它，但它有独有组合。 仅在明确放弃历史原始测量时删除；这不是因结果较差而判为无效。",
+      "category": "可选放弃历史原始测量",
+      "id": "B003"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_quality_snr10.json",
+      "bytes": 8073055,
+      "sha256": "5a641d42857eb95ba39895b42cfd6d8b11fe62fdb3715d32b041e8e3f9a8e83b",
+      "reason": "10 dB 两条件初始 750 项验证扫描；最新阈值来自扩展/上界扫描，但此文件包含扩展网格没有的组合。 仅在明确放弃历史原始测量时删除；这不是因结果较差而判为无效。",
+      "category": "可选放弃历史原始测量",
+      "id": "B004"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_quality_snr20_loss03.json",
+      "bytes": 4057241,
+      "sha256": "12c702dda6ba8d7f0845e36f9b985aa8d0ce96f571f2608a1e8ba5059152eed0",
+      "reason": "20 dB/30% 初始 375 项扫描；最新选择采用扩展结果，此文件仍含独有网格点。 仅在明确放弃历史原始测量时删除；这不是因结果较差而判为无效。",
+      "category": "可选放弃历史原始测量",
+      "id": "B005"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/protected_stop_sweep.json",
+      "bytes": 5512526,
+      "sha256": "bf6f7b51ec0775b68841a3a3dd943bd1611396b49ac7828eb8c32bdd2abec62f",
+      "reason": "早期单阈值冻结测试；当前正式 STOP 结果已采用新规则。历史测试包含独有失败诊断，不等同于新方案的重复记录。 仅在明确放弃历史原始测量时删除；这不是因结果较差而判为无效。",
+      "category": "可选放弃历史原始测量",
+      "id": "B006"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/protected_stop_fine_sweep.json",
+      "bytes": 622550,
+      "sha256": "31584b59b5006578cfc658e0ad4dc8f20f5ded5eafa6b73c4444676ec455cd31",
+      "reason": "单阈值细化后的冻结测试；后来改为分类动作门限与质量优先选优，有独有旧阈值结果。 仅在明确放弃历史原始测量时删除；这不是因结果较差而判为无效。",
+      "category": "可选放弃历史原始测量",
+      "id": "B007"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/protected_stop_actions_add_extended_sweep.json",
+      "bytes": 1132795,
+      "sha256": "786b85408a54e1271f0c5ebd8a607b33f183374c4f4e977f070f267f413b8002",
+      "reason": "旧选择规则选 [0.007,0] 的冻结测试；当前质量优先规则为 [0.006,0]。旧方案仍有独有测试记录，不能称为完全重复。 仅在明确放弃历史原始测量时删除；这不是因结果较差而判为无效。",
+      "category": "可选放弃历史原始测量",
+      "id": "B008"
+    }
+  ],
+  "archive_moves": [
+    {
+      "path": "clip_semantic_unit_eval_console.log",
+      "bytes": 125911,
+      "sha256": "76caff5749d03d6f1cb2f533c0c48b0d0648a9f88e7d4dffaa276492fda6222f",
+      "reason": "保留当前训练、标注、正式评测或阈值来源的控制台证据；从项目根目录集中到日志文件夹。",
+      "target": "artifacts/logs/evaluation/clip_semantic_unit_eval_console.log"
+    },
+    {
+      "path": "clip_semantic_unit_train_console.log",
+      "bytes": 5630769,
+      "sha256": "cc0dfd8ba929d68e9ef87392aa2006472038cb038710205cb53393addb98d2c9",
+      "reason": "保留当前训练、标注、正式评测或阈值来源的控制台证据；从项目根目录集中到日志文件夹。",
+      "target": "artifacts/logs/training/clip_semantic_unit_train_console.log"
+    },
+    {
+      "path": "global_anchor_train_console.log",
+      "bytes": 855203,
+      "sha256": "cd8a687d41db52c565ddcede7edefe90ac6aaeefeaa9ebb96183d7cec3e942a2",
+      "reason": "保留当前训练、标注、正式评测或阈值来源的控制台证据；从项目根目录集中到日志文件夹。",
+      "target": "artifacts/logs/training/global_anchor_train_console.log"
+    },
+    {
+      "path": "global_anchor_v2_rate_sweep_console.log",
+      "bytes": 8653028,
+      "sha256": "05137f13f697d13ef85d51ae4df24555760f67445de443a3e4f5c1cb8d7327aa",
+      "reason": "保留当前训练、标注、正式评测或阈值来源的控制台证据；从项目根目录集中到日志文件夹。",
+      "target": "artifacts/logs/evaluation/global_anchor_v2_rate_sweep_console.log"
+    },
+    {
+      "path": "global_anchor_v2_stop_actions_add_extended_console.log",
+      "bytes": 3528126,
+      "sha256": "e6c67f7db6f27d44847893b7f41d6ca81dd37a6bc4266911de1dd6b5d3ae1adc",
+      "reason": "保留当前训练、标注、正式评测或阈值来源的控制台证据；从项目根目录集中到日志文件夹。",
+      "target": "artifacts/logs/calibration/global_anchor_v2_stop_actions_add_extended_console.log"
+    },
+    {
+      "path": "global_anchor_v2_stop_quality_first_calibration_console.log",
+      "bytes": 1721,
+      "sha256": "bc13481d3b1e6494b01f8158d0798f10c13f1f4c9468f26a2903fa6cef65467c",
+      "reason": "保留当前训练、标注、正式评测或阈值来源的控制台证据；从项目根目录集中到日志文件夹。",
+      "target": "artifacts/logs/calibration/global_anchor_v2_stop_quality_first_calibration_console.log"
+    },
+    {
+      "path": "global_anchor_v2_stop_quality_first_test_console.log",
+      "bytes": 1555293,
+      "sha256": "e9acfcaf5b46074460734d7f555fa6f49c4c73b1f62b836f701b38f4bbaca7d6",
+      "reason": "保留当前训练、标注、正式评测或阈值来源的控制台证据；从项目根目录集中到日志文件夹。",
+      "target": "artifacts/logs/evaluation/global_anchor_v2_stop_quality_first_test_console.log"
+    },
+    {
+      "path": "global_anchor_v2_stop_quality_snr10_extended_console.log",
+      "bytes": 5062262,
+      "sha256": "2d2f6766e9a99f047b33fae2ef60ef257d386ae4356f6f8768a8169689576c3d",
+      "reason": "保留当前训练、标注、正式评测或阈值来源的控制台证据；从项目根目录集中到日志文件夹。",
+      "target": "artifacts/logs/calibration/global_anchor_v2_stop_quality_snr10_extended_console.log"
+    },
+    {
+      "path": "global_anchor_v2_stop_quality_snr10_loss03_test_console.log",
+      "bytes": 1341776,
+      "sha256": "f77ad535eeb0421daccc83dd97f6fc4dffaf71392cb25f73b9ef94ff51332639",
+      "reason": "保留当前训练、标注、正式评测或阈值来源的控制台证据；从项目根目录集中到日志文件夹。",
+      "target": "artifacts/logs/evaluation/global_anchor_v2_stop_quality_snr10_loss03_test_console.log"
+    },
+    {
+      "path": "global_anchor_v2_stop_quality_snr10_loss0_test_console.log",
+      "bytes": 739245,
+      "sha256": "4aa116f9eff18393eec109137f0bb0f79f333015b619c8c0c8c70587cd0ee804",
+      "reason": "保留当前训练、标注、正式评测或阈值来源的控制台证据；从项目根目录集中到日志文件夹。",
+      "target": "artifacts/logs/evaluation/global_anchor_v2_stop_quality_snr10_loss0_test_console.log"
+    },
+    {
+      "path": "global_anchor_v2_stop_quality_snr10_loss0_upper_console.log",
+      "bytes": 2235179,
+      "sha256": "967c308b7366638b2cabfac850858993c0912670a9f42ae11105ebf376135d4e",
+      "reason": "保留当前训练、标注、正式评测或阈值来源的控制台证据；从项目根目录集中到日志文件夹。",
+      "target": "artifacts/logs/calibration/global_anchor_v2_stop_quality_snr10_loss0_upper_console.log"
+    },
+    {
+      "path": "global_anchor_v2_stop_quality_snr20_loss03_extended_console.log",
+      "bytes": 2593325,
+      "sha256": "49a438ebd21dc7c9e99a320916a3f476b73f4a298191f3140836097a8fedaa0d",
+      "reason": "保留当前训练、标注、正式评测或阈值来源的控制台证据；从项目根目录集中到日志文件夹。",
+      "target": "artifacts/logs/calibration/global_anchor_v2_stop_quality_snr20_loss03_extended_console.log"
+    },
+    {
+      "path": "global_anchor_v2_stop_quality_snr20_loss03_test_console.log",
+      "bytes": 1349821,
+      "sha256": "8d1e6765f9b11d11aefc5f47c5edd382a9bbd0eaf155852911df25bee4144b6b",
+      "reason": "保留当前训练、标注、正式评测或阈值来源的控制台证据；从项目根目录集中到日志文件夹。",
+      "target": "artifacts/logs/evaluation/global_anchor_v2_stop_quality_snr20_loss03_test_console.log"
+    },
+    {
+      "path": "global_anchor_v2_train_console.log",
+      "bytes": 1404563,
+      "sha256": "ab11c8ffbe54e433c6afc02ae25813972472187c7c3baae114c374d907044623",
+      "reason": "保留当前训练、标注、正式评测或阈值来源的控制台证据；从项目根目录集中到日志文件夹。",
+      "target": "artifacts/logs/training/global_anchor_v2_train_console.log"
+    },
+    {
+      "path": "importance_labels_v3_generation_console.log",
+      "bytes": 444866,
+      "sha256": "f4d38b71ce36c04c5cee060b0df379e455ef5c2d21e5a6ffcd9d889f467b363a",
+      "reason": "保留当前训练、标注、正式评测或阈值来源的控制台证据；从项目根目录集中到日志文件夹。",
+      "target": "artifacts/logs/training/importance_labels_v3_generation_console.log"
+    },
+    {
+      "path": "importance_v3_allocation_full_console.log",
+      "bytes": 135367,
+      "sha256": "a72893d267bf75855731a52a0c839d1c525813fceb8dde9d894b803096b7959f",
+      "reason": "保留当前训练、标注、正式评测或阈值来源的控制台证据；从项目根目录集中到日志文件夹。",
+      "target": "artifacts/logs/evaluation/importance_v3_allocation_full_console.log"
+    },
+    {
+      "path": "importance_v3_eval_console.log",
+      "bytes": 37342,
+      "sha256": "8bfed47792e3751795a526c7232e417af80f9510866b50d439762349059d0103",
+      "reason": "保留当前训练、标注、正式评测或阈值来源的控制台证据；从项目根目录集中到日志文件夹。",
+      "target": "artifacts/logs/evaluation/importance_v3_eval_console.log"
+    },
+    {
+      "path": "importance_v3_full_pool_console.log",
+      "bytes": 183464,
+      "sha256": "4f26f9ae2733fe41c59d982ceadf05a3ffc5216dc0f5114fb3e62eb3fac64552",
+      "reason": "保留当前训练、标注、正式评测或阈值来源的控制台证据；从项目根目录集中到日志文件夹。",
+      "target": "artifacts/logs/evaluation/importance_v3_full_pool_console.log"
+    },
+    {
+      "path": "importance_v3_train_console.log",
+      "bytes": 2413458,
+      "sha256": "8ceebc05ebf218b842bb14480f2476151e175c83a4efcd8e5f0e29dac0dd7e74",
+      "reason": "保留当前训练、标注、正式评测或阈值来源的控制台证据；从项目根目录集中到日志文件夹。",
+      "target": "artifacts/logs/training/importance_v3_train_console.log"
+    },
+    {
+      "path": "rvq_simvq_eval_console.log",
+      "bytes": 137833,
+      "sha256": "4f149a2b5763bd0d8edbd65cd315f4d0990597f839a049bfbc57c8c35688f13a",
+      "reason": "保留当前训练、标注、正式评测或阈值来源的控制台证据；从项目根目录集中到日志文件夹。",
+      "target": "artifacts/logs/evaluation/rvq_simvq_eval_console.log"
+    },
+    {
+      "path": "rvq_simvq_train_console.log",
+      "bytes": 1469158,
+      "sha256": "8daff4cfd2e87d863585d16a82566de626296bb2302b6559facb67e990d86d14",
+      "reason": "保留当前训练、标注、正式评测或阈值来源的控制台证据；从项目根目录集中到日志文件夹。",
+      "target": "artifacts/logs/training/rvq_simvq_train_console.log"
+    },
+    {
+      "path": "clip_semantic_unit_ckpt_clean_v2/test_retrieval.json",
+      "bytes": 2906,
+      "sha256": "4ba72455f5e9462cb88361cbac72be312e8aca1481067d3f368532ef86dff85e",
+      "reason": "当前编码器、量化器或重要度模块的有效评测证据；批内与完整候选库评测分开标注，不能混作同一种 Recall。",
+      "target": "artifacts/evaluations/encoder/test_retrieval.json"
+    },
+    {
+      "path": "rvq_simvq_ckpt_clean_v2/test_stage_sweep.json",
+      "bytes": 23563,
+      "sha256": "8adb355753b109219d3417855e0620ccdadf2a487870ee8898b52c0b5a450e2a",
+      "reason": "当前编码器、量化器或重要度模块的有效评测证据；批内与完整候选库评测分开标注，不能混作同一种 Recall。",
+      "target": "artifacts/evaluations/rvq/test_stage_sweep.json"
+    },
+    {
+      "path": "importance_ckpt_v3/importance_eval_v3.json",
+      "bytes": 6625,
+      "sha256": "9521afbf543c5795de4c39ed8b0b7ab1fd21c1e24850feb3f3786ffaaa4d8511",
+      "reason": "当前编码器、量化器或重要度模块的有效评测证据；批内与完整候选库评测分开标注，不能混作同一种 Recall。",
+      "target": "artifacts/evaluations/importance/importance_eval_v3.json"
+    },
+    {
+      "path": "importance_ckpt_v3/allocation_eval_v3_full.json",
+      "bytes": 4419,
+      "sha256": "388901cee2e7258a49fd1ff5f9ac595e4d070156262db842e93ad5be05bcbeb7",
+      "reason": "当前编码器、量化器或重要度模块的有效评测证据；批内与完整候选库评测分开标注，不能混作同一种 Recall。",
+      "target": "artifacts/evaluations/importance/allocation_eval_v3_full.json"
+    },
+    {
+      "path": "importance_ckpt_v3/allocation_eval_v3_full_batches.jsonl",
+      "bytes": 343263,
+      "sha256": "74a175b2d4a7a70e8b410e8a04c7b1361f2b95a9b3624a81fd90179f35efbadf",
+      "reason": "当前编码器、量化器或重要度模块的有效评测证据；批内与完整候选库评测分开标注，不能混作同一种 Recall。",
+      "target": "artifacts/evaluations/importance/allocation_eval_v3_full_batches.jsonl"
+    },
+    {
+      "path": "importance_ckpt_v3/full_pool_retrieval_v3.json",
+      "bytes": 7953,
+      "sha256": "f79552d4e56938f62475a7a23312e952209764ee16c7649c601352600d77ca21",
+      "reason": "当前编码器、量化器或重要度模块的有效评测证据；批内与完整候选库评测分开标注，不能混作同一种 Recall。",
+      "target": "artifacts/evaluations/importance/full_pool_retrieval_v3.json"
+    },
+    {
+      "path": "importance_ckpt_v3/full_pool_retrieval_v3_progress.jsonl",
+      "bytes": 2527,
+      "sha256": "f23b418a5b3a0ce3147972e833b45595028bc7566dc35f8ce9269c3efb4d8b3d",
+      "reason": "当前编码器、量化器或重要度模块的有效评测证据；批内与完整候选库评测分开标注，不能混作同一种 Recall。",
+      "target": "artifacts/evaluations/importance/full_pool_retrieval_v3_progress.jsonl"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/protected_rate_sweep.json",
+      "bytes": 3950128,
+      "sha256": "c4d4df3d57030612afd647c8a6e703d9f57d6239f5b28951b444c2304283638d",
+      "reason": "当前正式传输结果、冻结阈值来源或其必要的重选溯源；文件内容保持逐字节不变，迁移信息另存索引。",
+      "target": "artifacts/transmission/protected_rate_sweep.json"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/protected_rate_sweep.jsonl",
+      "bytes": 2174449,
+      "sha256": "18dbef86e651f3b547ce9a72934f9c4f983fb1b340790309a2ff00bffef427e8",
+      "reason": "当前正式传输结果、冻结阈值来源或其必要的重选溯源；文件内容保持逐字节不变，迁移信息另存索引。",
+      "target": "artifacts/transmission/protected_rate_sweep.jsonl"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/protected_rate_sweep_report/paired_differences.csv",
+      "bytes": 288409,
+      "sha256": "78ca3800c455a4b10b8d4bc00190f3ee68921fa7f6267a356a2054ef214f465b",
+      "reason": "当前正式结果的表格、动作诊断或曲线，应与原始结果集中存放。",
+      "target": "artifacts/transmission/protected_rate_sweep_report/paired_differences.csv"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/protected_rate_sweep_report/rate_i2t_R1.pdf",
+      "bytes": 32895,
+      "sha256": "3ba847016e44b0a792295a76b41cc908a3f124ee839035dedbc8e9bec9db7f78",
+      "reason": "当前正式结果的表格、动作诊断或曲线，应与原始结果集中存放。",
+      "target": "artifacts/transmission/protected_rate_sweep_report/rate_i2t_R1.pdf"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/protected_rate_sweep_report/rate_i2t_R1.png",
+      "bytes": 271484,
+      "sha256": "aae74dafb746a0f89e9650a27b63c7913f3169db9ed385c91e6e0c1a71a8a00f",
+      "reason": "当前正式结果的表格、动作诊断或曲线，应与原始结果集中存放。",
+      "target": "artifacts/transmission/protected_rate_sweep_report/rate_i2t_R1.png"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/protected_rate_sweep_report/rate_rsum.pdf",
+      "bytes": 32576,
+      "sha256": "331fc3a727abad7a8f22467c6ee2b2b8603daf119400ebadaeb7d7f81ce6f63e",
+      "reason": "当前正式结果的表格、动作诊断或曲线，应与原始结果集中存放。",
+      "target": "artifacts/transmission/protected_rate_sweep_report/rate_rsum.pdf"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/protected_rate_sweep_report/rate_rsum.png",
+      "bytes": 284399,
+      "sha256": "fc1c25bed1b32b628c118a462f8537fcf45e13818f4df9cef252c47e9991fffa",
+      "reason": "当前正式结果的表格、动作诊断或曲线，应与原始结果集中存放。",
+      "target": "artifacts/transmission/protected_rate_sweep_report/rate_rsum.png"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/protected_rate_sweep_report/rate_t2i_R1.pdf",
+      "bytes": 32426,
+      "sha256": "184d3b270b6ff6835041f840cedf468e44edbab71275441762eb0bb84b94f042",
+      "reason": "当前正式结果的表格、动作诊断或曲线，应与原始结果集中存放。",
+      "target": "artifacts/transmission/protected_rate_sweep_report/rate_t2i_R1.pdf"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/protected_rate_sweep_report/rate_t2i_R1.png",
+      "bytes": 263428,
+      "sha256": "b4859d91bf249c8caad8f3bbe0268e3af4b3bea2aafdd760bcf127500db0f250",
+      "reason": "当前正式结果的表格、动作诊断或曲线，应与原始结果集中存放。",
+      "target": "artifacts/transmission/protected_rate_sweep_report/rate_t2i_R1.png"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/protected_rate_sweep_report/report_info.json",
+      "bytes": 1776,
+      "sha256": "e5ed5e5f10a516d15a40e6ba602e67f915b8c3c33ac7c8af46659d4a0bc78feb",
+      "reason": "当前正式结果的表格、动作诊断或曲线，应与原始结果集中存放。",
+      "target": "artifacts/transmission/protected_rate_sweep_report/report_info.json"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/protected_rate_sweep_report/summary.csv",
+      "bytes": 317839,
+      "sha256": "4df12bd2926bf4883ee6c92fc42532a43973cd78f79b73d3a223b3e615f47295",
+      "reason": "当前正式结果的表格、动作诊断或曲线，应与原始结果集中存放。",
+      "target": "artifacts/transmission/protected_rate_sweep_report/summary.csv"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/protected_stop_quality_first_sweep.json",
+      "bytes": 1131597,
+      "sha256": "53f4d5fd0a9955de6fb47cf8b8067f928435f9a417438ad8d7dd33c04f97a003",
+      "reason": "当前正式传输结果、冻结阈值来源或其必要的重选溯源；文件内容保持逐字节不变，迁移信息另存索引。",
+      "target": "artifacts/transmission/protected_stop_quality_first_sweep.json"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/protected_stop_quality_first_sweep.jsonl",
+      "bytes": 551331,
+      "sha256": "9071a366cf1ce5e295ff46d0fb8ae4e037dfee14389cd58285c5e75f29df342e",
+      "reason": "当前正式传输结果、冻结阈值来源或其必要的重选溯源；文件内容保持逐字节不变，迁移信息另存索引。",
+      "target": "artifacts/transmission/protected_stop_quality_first_sweep.jsonl"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/protected_stop_quality_first_sweep_report/paired_differences.csv",
+      "bytes": 93640,
+      "sha256": "c807adcf01032b55f7fe6c8d80841ac2cd037a2a7a05803715e309ae17298b97",
+      "reason": "当前正式结果的表格、动作诊断或曲线，应与原始结果集中存放。",
+      "target": "artifacts/transmission/protected_stop_quality_first_sweep_report/paired_differences.csv"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/protected_stop_quality_first_sweep_report/rate_i2t_R1.pdf",
+      "bytes": 21085,
+      "sha256": "5cdc88175441723626b301390588055581d50772142fe246c5ce7a20674c2fb5",
+      "reason": "当前正式结果的表格、动作诊断或曲线，应与原始结果集中存放。",
+      "target": "artifacts/transmission/protected_stop_quality_first_sweep_report/rate_i2t_R1.pdf"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/protected_stop_quality_first_sweep_report/rate_i2t_R1.png",
+      "bytes": 88330,
+      "sha256": "301f547e2dad96c4b1c95c4901e6d62a5b6462d5d13a270d12623855734300d3",
+      "reason": "当前正式结果的表格、动作诊断或曲线，应与原始结果集中存放。",
+      "target": "artifacts/transmission/protected_stop_quality_first_sweep_report/rate_i2t_R1.png"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/protected_stop_quality_first_sweep_report/rate_rsum.pdf",
+      "bytes": 20878,
+      "sha256": "7c815fc26aee565a4bab671b71255047e28e584593e72260c00a30440ca25c26",
+      "reason": "当前正式结果的表格、动作诊断或曲线，应与原始结果集中存放。",
+      "target": "artifacts/transmission/protected_stop_quality_first_sweep_report/rate_rsum.pdf"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/protected_stop_quality_first_sweep_report/rate_rsum.png",
+      "bytes": 86760,
+      "sha256": "34eaa5e35cbec86e3ef3a8018668d45b258b4d91ce17e6659bbda569bc3e514b",
+      "reason": "当前正式结果的表格、动作诊断或曲线，应与原始结果集中存放。",
+      "target": "artifacts/transmission/protected_stop_quality_first_sweep_report/rate_rsum.png"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/protected_stop_quality_first_sweep_report/rate_t2i_R1.pdf",
+      "bytes": 20592,
+      "sha256": "14aaaa88fc3cdb6cddd0833af9eff648b597661a2393d99a2a9f66003e677bde",
+      "reason": "当前正式结果的表格、动作诊断或曲线，应与原始结果集中存放。",
+      "target": "artifacts/transmission/protected_stop_quality_first_sweep_report/rate_t2i_R1.pdf"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/protected_stop_quality_first_sweep_report/rate_t2i_R1.png",
+      "bytes": 83614,
+      "sha256": "ba8484d201039aa8c5a14ff0946bc4842c6fca2588af57e74916c073bf42c144",
+      "reason": "当前正式结果的表格、动作诊断或曲线，应与原始结果集中存放。",
+      "target": "artifacts/transmission/protected_stop_quality_first_sweep_report/rate_t2i_R1.png"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/protected_stop_quality_first_sweep_report/report_info.json",
+      "bytes": 2045,
+      "sha256": "6ea5ecbb689fafd7db4ee01f56cc16133d57b614f7c343024f902c88f49944fa",
+      "reason": "当前正式结果的表格、动作诊断或曲线，应与原始结果集中存放。",
+      "target": "artifacts/transmission/protected_stop_quality_first_sweep_report/report_info.json"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/protected_stop_quality_first_sweep_report/stop_action_diagnostics.csv",
+      "bytes": 47152,
+      "sha256": "ba09853b69d09a83a108cc0aa60cfff2120a57ab9723aff6834418317416b092",
+      "reason": "当前正式结果的表格、动作诊断或曲线，应与原始结果集中存放。",
+      "target": "artifacts/transmission/protected_stop_quality_first_sweep_report/stop_action_diagnostics.csv"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/protected_stop_quality_first_sweep_report/summary.csv",
+      "bytes": 78146,
+      "sha256": "74594c998016ef5c2c23f6734e9a8608e80707320a2bd56ce3ab12478c831e7a",
+      "reason": "当前正式结果的表格、动作诊断或曲线，应与原始结果集中存放。",
+      "target": "artifacts/transmission/protected_stop_quality_first_sweep_report/summary.csv"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/protected_stop_quality_snr10_loss03_sweep.json",
+      "bytes": 1144557,
+      "sha256": "52e97291864d084a1337058fd5dc8ffe49a75354ddcfd2724a15525235f6ee47",
+      "reason": "当前正式传输结果、冻结阈值来源或其必要的重选溯源；文件内容保持逐字节不变，迁移信息另存索引。",
+      "target": "artifacts/transmission/protected_stop_quality_snr10_loss03_sweep.json"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/protected_stop_quality_snr10_loss03_sweep.jsonl",
+      "bytes": 560017,
+      "sha256": "589d515e2c51355904f90dc18f4658ef44c7dff9bde0a6b2899e948c30523efa",
+      "reason": "当前正式传输结果、冻结阈值来源或其必要的重选溯源；文件内容保持逐字节不变，迁移信息另存索引。",
+      "target": "artifacts/transmission/protected_stop_quality_snr10_loss03_sweep.jsonl"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/protected_stop_quality_snr10_loss03_sweep_report/paired_differences.csv",
+      "bytes": 95918,
+      "sha256": "6bfbbeccc307f108dedb82c466bdc44131fde62101fd3cde4f37110d1f3ad7f1",
+      "reason": "当前正式结果的表格、动作诊断或曲线，应与原始结果集中存放。",
+      "target": "artifacts/transmission/protected_stop_quality_snr10_loss03_sweep_report/paired_differences.csv"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/protected_stop_quality_snr10_loss03_sweep_report/rate_i2t_R1.pdf",
+      "bytes": 21245,
+      "sha256": "d1490d3e2a4324abbf796f8b28912faf0cbd0d0de93f9b83caa04f3bd85989b7",
+      "reason": "当前正式结果的表格、动作诊断或曲线，应与原始结果集中存放。",
+      "target": "artifacts/transmission/protected_stop_quality_snr10_loss03_sweep_report/rate_i2t_R1.pdf"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/protected_stop_quality_snr10_loss03_sweep_report/rate_i2t_R1.png",
+      "bytes": 87163,
+      "sha256": "9869f713a834d40d5368f1b136d0c4281b27c25b8f75603a1c32479ca2fb422b",
+      "reason": "当前正式结果的表格、动作诊断或曲线，应与原始结果集中存放。",
+      "target": "artifacts/transmission/protected_stop_quality_snr10_loss03_sweep_report/rate_i2t_R1.png"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/protected_stop_quality_snr10_loss03_sweep_report/rate_rsum.pdf",
+      "bytes": 20087,
+      "sha256": "8ebf4d7dd402f8131ed6a2705288ef4dcef3c6c7d23e389b8835856547719646",
+      "reason": "当前正式结果的表格、动作诊断或曲线，应与原始结果集中存放。",
+      "target": "artifacts/transmission/protected_stop_quality_snr10_loss03_sweep_report/rate_rsum.pdf"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/protected_stop_quality_snr10_loss03_sweep_report/rate_rsum.png",
+      "bytes": 86482,
+      "sha256": "2813a04f57ed8bfd6001ba7931931b8ebda99a4dcde51ae1d09d4532ee17e978",
+      "reason": "当前正式结果的表格、动作诊断或曲线，应与原始结果集中存放。",
+      "target": "artifacts/transmission/protected_stop_quality_snr10_loss03_sweep_report/rate_rsum.png"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/protected_stop_quality_snr10_loss03_sweep_report/rate_t2i_R1.pdf",
+      "bytes": 20766,
+      "sha256": "0b75c2f3c9dadfdfb4e2ab6d2bb42beb5584eed92f37f80666ebbadc4ffa3c9d",
+      "reason": "当前正式结果的表格、动作诊断或曲线，应与原始结果集中存放。",
+      "target": "artifacts/transmission/protected_stop_quality_snr10_loss03_sweep_report/rate_t2i_R1.pdf"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/protected_stop_quality_snr10_loss03_sweep_report/rate_t2i_R1.png",
+      "bytes": 82775,
+      "sha256": "eab2a8ca5fc1e66691b8673370d514c0994409db3b49b8086d254d5d2f524aae",
+      "reason": "当前正式结果的表格、动作诊断或曲线，应与原始结果集中存放。",
+      "target": "artifacts/transmission/protected_stop_quality_snr10_loss03_sweep_report/rate_t2i_R1.png"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/protected_stop_quality_snr10_loss03_sweep_report/report_info.json",
+      "bytes": 2052,
+      "sha256": "73d0f7a0bbb33adbaeb962485edc1f345d6c3ead7def7bb6aa2bdf5d7b26d551",
+      "reason": "当前正式结果的表格、动作诊断或曲线，应与原始结果集中存放。",
+      "target": "artifacts/transmission/protected_stop_quality_snr10_loss03_sweep_report/report_info.json"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/protected_stop_quality_snr10_loss03_sweep_report/stop_action_diagnostics.csv",
+      "bytes": 48952,
+      "sha256": "25e66c5e52cb76e443bef396f7f8f4cd551c5fa44bf6cf6fa23b8281cc858fdc",
+      "reason": "当前正式结果的表格、动作诊断或曲线，应与原始结果集中存放。",
+      "target": "artifacts/transmission/protected_stop_quality_snr10_loss03_sweep_report/stop_action_diagnostics.csv"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/protected_stop_quality_snr10_loss03_sweep_report/summary.csv",
+      "bytes": 77574,
+      "sha256": "a38f9ecd398de1f22954d26c3b71545951a6d84040d0cea594a77493bd0597e4",
+      "reason": "当前正式结果的表格、动作诊断或曲线，应与原始结果集中存放。",
+      "target": "artifacts/transmission/protected_stop_quality_snr10_loss03_sweep_report/summary.csv"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/protected_stop_quality_snr10_loss0_sweep.json",
+      "bytes": 659844,
+      "sha256": "2ae56f8e8f265746d224ea2b3f28478fd360dbed8610a7e3ca71e32c307b1b8e",
+      "reason": "当前正式传输结果、冻结阈值来源或其必要的重选溯源；文件内容保持逐字节不变，迁移信息另存索引。",
+      "target": "artifacts/transmission/protected_stop_quality_snr10_loss0_sweep.json"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/protected_stop_quality_snr10_loss0_sweep.jsonl",
+      "bytes": 332978,
+      "sha256": "ce4f3715582899eab04c6ac15884635ffd81a7225cc61f61fcde116678644b44",
+      "reason": "当前正式传输结果、冻结阈值来源或其必要的重选溯源；文件内容保持逐字节不变，迁移信息另存索引。",
+      "target": "artifacts/transmission/protected_stop_quality_snr10_loss0_sweep.jsonl"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/protected_stop_quality_snr10_loss0_sweep_report/paired_differences.csv",
+      "bytes": 40565,
+      "sha256": "bbe0057dabc338e8e271b2aa42bccd9acd35c90e9a9efec9d3f015de8896ff8b",
+      "reason": "当前正式结果的表格、动作诊断或曲线，应与原始结果集中存放。",
+      "target": "artifacts/transmission/protected_stop_quality_snr10_loss0_sweep_report/paired_differences.csv"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/protected_stop_quality_snr10_loss0_sweep_report/rate_i2t_R1.pdf",
+      "bytes": 20533,
+      "sha256": "328fb7f2becd3e4b3ba16222951d68d91f6a86048c2a6428a3255ccac14f3b4b",
+      "reason": "当前正式结果的表格、动作诊断或曲线，应与原始结果集中存放。",
+      "target": "artifacts/transmission/protected_stop_quality_snr10_loss0_sweep_report/rate_i2t_R1.pdf"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/protected_stop_quality_snr10_loss0_sweep_report/rate_i2t_R1.png",
+      "bytes": 85551,
+      "sha256": "01cdb6c2ff047e7f9239989486ad7ba8be4dd03631c431a679b5362b6591ca29",
+      "reason": "当前正式结果的表格、动作诊断或曲线，应与原始结果集中存放。",
+      "target": "artifacts/transmission/protected_stop_quality_snr10_loss0_sweep_report/rate_i2t_R1.png"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/protected_stop_quality_snr10_loss0_sweep_report/rate_rsum.pdf",
+      "bytes": 19272,
+      "sha256": "e4769069236132e6fa7cff00c0213386119d85a0dfeb0a422093e9c513968b67",
+      "reason": "当前正式结果的表格、动作诊断或曲线，应与原始结果集中存放。",
+      "target": "artifacts/transmission/protected_stop_quality_snr10_loss0_sweep_report/rate_rsum.pdf"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/protected_stop_quality_snr10_loss0_sweep_report/rate_rsum.png",
+      "bytes": 82866,
+      "sha256": "591aa9ff0d85e0512b4eb9d23ca3e2fdc5aba8c47e333877dfcf1d4028bf30e3",
+      "reason": "当前正式结果的表格、动作诊断或曲线，应与原始结果集中存放。",
+      "target": "artifacts/transmission/protected_stop_quality_snr10_loss0_sweep_report/rate_rsum.png"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/protected_stop_quality_snr10_loss0_sweep_report/rate_t2i_R1.pdf",
+      "bytes": 20104,
+      "sha256": "5fb31215c95fdc40db4edcc0d5828b6037583d69e0a06cab6ef3bb3aa49ab7b9",
+      "reason": "当前正式结果的表格、动作诊断或曲线，应与原始结果集中存放。",
+      "target": "artifacts/transmission/protected_stop_quality_snr10_loss0_sweep_report/rate_t2i_R1.pdf"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/protected_stop_quality_snr10_loss0_sweep_report/rate_t2i_R1.png",
+      "bytes": 82506,
+      "sha256": "6faad27bdcab95dad58ee805e66808908787a58db8c661e2faf17d0aed5d8bd1",
+      "reason": "当前正式结果的表格、动作诊断或曲线，应与原始结果集中存放。",
+      "target": "artifacts/transmission/protected_stop_quality_snr10_loss0_sweep_report/rate_t2i_R1.png"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/protected_stop_quality_snr10_loss0_sweep_report/report_info.json",
+      "bytes": 2051,
+      "sha256": "e7de346afd558575c540d7dbbb1b4673c3b4a82c0e87cd893c270c9097fd0648",
+      "reason": "当前正式结果的表格、动作诊断或曲线，应与原始结果集中存放。",
+      "target": "artifacts/transmission/protected_stop_quality_snr10_loss0_sweep_report/report_info.json"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/protected_stop_quality_snr10_loss0_sweep_report/stop_action_diagnostics.csv",
+      "bytes": 24012,
+      "sha256": "0978ef4c9a5e6f3312a849548fbc371a4881a3a23cd4fad3b4276bfb241be29c",
+      "reason": "当前正式结果的表格、动作诊断或曲线，应与原始结果集中存放。",
+      "target": "artifacts/transmission/protected_stop_quality_snr10_loss0_sweep_report/stop_action_diagnostics.csv"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/protected_stop_quality_snr10_loss0_sweep_report/summary.csv",
+      "bytes": 47000,
+      "sha256": "30f12f8e98b825a627b11f42a08409fa80c3f42e65f959fa27e2f2469912ab4d",
+      "reason": "当前正式结果的表格、动作诊断或曲线，应与原始结果集中存放。",
+      "target": "artifacts/transmission/protected_stop_quality_snr10_loss0_sweep_report/summary.csv"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/protected_stop_quality_snr20_loss03_sweep.json",
+      "bytes": 1147494,
+      "sha256": "679043acafb317f4a528baf4322db9a0eb5db50dad3187ad8fffed4edd36a65f",
+      "reason": "当前正式传输结果、冻结阈值来源或其必要的重选溯源；文件内容保持逐字节不变，迁移信息另存索引。",
+      "target": "artifacts/transmission/protected_stop_quality_snr20_loss03_sweep.json"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/protected_stop_quality_snr20_loss03_sweep.jsonl",
+      "bytes": 560211,
+      "sha256": "47c0a40f03285722cb49eb82dc11904f16e889bbb99b3b8f47f521f7f2a3efe4",
+      "reason": "当前正式传输结果、冻结阈值来源或其必要的重选溯源；文件内容保持逐字节不变，迁移信息另存索引。",
+      "target": "artifacts/transmission/protected_stop_quality_snr20_loss03_sweep.jsonl"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/protected_stop_quality_snr20_loss03_sweep_report/paired_differences.csv",
+      "bytes": 98928,
+      "sha256": "83b6b2ac58499a111fe5a18228cf795ef07e812bdf141690fba14d5171e7ef05",
+      "reason": "当前正式结果的表格、动作诊断或曲线，应与原始结果集中存放。",
+      "target": "artifacts/transmission/protected_stop_quality_snr20_loss03_sweep_report/paired_differences.csv"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/protected_stop_quality_snr20_loss03_sweep_report/rate_i2t_R1.pdf",
+      "bytes": 21281,
+      "sha256": "6eb6adadfa3b699e7f42547350409fbab6add3d923dc45ced41563e8a9d9e427",
+      "reason": "当前正式结果的表格、动作诊断或曲线，应与原始结果集中存放。",
+      "target": "artifacts/transmission/protected_stop_quality_snr20_loss03_sweep_report/rate_i2t_R1.pdf"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/protected_stop_quality_snr20_loss03_sweep_report/rate_i2t_R1.png",
+      "bytes": 90752,
+      "sha256": "41e4eb628cbdb349c8490c16bf88b0c4c600add6c02705ec2b96f52955860835",
+      "reason": "当前正式结果的表格、动作诊断或曲线，应与原始结果集中存放。",
+      "target": "artifacts/transmission/protected_stop_quality_snr20_loss03_sweep_report/rate_i2t_R1.png"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/protected_stop_quality_snr20_loss03_sweep_report/rate_rsum.pdf",
+      "bytes": 20134,
+      "sha256": "249d32008d529e7fb5dcf576159bdd052431f86c6e4a7d958c227ec2a837afc1",
+      "reason": "当前正式结果的表格、动作诊断或曲线，应与原始结果集中存放。",
+      "target": "artifacts/transmission/protected_stop_quality_snr20_loss03_sweep_report/rate_rsum.pdf"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/protected_stop_quality_snr20_loss03_sweep_report/rate_rsum.png",
+      "bytes": 89487,
+      "sha256": "6acab937bee5bc93b301e3b715267718ac1717fe40b3c167b1b69417ec443673",
+      "reason": "当前正式结果的表格、动作诊断或曲线，应与原始结果集中存放。",
+      "target": "artifacts/transmission/protected_stop_quality_snr20_loss03_sweep_report/rate_rsum.png"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/protected_stop_quality_snr20_loss03_sweep_report/rate_t2i_R1.pdf",
+      "bytes": 20906,
+      "sha256": "599bb92d069cb447fcd795245b8c35743414b73b9605ed2546f04f8a2a6d3a56",
+      "reason": "当前正式结果的表格、动作诊断或曲线，应与原始结果集中存放。",
+      "target": "artifacts/transmission/protected_stop_quality_snr20_loss03_sweep_report/rate_t2i_R1.pdf"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/protected_stop_quality_snr20_loss03_sweep_report/rate_t2i_R1.png",
+      "bytes": 88647,
+      "sha256": "721d2ff08e7f186aaa7bc65783f23f17a71f5cb97b1f7078523083544de66833",
+      "reason": "当前正式结果的表格、动作诊断或曲线，应与原始结果集中存放。",
+      "target": "artifacts/transmission/protected_stop_quality_snr20_loss03_sweep_report/rate_t2i_R1.png"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/protected_stop_quality_snr20_loss03_sweep_report/report_info.json",
+      "bytes": 2052,
+      "sha256": "8d5ed04320a033ee0e0f33fe9856c690d52a540708656009ab32d3365a4efe34",
+      "reason": "当前正式结果的表格、动作诊断或曲线，应与原始结果集中存放。",
+      "target": "artifacts/transmission/protected_stop_quality_snr20_loss03_sweep_report/report_info.json"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/protected_stop_quality_snr20_loss03_sweep_report/stop_action_diagnostics.csv",
+      "bytes": 49472,
+      "sha256": "cd4da77b305f055d20bbdc02f562cd0e5e7d0973661482ae94ecb5430418e205",
+      "reason": "当前正式结果的表格、动作诊断或曲线，应与原始结果集中存放。",
+      "target": "artifacts/transmission/protected_stop_quality_snr20_loss03_sweep_report/stop_action_diagnostics.csv"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/protected_stop_quality_snr20_loss03_sweep_report/summary.csv",
+      "bytes": 77530,
+      "sha256": "c968d3f69408bd390c9e3a82e44fe36853cc49d35516e2cf82a506d3b980b27f",
+      "reason": "当前正式结果的表格、动作诊断或曲线，应与原始结果集中存放。",
+      "target": "artifacts/transmission/protected_stop_quality_snr20_loss03_sweep_report/summary.csv"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_actions_add_extended.json",
+      "bytes": 2613144,
+      "sha256": "e5e03aaf74d66e9da9847f791754f13fb749cfde78f68778b74308be377aafda",
+      "reason": "当前正式传输结果、冻结阈值来源或其必要的重选溯源；文件内容保持逐字节不变，迁移信息另存索引。",
+      "target": "artifacts/calibration/provenance/stop_calibration_actions_add_extended.json"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_quality_first.json",
+      "bytes": 2664110,
+      "sha256": "6f08f5d3b4b738ec7d3af619d62b3aa0b792232f91d9bd3feab48c26ad51ffea",
+      "reason": "当前正式传输结果、冻结阈值来源或其必要的重选溯源；文件内容保持逐字节不变，迁移信息另存索引。",
+      "target": "artifacts/calibration/stop_calibration_quality_first.json"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_quality_first.jsonl",
+      "bytes": 1068213,
+      "sha256": "6e92d0ac013188c5b3e85ae3c7b307cfdde0656ef77e7f2a615453f5271f6e5e",
+      "reason": "当前正式传输结果、冻结阈值来源或其必要的重选溯源；文件内容保持逐字节不变，迁移信息另存索引。",
+      "target": "artifacts/calibration/stop_calibration_quality_first.jsonl"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_quality_first_report/calibration_candidates.csv",
+      "bytes": 28446,
+      "sha256": "7f13d0a176ca2f1bf54abfdb1031ea9f9ae219fe5484a67381da47fcc36c5740",
+      "reason": "当前正式结果的表格、动作诊断或曲线，应与原始结果集中存放。",
+      "target": "artifacts/calibration/stop_calibration_quality_first_report/calibration_candidates.csv"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_quality_first_report/paired_differences.csv",
+      "bytes": 80,
+      "sha256": "64dcaea8a8a869c471683ec392f2c12325681694fb464bbdb2c89942faa4b0eb",
+      "reason": "当前正式结果的表格、动作诊断或曲线，应与原始结果集中存放。",
+      "target": "artifacts/calibration/stop_calibration_quality_first_report/paired_differences.csv"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_quality_first_report/rate_i2t_R1.pdf",
+      "bytes": 29540,
+      "sha256": "778b6694ae859d69acb802c57f07385098268fd594454cd6602c5bb4db0c27f5",
+      "reason": "当前正式结果的表格、动作诊断或曲线，应与原始结果集中存放。",
+      "target": "artifacts/calibration/stop_calibration_quality_first_report/rate_i2t_R1.pdf"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_quality_first_report/rate_i2t_R1.png",
+      "bytes": 131212,
+      "sha256": "5dbfd706386cbab66190b68ea65079c980c1bcac2c4aaa0483cebfdf24a795de",
+      "reason": "当前正式结果的表格、动作诊断或曲线，应与原始结果集中存放。",
+      "target": "artifacts/calibration/stop_calibration_quality_first_report/rate_i2t_R1.png"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_quality_first_report/rate_rsum.pdf",
+      "bytes": 28998,
+      "sha256": "a7549bb047ecd5aa4a1af95f0001d4a9f66dc11469460146adc3cbd779bd8e9a",
+      "reason": "当前正式结果的表格、动作诊断或曲线，应与原始结果集中存放。",
+      "target": "artifacts/calibration/stop_calibration_quality_first_report/rate_rsum.pdf"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_quality_first_report/rate_rsum.png",
+      "bytes": 126676,
+      "sha256": "3fa01460f02186f7720eb565d1d76d02f07f4d4dc08bde55109ddb79c5c49540",
+      "reason": "当前正式结果的表格、动作诊断或曲线，应与原始结果集中存放。",
+      "target": "artifacts/calibration/stop_calibration_quality_first_report/rate_rsum.png"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_quality_first_report/rate_t2i_R1.pdf",
+      "bytes": 29556,
+      "sha256": "020fc399b504911324dfea2ebdb63feba8d55907aa5751fa44143d08ed6e5ef2",
+      "reason": "当前正式结果的表格、动作诊断或曲线，应与原始结果集中存放。",
+      "target": "artifacts/calibration/stop_calibration_quality_first_report/rate_t2i_R1.pdf"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_quality_first_report/rate_t2i_R1.png",
+      "bytes": 129132,
+      "sha256": "9680effe5edc8ed207a100cecd176960aea3661c5b8306aa129f3b719c162a18",
+      "reason": "当前正式结果的表格、动作诊断或曲线，应与原始结果集中存放。",
+      "target": "artifacts/calibration/stop_calibration_quality_first_report/rate_t2i_R1.png"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_quality_first_report/report_info.json",
+      "bytes": 2041,
+      "sha256": "eeb5dfaf0e4ec41289d6f5e5b2f9671bac467bb4c05cab5c258615f4ea626e11",
+      "reason": "当前正式结果的表格、动作诊断或曲线，应与原始结果集中存放。",
+      "target": "artifacts/calibration/stop_calibration_quality_first_report/report_info.json"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_quality_first_report/stop_action_diagnostics.csv",
+      "bytes": 114137,
+      "sha256": "88e476f056d0c1abeb6b07b11d08a74df052225e4a4b502b6c5f8e04ae7ce649",
+      "reason": "当前正式结果的表格、动作诊断或曲线，应与原始结果集中存放。",
+      "target": "artifacts/calibration/stop_calibration_quality_first_report/stop_action_diagnostics.csv"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_quality_first_report/summary.csv",
+      "bytes": 471510,
+      "sha256": "863755133c783131a82c110dc10b6c1c43e98be47e55613ed4142b7c8a5cf2c5",
+      "reason": "当前正式结果的表格、动作诊断或曲线，应与原始结果集中存放。",
+      "target": "artifacts/calibration/stop_calibration_quality_first_report/summary.csv"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_quality_snr10_extended.json",
+      "bytes": 3907987,
+      "sha256": "ee90f28625f9df5fa90c96c08c2fd72411ca5978b1df71ebcc67b5bf1e907298",
+      "reason": "当前正式传输结果、冻结阈值来源或其必要的重选溯源；文件内容保持逐字节不变，迁移信息另存索引。",
+      "target": "artifacts/calibration/stop_calibration_quality_snr10_extended.json"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_quality_snr10_extended.jsonl",
+      "bytes": 1603023,
+      "sha256": "123856fb1deea13768814065d9ae2c561c40efd39271c268861eb15ca7a74bc8",
+      "reason": "当前正式传输结果、冻结阈值来源或其必要的重选溯源；文件内容保持逐字节不变，迁移信息另存索引。",
+      "target": "artifacts/calibration/stop_calibration_quality_snr10_extended.jsonl"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_quality_snr10_extended_report/calibration_candidates.csv",
+      "bytes": 42893,
+      "sha256": "f2eaa70325f55c6ca640277c7a6b07255365b505ab938f28b13ce307bc68f29f",
+      "reason": "当前正式结果的表格、动作诊断或曲线，应与原始结果集中存放。",
+      "target": "artifacts/calibration/stop_calibration_quality_snr10_extended_report/calibration_candidates.csv"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_quality_snr10_extended_report/paired_differences.csv",
+      "bytes": 80,
+      "sha256": "64dcaea8a8a869c471683ec392f2c12325681694fb464bbdb2c89942faa4b0eb",
+      "reason": "当前正式结果的表格、动作诊断或曲线，应与原始结果集中存放。",
+      "target": "artifacts/calibration/stop_calibration_quality_snr10_extended_report/paired_differences.csv"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_quality_snr10_extended_report/rate_i2t_R1.pdf",
+      "bytes": 32930,
+      "sha256": "751cc7a96923147f5264ad15a4055c2d04a9bed779c27711805882bece441f18",
+      "reason": "当前正式结果的表格、动作诊断或曲线，应与原始结果集中存放。",
+      "target": "artifacts/calibration/stop_calibration_quality_snr10_extended_report/rate_i2t_R1.pdf"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_quality_snr10_extended_report/rate_i2t_R1.png",
+      "bytes": 172131,
+      "sha256": "48da7c2e0614c3dccaa35e26377336aa94dcaeffae179624d807515ce3d62b28",
+      "reason": "当前正式结果的表格、动作诊断或曲线，应与原始结果集中存放。",
+      "target": "artifacts/calibration/stop_calibration_quality_snr10_extended_report/rate_i2t_R1.png"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_quality_snr10_extended_report/rate_rsum.pdf",
+      "bytes": 32339,
+      "sha256": "eba1f3a615e72dabb724cd2ace5cd5fe8aeacd58109f4fed3af0f532ad5fab4c",
+      "reason": "当前正式结果的表格、动作诊断或曲线，应与原始结果集中存放。",
+      "target": "artifacts/calibration/stop_calibration_quality_snr10_extended_report/rate_rsum.pdf"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_quality_snr10_extended_report/rate_rsum.png",
+      "bytes": 159752,
+      "sha256": "76ddf68103dd9321bdeca370c5274cb660f4ebfcb056f2a9b0e5bc059fa53a85",
+      "reason": "当前正式结果的表格、动作诊断或曲线，应与原始结果集中存放。",
+      "target": "artifacts/calibration/stop_calibration_quality_snr10_extended_report/rate_rsum.png"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_quality_snr10_extended_report/rate_t2i_R1.pdf",
+      "bytes": 32894,
+      "sha256": "d29aaec16ae52450733be7c8b644d7b2820ce0da3989df8acab073c860621490",
+      "reason": "当前正式结果的表格、动作诊断或曲线，应与原始结果集中存放。",
+      "target": "artifacts/calibration/stop_calibration_quality_snr10_extended_report/rate_t2i_R1.pdf"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_quality_snr10_extended_report/rate_t2i_R1.png",
+      "bytes": 155509,
+      "sha256": "b374071afaa39ee9aa737e32c9e3257a8220f9cad0e51c2d8b74b8866675ac79",
+      "reason": "当前正式结果的表格、动作诊断或曲线，应与原始结果集中存放。",
+      "target": "artifacts/calibration/stop_calibration_quality_snr10_extended_report/rate_t2i_R1.png"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_quality_snr10_extended_report/report_info.json",
+      "bytes": 2050,
+      "sha256": "52de92190715b82853afa8b3097032a3e11bb6d33362799fc3700699aabd5922",
+      "reason": "当前正式结果的表格、动作诊断或曲线，应与原始结果集中存放。",
+      "target": "artifacts/calibration/stop_calibration_quality_snr10_extended_report/report_info.json"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_quality_snr10_extended_report/stop_action_diagnostics.csv",
+      "bytes": 164240,
+      "sha256": "975220f8dce188612ceff3b279f78af84a767191b8480928737e35a2f19285af",
+      "reason": "当前正式结果的表格、动作诊断或曲线，应与原始结果集中存放。",
+      "target": "artifacts/calibration/stop_calibration_quality_snr10_extended_report/stop_action_diagnostics.csv"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_quality_snr10_extended_report/summary.csv",
+      "bytes": 714079,
+      "sha256": "2df174d7f4e667c40af97df1b46a04eb65c41d19946cc54d30b957b2696145f9",
+      "reason": "当前正式结果的表格、动作诊断或曲线，应与原始结果集中存放。",
+      "target": "artifacts/calibration/stop_calibration_quality_snr10_extended_report/summary.csv"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_quality_snr10_loss0_upper.json",
+      "bytes": 1980736,
+      "sha256": "25f68931fa68f129e62011809fc042b38a2508bf220ae23331b3a74faa175056",
+      "reason": "当前正式传输结果、冻结阈值来源或其必要的重选溯源；文件内容保持逐字节不变，迁移信息另存索引。",
+      "target": "artifacts/calibration/stop_calibration_quality_snr10_loss0_upper.json"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_quality_snr10_loss0_upper.jsonl",
+      "bytes": 804487,
+      "sha256": "117937d3a7178dcd7eb934f961843a8b6474e720fe365643120d1b8b717989ce",
+      "reason": "当前正式传输结果、冻结阈值来源或其必要的重选溯源；文件内容保持逐字节不变，迁移信息另存索引。",
+      "target": "artifacts/calibration/stop_calibration_quality_snr10_loss0_upper.jsonl"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_quality_snr10_loss0_upper_report/calibration_candidates.csv",
+      "bytes": 22065,
+      "sha256": "30176f9731b528454bfe9cd174d0c4d255f5fbfaf030ba692b96cc5f8542706e",
+      "reason": "当前正式结果的表格、动作诊断或曲线，应与原始结果集中存放。",
+      "target": "artifacts/calibration/stop_calibration_quality_snr10_loss0_upper_report/calibration_candidates.csv"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_quality_snr10_loss0_upper_report/paired_differences.csv",
+      "bytes": 80,
+      "sha256": "64dcaea8a8a869c471683ec392f2c12325681694fb464bbdb2c89942faa4b0eb",
+      "reason": "当前正式结果的表格、动作诊断或曲线，应与原始结果集中存放。",
+      "target": "artifacts/calibration/stop_calibration_quality_snr10_loss0_upper_report/paired_differences.csv"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_quality_snr10_loss0_upper_report/rate_i2t_R1.pdf",
+      "bytes": 25790,
+      "sha256": "1131f27cb7c945864f62188df9c6c55d9a381212ef00fa9eefc5365cab164429",
+      "reason": "当前正式结果的表格、动作诊断或曲线，应与原始结果集中存放。",
+      "target": "artifacts/calibration/stop_calibration_quality_snr10_loss0_upper_report/rate_i2t_R1.pdf"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_quality_snr10_loss0_upper_report/rate_i2t_R1.png",
+      "bytes": 118503,
+      "sha256": "182f2dcf095978da94b631cd5e02e4f6f2bb91d5157f6adb2555b3d5e3020315",
+      "reason": "当前正式结果的表格、动作诊断或曲线，应与原始结果集中存放。",
+      "target": "artifacts/calibration/stop_calibration_quality_snr10_loss0_upper_report/rate_i2t_R1.png"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_quality_snr10_loss0_upper_report/rate_rsum.pdf",
+      "bytes": 25213,
+      "sha256": "707c4bf2fb0c00e48f618cbb5f2b640da5016c5ecb782850eff0f66e21f3bd88",
+      "reason": "当前正式结果的表格、动作诊断或曲线，应与原始结果集中存放。",
+      "target": "artifacts/calibration/stop_calibration_quality_snr10_loss0_upper_report/rate_rsum.pdf"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_quality_snr10_loss0_upper_report/rate_rsum.png",
+      "bytes": 114622,
+      "sha256": "558f9c59372e2fe37b1394870f704f0da9a7effa0e485b77b986f95f1e0df3b6",
+      "reason": "当前正式结果的表格、动作诊断或曲线，应与原始结果集中存放。",
+      "target": "artifacts/calibration/stop_calibration_quality_snr10_loss0_upper_report/rate_rsum.png"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_quality_snr10_loss0_upper_report/rate_t2i_R1.pdf",
+      "bytes": 25513,
+      "sha256": "6b47bb843cdf35ccfccf97094fb72940640321fb06f75b5e5b62e5b15119e775",
+      "reason": "当前正式结果的表格、动作诊断或曲线，应与原始结果集中存放。",
+      "target": "artifacts/calibration/stop_calibration_quality_snr10_loss0_upper_report/rate_t2i_R1.pdf"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_quality_snr10_loss0_upper_report/rate_t2i_R1.png",
+      "bytes": 114644,
+      "sha256": "43321478afe13abf2bae18a247a0ed2d4afc6614cd988afab506b25071255f0f",
+      "reason": "当前正式结果的表格、动作诊断或曲线，应与原始结果集中存放。",
+      "target": "artifacts/calibration/stop_calibration_quality_snr10_loss0_upper_report/rate_t2i_R1.png"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_quality_snr10_loss0_upper_report/report_info.json",
+      "bytes": 2053,
+      "sha256": "b6242161c160b17608bb23bae5e3ae413fcb278195dfcb3ba4e695989a7d00fa",
+      "reason": "当前正式结果的表格、动作诊断或曲线，应与原始结果集中存放。",
+      "target": "artifacts/calibration/stop_calibration_quality_snr10_loss0_upper_report/report_info.json"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_quality_snr10_loss0_upper_report/stop_action_diagnostics.csv",
+      "bytes": 84761,
+      "sha256": "c1b9e3d471200bf7b2c43de8a3b3264e96fb6e7f8e36318f148e2c1c78352c9d",
+      "reason": "当前正式结果的表格、动作诊断或曲线，应与原始结果集中存放。",
+      "target": "artifacts/calibration/stop_calibration_quality_snr10_loss0_upper_report/stop_action_diagnostics.csv"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_quality_snr10_loss0_upper_report/summary.csv",
+      "bytes": 357855,
+      "sha256": "765db2a6a12f53b9933785020822eb3ae115e75262f30837602ced6fef645cc5",
+      "reason": "当前正式结果的表格、动作诊断或曲线，应与原始结果集中存放。",
+      "target": "artifacts/calibration/stop_calibration_quality_snr10_loss0_upper_report/summary.csv"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_quality_snr20_loss03_extended.json",
+      "bytes": 1975117,
+      "sha256": "4f76a8bbb6124eab5686b37374006cfb459636576efe0cce07cd55ef094a474d",
+      "reason": "当前正式传输结果、冻结阈值来源或其必要的重选溯源；文件内容保持逐字节不变，迁移信息另存索引。",
+      "target": "artifacts/calibration/stop_calibration_quality_snr20_loss03_extended.json"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_quality_snr20_loss03_extended.jsonl",
+      "bytes": 800381,
+      "sha256": "b449bc1ae69a2c3d030d5609a10c504d81b287332c2113b19fef7a887d39bf8c",
+      "reason": "当前正式传输结果、冻结阈值来源或其必要的重选溯源；文件内容保持逐字节不变，迁移信息另存索引。",
+      "target": "artifacts/calibration/stop_calibration_quality_snr20_loss03_extended.jsonl"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_quality_snr20_loss03_extended_report/calibration_candidates.csv",
+      "bytes": 21122,
+      "sha256": "db8bb0a23fc68ae7e8d9ad19943932cbf2bd303797e15e2cd37f87ee6e839150",
+      "reason": "当前正式结果的表格、动作诊断或曲线，应与原始结果集中存放。",
+      "target": "artifacts/calibration/stop_calibration_quality_snr20_loss03_extended_report/calibration_candidates.csv"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_quality_snr20_loss03_extended_report/paired_differences.csv",
+      "bytes": 80,
+      "sha256": "64dcaea8a8a869c471683ec392f2c12325681694fb464bbdb2c89942faa4b0eb",
+      "reason": "当前正式结果的表格、动作诊断或曲线，应与原始结果集中存放。",
+      "target": "artifacts/calibration/stop_calibration_quality_snr20_loss03_extended_report/paired_differences.csv"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_quality_snr20_loss03_extended_report/rate_i2t_R1.pdf",
+      "bytes": 26523,
+      "sha256": "4723e5ece357cb592c64b86b0cdb583a91b2ba560891f8afc1ccbcc861e12376",
+      "reason": "当前正式结果的表格、动作诊断或曲线，应与原始结果集中存放。",
+      "target": "artifacts/calibration/stop_calibration_quality_snr20_loss03_extended_report/rate_i2t_R1.pdf"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_quality_snr20_loss03_extended_report/rate_i2t_R1.png",
+      "bytes": 115222,
+      "sha256": "3b184d55b09965c2501293553dbdff47a655540f5d2586f4b695b56d37469f25",
+      "reason": "当前正式结果的表格、动作诊断或曲线，应与原始结果集中存放。",
+      "target": "artifacts/calibration/stop_calibration_quality_snr20_loss03_extended_report/rate_i2t_R1.png"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_quality_snr20_loss03_extended_report/rate_rsum.pdf",
+      "bytes": 26009,
+      "sha256": "595fba4d6323b48de719e7aeba779ef060fd5a03865754329e3e6b475c3669d1",
+      "reason": "当前正式结果的表格、动作诊断或曲线，应与原始结果集中存放。",
+      "target": "artifacts/calibration/stop_calibration_quality_snr20_loss03_extended_report/rate_rsum.pdf"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_quality_snr20_loss03_extended_report/rate_rsum.png",
+      "bytes": 108229,
+      "sha256": "fd2dfbdf82c30585bf03141f70cdf51a19036a9f0de7639fdfeaa29edcae0ae7",
+      "reason": "当前正式结果的表格、动作诊断或曲线，应与原始结果集中存放。",
+      "target": "artifacts/calibration/stop_calibration_quality_snr20_loss03_extended_report/rate_rsum.png"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_quality_snr20_loss03_extended_report/rate_t2i_R1.pdf",
+      "bytes": 26414,
+      "sha256": "b9c4999e30d4222dc2311f1bf9ac4885e938ac85bf2b74c77b67b379983817f2",
+      "reason": "当前正式结果的表格、动作诊断或曲线，应与原始结果集中存放。",
+      "target": "artifacts/calibration/stop_calibration_quality_snr20_loss03_extended_report/rate_t2i_R1.pdf"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_quality_snr20_loss03_extended_report/rate_t2i_R1.png",
+      "bytes": 110264,
+      "sha256": "6e6f982da115c97cc0c8a16ada1473f1daa8d93e5c734ebedacb7cea79e03e95",
+      "reason": "当前正式结果的表格、动作诊断或曲线，应与原始结果集中存放。",
+      "target": "artifacts/calibration/stop_calibration_quality_snr20_loss03_extended_report/rate_t2i_R1.png"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_quality_snr20_loss03_extended_report/report_info.json",
+      "bytes": 2057,
+      "sha256": "0e63b32dc1158af58b34d0252e7f30bf7bc7bc19dc16d2ae27720c2b1ac363d9",
+      "reason": "当前正式结果的表格、动作诊断或曲线，应与原始结果集中存放。",
+      "target": "artifacts/calibration/stop_calibration_quality_snr20_loss03_extended_report/report_info.json"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_quality_snr20_loss03_extended_report/stop_action_diagnostics.csv",
+      "bytes": 81842,
+      "sha256": "5515274f85ac4c775dcca54bd9a4d5a3737967cfd542c9d51e95d4cb61b0098e",
+      "reason": "当前正式结果的表格、动作诊断或曲线，应与原始结果集中存放。",
+      "target": "artifacts/calibration/stop_calibration_quality_snr20_loss03_extended_report/stop_action_diagnostics.csv"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_quality_snr20_loss03_extended_report/summary.csv",
+      "bytes": 357265,
+      "sha256": "a00c4c092ee09f86bcfe77f1b126685d4ee784c1b53eb5dcdfea276b45907b5d",
+      "reason": "当前正式结果的表格、动作诊断或曲线，应与原始结果集中存放。",
+      "target": "artifacts/calibration/stop_calibration_quality_snr20_loss03_extended_report/summary.csv"
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration.json",
+      "bytes": 2251344,
+      "sha256": "fb100025bf18994860759b6431783e80c95a5ad2674f544fa96f158d97fc9645",
+      "reason": "默认保留该轮独有原始测量供失败诊断、网格来源和方法演进追溯；它不属于当前正式结论。",
+      "category": "可选放弃历史原始测量",
+      "target": "artifacts/history/stop_calibration.json",
+      "skip_if_B_approved": true
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_fine.json",
+      "bytes": 5299455,
+      "sha256": "3995157ca55ce3c278a952ea900ccc339acdb719ac759e8ea951538d54948fcb",
+      "reason": "默认保留该轮独有原始测量供失败诊断、网格来源和方法演进追溯；它不属于当前正式结论。",
+      "category": "可选放弃历史原始测量",
+      "target": "artifacts/history/stop_calibration_fine.json",
+      "skip_if_B_approved": true
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_actions.json",
+      "bytes": 2604321,
+      "sha256": "ca21b5dfaffd218324327f5a656617c5e6482a204e7c2770a9ab8b92297c95f0",
+      "reason": "默认保留该轮独有原始测量供失败诊断、网格来源和方法演进追溯；它不属于当前正式结论。",
+      "category": "可选放弃历史原始测量",
+      "target": "artifacts/history/stop_calibration_actions.json",
+      "skip_if_B_approved": true
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_quality_snr10.json",
+      "bytes": 8073055,
+      "sha256": "5a641d42857eb95ba39895b42cfd6d8b11fe62fdb3715d32b041e8e3f9a8e83b",
+      "reason": "默认保留该轮独有原始测量供失败诊断、网格来源和方法演进追溯；它不属于当前正式结论。",
+      "category": "可选放弃历史原始测量",
+      "target": "artifacts/history/stop_calibration_quality_snr10.json",
+      "skip_if_B_approved": true
+    },
+    {
+      "path": "global_anchor_ckpt_v2/stop_calibration_quality_snr20_loss03.json",
+      "bytes": 4057241,
+      "sha256": "12c702dda6ba8d7f0845e36f9b985aa8d0ce96f571f2608a1e8ba5059152eed0",
+      "reason": "默认保留该轮独有原始测量供失败诊断、网格来源和方法演进追溯；它不属于当前正式结论。",
+      "category": "可选放弃历史原始测量",
+      "target": "artifacts/history/stop_calibration_quality_snr20_loss03.json",
+      "skip_if_B_approved": true
+    },
+    {
+      "path": "global_anchor_ckpt_v2/protected_stop_sweep.json",
+      "bytes": 5512526,
+      "sha256": "bf6f7b51ec0775b68841a3a3dd943bd1611396b49ac7828eb8c32bdd2abec62f",
+      "reason": "默认保留该轮独有原始测量供失败诊断、网格来源和方法演进追溯；它不属于当前正式结论。",
+      "category": "可选放弃历史原始测量",
+      "target": "artifacts/history/protected_stop_sweep.json",
+      "skip_if_B_approved": true
+    },
+    {
+      "path": "global_anchor_ckpt_v2/protected_stop_fine_sweep.json",
+      "bytes": 622550,
+      "sha256": "31584b59b5006578cfc658e0ad4dc8f20f5ded5eafa6b73c4444676ec455cd31",
+      "reason": "默认保留该轮独有原始测量供失败诊断、网格来源和方法演进追溯；它不属于当前正式结论。",
+      "category": "可选放弃历史原始测量",
+      "target": "artifacts/history/protected_stop_fine_sweep.json",
+      "skip_if_B_approved": true
+    },
+    {
+      "path": "global_anchor_ckpt_v2/protected_stop_actions_add_extended_sweep.json",
+      "bytes": 1132795,
+      "sha256": "786b85408a54e1271f0c5ebd8a607b33f183374c4f4e977f070f267f413b8002",
+      "reason": "默认保留该轮独有原始测量供失败诊断、网格来源和方法演进追溯；它不属于当前正式结论。",
+      "category": "可选放弃历史原始测量",
+      "target": "artifacts/history/protected_stop_actions_add_extended_sweep.json",
+      "skip_if_B_approved": true
+    }
+  ],
+  "protected": [
+    "全部 best/、last/ 检查点及其 tokenizer、processor、training_metrics 文件",
+    "各模型目录的 train_log.jsonl、training_log.jsonl、summary.json、training_summary.json、run_config.json",
+    "importance_labels_v3/ 全部训练标注分片、manifest.json 和 generation_log.jsonl",
+    "26-9-22.pdf、源码、测试、configs 和 docs/project_overview/ 分享报告"
+  ],
+  "checks": {
+    "initial_v2_records_covered": {
+      "equal_records": 62,
+      "total": 62,
+      "covering_file": "global_anchor_ckpt_v2/protected_rate_sweep.json"
+    },
+    "allocation_prefix": {
+      "small_lines": 26,
+      "full_lines": 126,
+      "prefix_equal": true,
+      "nested_best_log_equal": true
+    },
+    "quality_first_reselection_source": {
+      "source": "global_anchor_ckpt_v2/stop_calibration_actions_add_extended.json",
+      "same_measurements": true,
+      "source_sha256": "e5e03aaf74d66e9da9847f791754f13fb749cfde78f68778b74308be377aafda",
+      "recorded_input_sha256": "e5e03aaf74d66e9da9847f791754f13fb749cfde78f68778b74308be377aafda"
+    }
+  },
+  "execution_conditions": [
+    "仅执行用户批准的 A 和/或 B，以及批准的归档动作。",
+    "执行前核对清单 SHA-256；文件有变化则暂停该项并报告。",
+    "删除锁文件前重新检查未被持有；不删除活动任务锁。",
+    "先写旧路径→新路径索引，并记录重复源 JSON 的元数据，再执行整理。",
+    "原始评测和校准 JSON/JSONL 字节不变，避免破坏 calibration_sha256 等溯源。",
+    "更新 docs/task_utility_importance.md 与 docs/project_overview/generate_overview.py 的路径入口、说明链接并重建图文说明；不修改模型、算法或协议源码。",
+    "模型和训练数据路径维持原状；不改训练检查点内嵌的依赖。",
+    "脚本已有命令行 --output/--stop-calibration/--resume-from 可指向新目录，文档使用显式路径，不改核心评测脚本以免指纹失配。"
+  ],
+  "summary": {
+    "A_files": 141,
+    "A_bytes": 62541874,
+    "B_files": 8,
+    "B_bytes": 29553287,
+    "archive_files_A_only": 148,
+    "archive_files_A_plus_B": 140,
+    "root_logs_total": 33,
+    "root_logs_delete": 12,
+    "root_logs_archive": 21
+  }
+}

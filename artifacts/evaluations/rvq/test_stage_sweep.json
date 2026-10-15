@@ -1,0 +1,838 @@
+{
+  "encoder_checkpoint": "/home/yuhualong/SSQA/clip_semantic_unit_ckpt_clean_v2/best/pytorch_model.bin",
+  "rvq_checkpoint": "/home/yuhualong/SSQA/rvq_simvq_ckpt_clean_v2/best/pytorch_model.bin",
+  "encoder_checkpoint_sha256": "7734ae46318f0ca985a28ff3e857530b3575d6b4ad873667c45b256517c6c724",
+  "rvq_checkpoint_sha256": "36ce123bebf944ec4e763cd938b3ea94bfc67bb3ac8b797d8319ef565c84e4d0",
+  "split_file": "/619_public/Dataset/flickr30k/splits/flickr30k_custom_test_1k.txt",
+  "split_sha256": "c178eb0f4cfe44b0d30775c57dec6192127d21d092d889220146bb2d39bb2c10",
+  "quant_config": {
+    "clip_model_path": "/home/yuhualong/hfmodal/clip-vit-base-patch32/",
+    "images_dir": "/619_public/Dataset/flickr30k/flickr30k-images",
+    "sentences_dir": "/619_public/Dataset/flickr30k/Sentences",
+    "train_split_file": "/619_public/Dataset/flickr30k/splits/flickr30k_custom_train.txt",
+    "validation_split_file": "/619_public/Dataset/flickr30k/splits/flickr30k_custom_val.txt",
+    "encoder_checkpoint": "clip_semantic_unit_ckpt_clean_v2/best",
+    "output_dir": "rvq_simvq_ckpt_clean_v2",
+    "seed": 42,
+    "batch_size": 64,
+    "num_workers": 4,
+    "epochs": 20,
+    "early_stopping_patience": 4,
+    "max_samples": null,
+    "lr": 0.0001,
+    "weight_decay": 0.0001,
+    "num_units": 8,
+    "num_heads": 8,
+    "aggregator_layers": 2,
+    "dropout": 0.1,
+    "freeze_clip": true,
+    "rvq_stages": 8,
+    "rvq_codebook_size": 256,
+    "rvq_assignment_temperature": 0.1,
+    "quantize_normalized_units": true,
+    "lambda_recon": 1.0,
+    "lambda_cosine": 2.0,
+    "lambda_task": 0.25,
+    "lambda_codebook": 1.0,
+    "lambda_commitment": 0.25,
+    "lambda_usage": 0.05,
+    "lambda_stage_decay": 0.05,
+    "init_codebook": true,
+    "init_max_batches": 64,
+    "init_kmeans_iters": 10,
+    "init_chunk_size": 4096,
+    "ot_eps": 0.05,
+    "ot_iters": 20,
+    "log_interval": 50,
+    "save_interval_epochs": 1,
+    "device": "cuda"
+  },
+  "score_weights": {
+    "global": 0.3789166212081909,
+    "unit": 0.6210833787918091
+  },
+  "quantization": {
+    "bits_per_unit": 64.0,
+    "image": {
+      "active_stages": 8,
+      "bits_per_unit": 64.0,
+      "mse": 0.0005815266631543636,
+      "cosine": 0.8401142358779907,
+      "perplexity": 218.58474731445312,
+      "avg_code_usage": 0.9072265625,
+      "min_stage_code_usage": 0.85546875,
+      "max_stage_code_usage": 0.9453125
+    },
+    "text": {
+      "active_stages": 8,
+      "bits_per_unit": 64.0,
+      "mse": 0.0004939093487337232,
+      "cosine": 0.8667483925819397,
+      "perplexity": 213.2535400390625,
+      "avg_code_usage": 0.97607421875,
+      "min_stage_code_usage": 0.9453125,
+      "max_stage_code_usage": 0.9921875
+    }
+  },
+  "clean_metrics": {
+    "global_only": {
+      "i2t_R@1": 63.7,
+      "i2t_R@5": 86.2,
+      "i2t_R@10": 92.4,
+      "t2i_R@1": 42.68,
+      "t2i_R@5": 68.8,
+      "t2i_R@10": 77.8,
+      "rsum": 431.58
+    },
+    "unit_only": {
+      "i2t_R@1": 60.7,
+      "i2t_R@5": 84.9,
+      "i2t_R@10": 91.0,
+      "t2i_R@1": 46.1,
+      "t2i_R@5": 75.62,
+      "t2i_R@10": 84.74,
+      "rsum": 443.06
+    },
+    "weighted": {
+      "i2t_R@1": 68.8,
+      "i2t_R@5": 88.7,
+      "i2t_R@10": 93.8,
+      "t2i_R@1": 52.6,
+      "t2i_R@5": 80.88,
+      "t2i_R@10": 88.74,
+      "rsum": 473.52
+    }
+  },
+  "quantized_metrics": {
+    "global_only": {
+      "i2t_R@1": 63.7,
+      "i2t_R@5": 86.2,
+      "i2t_R@10": 92.4,
+      "t2i_R@1": 42.68,
+      "t2i_R@5": 68.8,
+      "t2i_R@10": 77.8,
+      "rsum": 431.58
+    },
+    "unit_only": {
+      "i2t_R@1": 52.3,
+      "i2t_R@5": 80.3,
+      "i2t_R@10": 87.1,
+      "t2i_R@1": 40.76,
+      "t2i_R@5": 70.96,
+      "t2i_R@10": 80.8,
+      "rsum": 412.21999999999997
+    },
+    "weighted": {
+      "i2t_R@1": 62.2,
+      "i2t_R@5": 85.7,
+      "i2t_R@10": 91.5,
+      "t2i_R@1": 48.14,
+      "t2i_R@5": 77.18,
+      "t2i_R@10": 85.7,
+      "rsum": 450.42
+    }
+  },
+  "delta_metrics": {
+    "global_only": {
+      "i2t_R@1": 0.0,
+      "i2t_R@5": 0.0,
+      "i2t_R@10": 0.0,
+      "t2i_R@1": 0.0,
+      "t2i_R@5": 0.0,
+      "t2i_R@10": 0.0,
+      "rsum": 0.0
+    },
+    "unit_only": {
+      "i2t_R@1": -8.400000000000006,
+      "i2t_R@5": -4.6000000000000085,
+      "i2t_R@10": -3.9000000000000057,
+      "t2i_R@1": -5.340000000000003,
+      "t2i_R@5": -4.660000000000011,
+      "t2i_R@10": -3.9399999999999977,
+      "rsum": -30.840000000000032
+    },
+    "weighted": {
+      "i2t_R@1": -6.599999999999994,
+      "i2t_R@5": -3.0,
+      "i2t_R@10": -2.299999999999997,
+      "t2i_R@1": -4.460000000000001,
+      "t2i_R@5": -3.6999999999999886,
+      "t2i_R@10": -3.039999999999992,
+      "rsum": -23.099999999999966
+    }
+  },
+  "stage_sweep": [
+    {
+      "stage": 1,
+      "bits_per_unit": 8.0,
+      "quantization": {
+        "image": {
+          "active_stages": 1,
+          "bits_per_unit": 8.0,
+          "mse": 0.0019011996919289231,
+          "cosine": 0.4536634087562561,
+          "perplexity": 160.6549530029297,
+          "avg_code_usage": 0.8984375,
+          "min_stage_code_usage": 0.8984375,
+          "max_stage_code_usage": 0.8984375
+        },
+        "text": {
+          "active_stages": 1,
+          "bits_per_unit": 8.0,
+          "mse": 0.0019097410840913653,
+          "cosine": 0.4561985433101654,
+          "perplexity": 143.58738708496094,
+          "avg_code_usage": 0.984375,
+          "min_stage_code_usage": 0.984375,
+          "max_stage_code_usage": 0.984375
+        }
+      },
+      "quantized_metrics": {
+        "global_only": {
+          "i2t_R@1": 63.7,
+          "i2t_R@5": 86.2,
+          "i2t_R@10": 92.4,
+          "t2i_R@1": 42.68,
+          "t2i_R@5": 68.8,
+          "t2i_R@10": 77.8,
+          "rsum": 431.58
+        },
+        "unit_only": {
+          "i2t_R@1": 24.6,
+          "i2t_R@5": 51.7,
+          "i2t_R@10": 62.2,
+          "t2i_R@1": 19.0,
+          "t2i_R@5": 41.72,
+          "t2i_R@10": 54.12,
+          "rsum": 253.34
+        },
+        "weighted": {
+          "i2t_R@1": 43.6,
+          "i2t_R@5": 72.4,
+          "i2t_R@10": 80.5,
+          "t2i_R@1": 31.22,
+          "t2i_R@5": 59.56,
+          "t2i_R@10": 71.58,
+          "rsum": 358.86
+        }
+      },
+      "delta_metrics": {
+        "global_only": {
+          "i2t_R@1": 0.0,
+          "i2t_R@5": 0.0,
+          "i2t_R@10": 0.0,
+          "t2i_R@1": 0.0,
+          "t2i_R@5": 0.0,
+          "t2i_R@10": 0.0,
+          "rsum": 0.0
+        },
+        "unit_only": {
+          "i2t_R@1": -36.1,
+          "i2t_R@5": -33.2,
+          "i2t_R@10": -28.799999999999997,
+          "t2i_R@1": -27.1,
+          "t2i_R@5": -33.900000000000006,
+          "t2i_R@10": -30.619999999999997,
+          "rsum": -189.72
+        },
+        "weighted": {
+          "i2t_R@1": -25.199999999999996,
+          "i2t_R@5": -16.299999999999997,
+          "i2t_R@10": -13.299999999999997,
+          "t2i_R@1": -21.380000000000003,
+          "t2i_R@5": -21.319999999999993,
+          "t2i_R@10": -17.159999999999997,
+          "rsum": -114.65999999999997
+        }
+      }
+    },
+    {
+      "stage": 2,
+      "bits_per_unit": 16.0,
+      "quantization": {
+        "image": {
+          "active_stages": 2,
+          "bits_per_unit": 16.0,
+          "mse": 0.0015290112933143973,
+          "cosine": 0.5622187852859497,
+          "perplexity": 155.9868621826172,
+          "avg_code_usage": 0.876953125,
+          "min_stage_code_usage": 0.85546875,
+          "max_stage_code_usage": 0.8984375
+        },
+        "text": {
+          "active_stages": 2,
+          "bits_per_unit": 16.0,
+          "mse": 0.0014942401321604848,
+          "cosine": 0.5794370174407959,
+          "perplexity": 141.86473083496094,
+          "avg_code_usage": 0.96484375,
+          "min_stage_code_usage": 0.9453125,
+          "max_stage_code_usage": 0.984375
+        }
+      },
+      "quantized_metrics": {
+        "global_only": {
+          "i2t_R@1": 63.7,
+          "i2t_R@5": 86.2,
+          "i2t_R@10": 92.4,
+          "t2i_R@1": 42.68,
+          "t2i_R@5": 68.8,
+          "t2i_R@10": 77.8,
+          "rsum": 431.58
+        },
+        "unit_only": {
+          "i2t_R@1": 32.9,
+          "i2t_R@5": 62.9,
+          "i2t_R@10": 73.9,
+          "t2i_R@1": 23.6,
+          "t2i_R@5": 51.66,
+          "t2i_R@10": 64.14,
+          "rsum": 309.1
+        },
+        "weighted": {
+          "i2t_R@1": 50.9,
+          "i2t_R@5": 77.6,
+          "i2t_R@10": 84.2,
+          "t2i_R@1": 35.08,
+          "t2i_R@5": 66.28,
+          "t2i_R@10": 77.46,
+          "rsum": 391.52
+        }
+      },
+      "delta_metrics": {
+        "global_only": {
+          "i2t_R@1": 0.0,
+          "i2t_R@5": 0.0,
+          "i2t_R@10": 0.0,
+          "t2i_R@1": 0.0,
+          "t2i_R@5": 0.0,
+          "t2i_R@10": 0.0,
+          "rsum": 0.0
+        },
+        "unit_only": {
+          "i2t_R@1": -27.800000000000004,
+          "i2t_R@5": -22.000000000000007,
+          "i2t_R@10": -17.099999999999994,
+          "t2i_R@1": -22.5,
+          "t2i_R@5": -23.960000000000008,
+          "t2i_R@10": -20.599999999999994,
+          "rsum": -133.95999999999998
+        },
+        "weighted": {
+          "i2t_R@1": -17.9,
+          "i2t_R@5": -11.100000000000009,
+          "i2t_R@10": -9.599999999999994,
+          "t2i_R@1": -17.520000000000003,
+          "t2i_R@5": -14.599999999999994,
+          "t2i_R@10": -11.280000000000001,
+          "rsum": -82.0
+        }
+      }
+    },
+    {
+      "stage": 3,
+      "bits_per_unit": 24.0,
+      "quantization": {
+        "image": {
+          "active_stages": 3,
+          "bits_per_unit": 24.0,
+          "mse": 0.0012663058005273342,
+          "cosine": 0.6393296718597412,
+          "perplexity": 173.67935180664062,
+          "avg_code_usage": 0.8828125,
+          "min_stage_code_usage": 0.85546875,
+          "max_stage_code_usage": 0.8984375
+        },
+        "text": {
+          "active_stages": 3,
+          "bits_per_unit": 24.0,
+          "mse": 0.0012139929458498955,
+          "cosine": 0.6577399373054504,
+          "perplexity": 161.33079528808594,
+          "avg_code_usage": 0.96484375,
+          "min_stage_code_usage": 0.9453125,
+          "max_stage_code_usage": 0.984375
+        }
+      },
+      "quantized_metrics": {
+        "global_only": {
+          "i2t_R@1": 63.7,
+          "i2t_R@5": 86.2,
+          "i2t_R@10": 92.4,
+          "t2i_R@1": 42.68,
+          "t2i_R@5": 68.8,
+          "t2i_R@10": 77.8,
+          "rsum": 431.58
+        },
+        "unit_only": {
+          "i2t_R@1": 39.1,
+          "i2t_R@5": 67.5,
+          "i2t_R@10": 77.4,
+          "t2i_R@1": 28.02,
+          "t2i_R@5": 58.6,
+          "t2i_R@10": 70.76,
+          "rsum": 341.38
+        },
+        "weighted": {
+          "i2t_R@1": 53.6,
+          "i2t_R@5": 79.2,
+          "i2t_R@10": 87.0,
+          "t2i_R@1": 39.22,
+          "t2i_R@5": 70.22,
+          "t2i_R@10": 80.4,
+          "rsum": 409.64
+        }
+      },
+      "delta_metrics": {
+        "global_only": {
+          "i2t_R@1": 0.0,
+          "i2t_R@5": 0.0,
+          "i2t_R@10": 0.0,
+          "t2i_R@1": 0.0,
+          "t2i_R@5": 0.0,
+          "t2i_R@10": 0.0,
+          "rsum": 0.0
+        },
+        "unit_only": {
+          "i2t_R@1": -21.6,
+          "i2t_R@5": -17.400000000000006,
+          "i2t_R@10": -13.599999999999994,
+          "t2i_R@1": -18.080000000000002,
+          "t2i_R@5": -17.020000000000003,
+          "t2i_R@10": -13.97999999999999,
+          "rsum": -101.68
+        },
+        "weighted": {
+          "i2t_R@1": -15.199999999999996,
+          "i2t_R@5": -9.5,
+          "i2t_R@10": -6.799999999999997,
+          "t2i_R@1": -13.380000000000003,
+          "t2i_R@5": -10.659999999999997,
+          "t2i_R@10": -8.33999999999999,
+          "rsum": -63.879999999999995
+        }
+      }
+    },
+    {
+      "stage": 4,
+      "bits_per_unit": 32.0,
+      "quantization": {
+        "image": {
+          "active_stages": 4,
+          "bits_per_unit": 32.0,
+          "mse": 0.001070289290510118,
+          "cosine": 0.6980328559875488,
+          "perplexity": 188.7954864501953,
+          "avg_code_usage": 0.8935546875,
+          "min_stage_code_usage": 0.85546875,
+          "max_stage_code_usage": 0.92578125
+        },
+        "text": {
+          "active_stages": 4,
+          "bits_per_unit": 32.0,
+          "mse": 0.00100397237110883,
+          "cosine": 0.720673680305481,
+          "perplexity": 178.89305114746094,
+          "avg_code_usage": 0.96875,
+          "min_stage_code_usage": 0.9453125,
+          "max_stage_code_usage": 0.984375
+        }
+      },
+      "quantized_metrics": {
+        "global_only": {
+          "i2t_R@1": 63.7,
+          "i2t_R@5": 86.2,
+          "i2t_R@10": 92.4,
+          "t2i_R@1": 42.68,
+          "t2i_R@5": 68.8,
+          "t2i_R@10": 77.8,
+          "rsum": 431.58
+        },
+        "unit_only": {
+          "i2t_R@1": 43.7,
+          "i2t_R@5": 71.3,
+          "i2t_R@10": 80.7,
+          "t2i_R@1": 32.26,
+          "t2i_R@5": 63.28,
+          "t2i_R@10": 74.4,
+          "rsum": 365.64
+        },
+        "weighted": {
+          "i2t_R@1": 56.5,
+          "i2t_R@5": 80.4,
+          "i2t_R@10": 89.4,
+          "t2i_R@1": 42.94,
+          "t2i_R@5": 72.76,
+          "t2i_R@10": 82.54,
+          "rsum": 424.54
+        }
+      },
+      "delta_metrics": {
+        "global_only": {
+          "i2t_R@1": 0.0,
+          "i2t_R@5": 0.0,
+          "i2t_R@10": 0.0,
+          "t2i_R@1": 0.0,
+          "t2i_R@5": 0.0,
+          "t2i_R@10": 0.0,
+          "rsum": 0.0
+        },
+        "unit_only": {
+          "i2t_R@1": -17.0,
+          "i2t_R@5": -13.600000000000009,
+          "i2t_R@10": -10.299999999999997,
+          "t2i_R@1": -13.840000000000003,
+          "t2i_R@5": -12.340000000000003,
+          "t2i_R@10": -10.33999999999999,
+          "rsum": -77.42000000000002
+        },
+        "weighted": {
+          "i2t_R@1": -12.299999999999997,
+          "i2t_R@5": -8.299999999999997,
+          "i2t_R@10": -4.3999999999999915,
+          "t2i_R@1": -9.660000000000004,
+          "t2i_R@5": -8.11999999999999,
+          "t2i_R@10": -6.199999999999989,
+          "rsum": -48.97999999999996
+        }
+      }
+    },
+    {
+      "stage": 5,
+      "bits_per_unit": 40.0,
+      "quantization": {
+        "image": {
+          "active_stages": 5,
+          "bits_per_unit": 40.0,
+          "mse": 0.0009122613118961453,
+          "cosine": 0.7445265650749207,
+          "perplexity": 200.1013641357422,
+          "avg_code_usage": 0.90390625,
+          "min_stage_code_usage": 0.85546875,
+          "max_stage_code_usage": 0.9453125
+        },
+        "text": {
+          "active_stages": 5,
+          "bits_per_unit": 40.0,
+          "mse": 0.0008406479028053582,
+          "cosine": 0.7677234411239624,
+          "perplexity": 191.7161407470703,
+          "avg_code_usage": 0.9703125,
+          "min_stage_code_usage": 0.9453125,
+          "max_stage_code_usage": 0.984375
+        }
+      },
+      "quantized_metrics": {
+        "global_only": {
+          "i2t_R@1": 63.7,
+          "i2t_R@5": 86.2,
+          "i2t_R@10": 92.4,
+          "t2i_R@1": 42.68,
+          "t2i_R@5": 68.8,
+          "t2i_R@10": 77.8,
+          "rsum": 431.58
+        },
+        "unit_only": {
+          "i2t_R@1": 46.7,
+          "i2t_R@5": 73.9,
+          "i2t_R@10": 82.9,
+          "t2i_R@1": 35.5,
+          "t2i_R@5": 65.9,
+          "t2i_R@10": 76.84,
+          "rsum": 381.74
+        },
+        "weighted": {
+          "i2t_R@1": 58.9,
+          "i2t_R@5": 82.8,
+          "i2t_R@10": 89.7,
+          "t2i_R@1": 44.78,
+          "t2i_R@5": 74.52,
+          "t2i_R@10": 83.32,
+          "rsum": 434.02
+        }
+      },
+      "delta_metrics": {
+        "global_only": {
+          "i2t_R@1": 0.0,
+          "i2t_R@5": 0.0,
+          "i2t_R@10": 0.0,
+          "t2i_R@1": 0.0,
+          "t2i_R@5": 0.0,
+          "t2i_R@10": 0.0,
+          "rsum": 0.0
+        },
+        "unit_only": {
+          "i2t_R@1": -14.0,
+          "i2t_R@5": -11.0,
+          "i2t_R@10": -8.099999999999994,
+          "t2i_R@1": -10.600000000000001,
+          "t2i_R@5": -9.719999999999999,
+          "t2i_R@10": -7.8999999999999915,
+          "rsum": -61.31999999999999
+        },
+        "weighted": {
+          "i2t_R@1": -9.899999999999999,
+          "i2t_R@5": -5.900000000000006,
+          "i2t_R@10": -4.099999999999994,
+          "t2i_R@1": -7.82,
+          "t2i_R@5": -6.359999999999999,
+          "t2i_R@10": -5.420000000000002,
+          "rsum": -39.5
+        }
+      }
+    },
+    {
+      "stage": 6,
+      "bits_per_unit": 48.0,
+      "quantization": {
+        "image": {
+          "active_stages": 6,
+          "bits_per_unit": 48.0,
+          "mse": 0.0007744203903712332,
+          "cosine": 0.7842947244644165,
+          "perplexity": 207.87655639648438,
+          "avg_code_usage": 0.9049479166666666,
+          "min_stage_code_usage": 0.85546875,
+          "max_stage_code_usage": 0.9453125
+        },
+        "text": {
+          "active_stages": 6,
+          "bits_per_unit": 48.0,
+          "mse": 0.0006936926511116326,
+          "cosine": 0.8100467324256897,
+          "perplexity": 200.75538635253906,
+          "avg_code_usage": 0.9713541666666666,
+          "min_stage_code_usage": 0.9453125,
+          "max_stage_code_usage": 0.984375
+        }
+      },
+      "quantized_metrics": {
+        "global_only": {
+          "i2t_R@1": 63.7,
+          "i2t_R@5": 86.2,
+          "i2t_R@10": 92.4,
+          "t2i_R@1": 42.68,
+          "t2i_R@5": 68.8,
+          "t2i_R@10": 77.8,
+          "rsum": 431.58
+        },
+        "unit_only": {
+          "i2t_R@1": 50.8,
+          "i2t_R@5": 77.4,
+          "i2t_R@10": 84.7,
+          "t2i_R@1": 37.7,
+          "t2i_R@5": 68.06,
+          "t2i_R@10": 78.66,
+          "rsum": 397.32
+        },
+        "weighted": {
+          "i2t_R@1": 62.2,
+          "i2t_R@5": 84.6,
+          "i2t_R@10": 91.2,
+          "t2i_R@1": 46.64,
+          "t2i_R@5": 75.9,
+          "t2i_R@10": 84.7,
+          "rsum": 445.24
+        }
+      },
+      "delta_metrics": {
+        "global_only": {
+          "i2t_R@1": 0.0,
+          "i2t_R@5": 0.0,
+          "i2t_R@10": 0.0,
+          "t2i_R@1": 0.0,
+          "t2i_R@5": 0.0,
+          "t2i_R@10": 0.0,
+          "rsum": 0.0
+        },
+        "unit_only": {
+          "i2t_R@1": -9.900000000000006,
+          "i2t_R@5": -7.5,
+          "i2t_R@10": -6.299999999999997,
+          "t2i_R@1": -8.399999999999999,
+          "t2i_R@5": -7.560000000000002,
+          "t2i_R@10": -6.079999999999998,
+          "rsum": -45.74000000000001
+        },
+        "weighted": {
+          "i2t_R@1": -6.599999999999994,
+          "i2t_R@5": -4.1000000000000085,
+          "i2t_R@10": -2.5999999999999943,
+          "t2i_R@1": -5.960000000000001,
+          "t2i_R@5": -4.97999999999999,
+          "t2i_R@10": -4.039999999999992,
+          "rsum": -28.279999999999973
+        }
+      }
+    },
+    {
+      "stage": 7,
+      "bits_per_unit": 56.0,
+      "quantization": {
+        "image": {
+          "active_stages": 7,
+          "bits_per_unit": 56.0,
+          "mse": 0.0006619836203753948,
+          "cosine": 0.8168762922286987,
+          "perplexity": 213.93299865722656,
+          "avg_code_usage": 0.9084821428571429,
+          "min_stage_code_usage": 0.85546875,
+          "max_stage_code_usage": 0.9453125
+        },
+        "text": {
+          "active_stages": 7,
+          "bits_per_unit": 56.0,
+          "mse": 0.0005777855985797942,
+          "cosine": 0.8430583477020264,
+          "perplexity": 207.8061981201172,
+          "avg_code_usage": 0.9743303571428571,
+          "min_stage_code_usage": 0.9453125,
+          "max_stage_code_usage": 0.9921875
+        }
+      },
+      "quantized_metrics": {
+        "global_only": {
+          "i2t_R@1": 63.7,
+          "i2t_R@5": 86.2,
+          "i2t_R@10": 92.4,
+          "t2i_R@1": 42.68,
+          "t2i_R@5": 68.8,
+          "t2i_R@10": 77.8,
+          "rsum": 431.58
+        },
+        "unit_only": {
+          "i2t_R@1": 51.2,
+          "i2t_R@5": 79.0,
+          "i2t_R@10": 86.2,
+          "t2i_R@1": 39.26,
+          "t2i_R@5": 69.92,
+          "t2i_R@10": 80.12,
+          "rsum": 405.7
+        },
+        "weighted": {
+          "i2t_R@1": 61.9,
+          "i2t_R@5": 85.8,
+          "i2t_R@10": 91.7,
+          "t2i_R@1": 47.5,
+          "t2i_R@5": 76.58,
+          "t2i_R@10": 85.26,
+          "rsum": 448.74
+        }
+      },
+      "delta_metrics": {
+        "global_only": {
+          "i2t_R@1": 0.0,
+          "i2t_R@5": 0.0,
+          "i2t_R@10": 0.0,
+          "t2i_R@1": 0.0,
+          "t2i_R@5": 0.0,
+          "t2i_R@10": 0.0,
+          "rsum": 0.0
+        },
+        "unit_only": {
+          "i2t_R@1": -9.5,
+          "i2t_R@5": -5.900000000000006,
+          "i2t_R@10": -4.799999999999997,
+          "t2i_R@1": -6.840000000000003,
+          "t2i_R@5": -5.700000000000003,
+          "t2i_R@10": -4.61999999999999,
+          "rsum": -37.360000000000014
+        },
+        "weighted": {
+          "i2t_R@1": -6.899999999999999,
+          "i2t_R@5": -2.9000000000000057,
+          "i2t_R@10": -2.0999999999999943,
+          "t2i_R@1": -5.100000000000001,
+          "t2i_R@5": -4.299999999999997,
+          "t2i_R@10": -3.4799999999999898,
+          "rsum": -24.779999999999973
+        }
+      }
+    },
+    {
+      "stage": 8,
+      "bits_per_unit": 64.0,
+      "quantization": {
+        "image": {
+          "active_stages": 8,
+          "bits_per_unit": 64.0,
+          "mse": 0.0005815266631543636,
+          "cosine": 0.8401142358779907,
+          "perplexity": 218.58474731445312,
+          "avg_code_usage": 0.9072265625,
+          "min_stage_code_usage": 0.85546875,
+          "max_stage_code_usage": 0.9453125
+        },
+        "text": {
+          "active_stages": 8,
+          "bits_per_unit": 64.0,
+          "mse": 0.0004939093487337232,
+          "cosine": 0.8667483925819397,
+          "perplexity": 213.2535400390625,
+          "avg_code_usage": 0.97607421875,
+          "min_stage_code_usage": 0.9453125,
+          "max_stage_code_usage": 0.9921875
+        }
+      },
+      "quantized_metrics": {
+        "global_only": {
+          "i2t_R@1": 63.7,
+          "i2t_R@5": 86.2,
+          "i2t_R@10": 92.4,
+          "t2i_R@1": 42.68,
+          "t2i_R@5": 68.8,
+          "t2i_R@10": 77.8,
+          "rsum": 431.58
+        },
+        "unit_only": {
+          "i2t_R@1": 52.3,
+          "i2t_R@5": 80.3,
+          "i2t_R@10": 87.1,
+          "t2i_R@1": 40.76,
+          "t2i_R@5": 70.96,
+          "t2i_R@10": 80.8,
+          "rsum": 412.21999999999997
+        },
+        "weighted": {
+          "i2t_R@1": 62.2,
+          "i2t_R@5": 85.7,
+          "i2t_R@10": 91.5,
+          "t2i_R@1": 48.14,
+          "t2i_R@5": 77.18,
+          "t2i_R@10": 85.7,
+          "rsum": 450.42
+        }
+      },
+      "delta_metrics": {
+        "global_only": {
+          "i2t_R@1": 0.0,
+          "i2t_R@5": 0.0,
+          "i2t_R@10": 0.0,
+          "t2i_R@1": 0.0,
+          "t2i_R@5": 0.0,
+          "t2i_R@10": 0.0,
+          "rsum": 0.0
+        },
+        "unit_only": {
+          "i2t_R@1": -8.400000000000006,
+          "i2t_R@5": -4.6000000000000085,
+          "i2t_R@10": -3.9000000000000057,
+          "t2i_R@1": -5.340000000000003,
+          "t2i_R@5": -4.660000000000011,
+          "t2i_R@10": -3.9399999999999977,
+          "rsum": -30.840000000000032
+        },
+        "weighted": {
+          "i2t_R@1": -6.599999999999994,
+          "i2t_R@5": -3.0,
+          "i2t_R@10": -2.299999999999997,
+          "t2i_R@1": -4.460000000000001,
+          "t2i_R@5": -3.6999999999999886,
+          "t2i_R@10": -3.039999999999992,
+          "rsum": -23.099999999999966
+        }
+      }
+    }
+  ]
+}

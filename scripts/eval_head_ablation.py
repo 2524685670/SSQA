@@ -1,10 +1,6 @@
 import argparse
 import json
 import os
-
-DEFAULT_CUDA_VISIBLE_DEVICES = "4"
-os.environ.setdefault("CUDA_VISIBLE_DEVICES", DEFAULT_CUDA_VISIBLE_DEVICES)
-
 import re
 import sys
 from typing import Dict, Iterable, List, Optional, Tuple
@@ -24,6 +20,9 @@ from modules.losses import assignment_regularization, semantic_unit_statistics
 from modules.ot_matching import ot_unit_matching_score
 from receiver.retrieval_receiver import RetrievalReceiver
 from utils.common import l2norm, set_seed
+from utils.checkpoints import load_encoder_checkpoint_state
+from utils.importance_io import file_fingerprint
+from utils.artifact_paths import evaluation_output
 
 MODES = ("global_only", "unit_only", "weighted")
 DEFAULT_DATA_DIR = "/619_public/Dataset/flickr30k"
@@ -63,7 +62,9 @@ class SplitRetrievalEvalData:
             image_ids = image_ids[:max_images]
 
         self.images = []
+        self.image_ids = []
         self.captions = []
+        self.caption_ids = []
         self.image_to_text_gt = []
         self.text_to_image_gt = []
 
@@ -81,9 +82,11 @@ class SplitRetrievalEvalData:
                 raise ValueError(f"句子文件为空: {sent_path}")
 
             self.images.append(image_path)
+            self.image_ids.append(image_id)
             gt_caption_ids = []
-            for caption in captions:
+            for ordinal, caption in enumerate(captions):
                 self.captions.append(caption)
+                self.caption_ids.append(f"flickr30k/{image_id}/caption/{ordinal}")
                 self.text_to_image_gt.append(len(self.images) - 1)
                 gt_caption_ids.append(caption_idx)
                 caption_idx += 1
@@ -156,7 +159,7 @@ def resolve_checkpoint_path(checkpoint: Optional[str], project_root: str) -> str
             raise FileNotFoundError(f"checkpoint 不存在: {path}")
         return path
 
-    ckpt_root = os.path.join(project_root, "clip_semantic_unit_ckpt")
+    ckpt_root = os.path.join(project_root, "clip_semantic_unit_ckpt_clean_v2")
     best_path = os.path.join(ckpt_root, "best", "pytorch_model.bin")
     if os.path.exists(best_path):
         return best_path
@@ -214,7 +217,7 @@ def build_models(
         ot_iters=ckpt_config.get("ot_iters", cfg.ot_iters),
     ).to(device)
 
-    encoder.load_state_dict(checkpoint["encoder_state_dict"], strict=True)
+    load_encoder_checkpoint_state(encoder, checkpoint)
     receiver.load_state_dict(checkpoint["receiver_state_dict"], strict=True)
 
     encoder.eval()
@@ -357,7 +360,7 @@ def encode_texts_for_retrieval(
 
         text_global = encoder.clip.text_projection(outputs.pooler_output)
         text_tokens = encoder.text_token_proj(outputs.hidden_states[-2])
-        text_key_padding_mask = attention_mask == 0
+        text_key_padding_mask = encoder.text_padding_mask(attention_mask)
         text_units, aggregation = encoder.shared_aggregator(
             tokens=text_tokens,
             key_padding_mask=text_key_padding_mask,
@@ -635,7 +638,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--text-chunk-size", type=int, default=512, help="检索打分阶段 text chunk size")
     parser.add_argument("--ks", type=str, default="1,5,10", help="Recall K 列表，例如 1,5,10")
     parser.add_argument("--device", type=str, default=None, help="默认自动选择 cuda/cpu")
-    parser.add_argument("--output-json", type=str, default="head_ablation_custom_test_1k.json", help="指标 JSON 输出路径")
+    parser.add_argument("--output-json", type=str, default=str(evaluation_output("encoder", "test_retrieval.json")), help="指标 JSON 输出路径")
     return parser.parse_args()
 
 
@@ -718,10 +721,12 @@ def main() -> None:
     if args.output_json is not None:
         payload = {
             "checkpoint": checkpoint_path,
+            "checkpoint_sha256": file_fingerprint(checkpoint_path),
             "device": str(device),
             "images_dir": images_dir,
             "sentences_dir": sentences_dir,
             "split_file": split_file,
+            "split_sha256": file_fingerprint(split_file),
             "num_images": len(eval_data.images),
             "num_captions": len(eval_data.captions),
             "ks": list(ks),

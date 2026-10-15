@@ -1,0 +1,68 @@
+{
+  "date": "2026-10-15",
+  "repository_tests": {
+    "passed": 76,
+    "warnings": 16,
+    "runs": [
+      {
+        "passed": 59,
+        "seconds": 31.07,
+        "command": "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 /home/yuhualong/.conda/envs/yhl_3.12/bin/python -m pytest -q tests"
+      },
+      {
+        "passed": 17,
+        "seconds": 4.99,
+        "command": "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 /home/yuhualong/.conda/envs/yhl_3.12/bin/python -m pytest -q tests/test_artifact_paths.py"
+      }
+    ],
+    "note": "Original suite and newly added path/reuse tests all passed; unrelated Hydra auto-plugin disabled."
+  },
+  "browser_checks": {
+    "component_tabs": 11,
+    "condition_metric_combinations": 12,
+    "legend_toggle": true,
+    "stage_slider": true,
+    "table_rows": 4,
+    "mobile_width": 390,
+    "mobile_overflow": false,
+    "page_errors": [],
+    "local_links": "all exist"
+  },
+  "large_experiments_rerun": false,
+  "output_paths": {
+    "archive_resume_verified": [
+      "artifacts/transmission/protected_rate_sweep.json",
+      "artifacts/transmission/protected_stop_quality_first_sweep.json",
+      "artifacts/transmission/protected_stop_quality_snr10_loss03_sweep.json",
+      "artifacts/transmission/protected_stop_quality_snr10_loss0_sweep.json",
+      "artifacts/transmission/protected_stop_quality_snr20_loss03_sweep.json"
+    ],
+    "frozen_calibrations_verified": 4,
+    "reselection_verified": true,
+    "raw_artifacts_modified": false,
+    "date": "2026-10-15",
+    "evaluation_entries_updated": 6,
+    "original_tests_passed": 59,
+    "new_path_and_compatibility_tests_passed": 17,
+    "archived_files_verified_unchanged": 148,
+    "published_metrics_unchanged": true,
+    "model_and_training_artifacts_unchanged": true,
+    "root_log_files": 0,
+    "documentation_outputs_and_tee_paths_aligned": true,
+    "reviewed_changes": [
+      "scripts/eval_head_ablation.py",
+      "scripts/eval_importance_full_retrieval.py",
+      "scripts/eval_protected_transmission.py",
+      "scripts/eval_counterfactual_importance.py",
+      "scripts/eval_importance_allocation.py",
+      "scripts/eval_rvq_simvq.py",
+      "utils/stop_calibration.py",
+      "utils/transmission_reporting.py"
+    ],
+    "audit_source_inventory_matches": true
+  },
+  "pdf": {
+    "pages": 4,
+    "format": "A4"
+  }
+}
