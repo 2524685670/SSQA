@@ -18,12 +18,12 @@ from transformers import CLIPProcessor
 
 from configs.quant_config import QuantTrainConfig
 from configs.train_config import TrainConfig
-from data.flickr30k import Flickr30KDataset, collate_fn, validate_disjoint_splits
+from data.flickr30k import CAPTION_PREPROCESSING, Flickr30KDataset, collate_fn, validate_disjoint_splits
 from models.semantic_unit_encoder import SemanticUnitEncoder
 from modules.losses import multi_positive_contrastive_loss
-from modules.rvq_simvq import RVQSimVQ
+from modules.rvq_simvq import CODEBOOK_PARAMETERIZATION, RVQSimVQ
 from receiver.retrieval_receiver import RetrievalReceiver
-from utils.common import l2norm, set_seed
+from utils.common import environment_info, l2norm, set_seed
 from utils.checkpoints import load_encoder_checkpoint_state
 from utils.importance_io import config_fingerprint, file_fingerprint
 
@@ -348,6 +348,7 @@ def save_quantizer_checkpoint(
             "format_version": "rvq-simvq-clean-split-task-aware-v2",
             "epoch": epoch,
             "rvq_simvq_state_dict": quantizer.state_dict(),
+            "codebook_parameterization": CODEBOOK_PARAMETERIZATION,
             "quant_config": asdict(cfg),
             "encoder_config": encoder_config,
             "encoder_checkpoint": encoder_checkpoint,
@@ -464,10 +465,20 @@ def train():
         "validation_split_sha256": file_fingerprint(cfg.validation_split_file),
         "train_pairs": len(dataset),
         "validation_pairs": len(validation_dataset),
+        "caption_preprocessing": CAPTION_PREPROCESSING,
+        "codebook_parameterization": CODEBOOK_PARAMETERIZATION,
     }
     log_path = os.path.join(cfg.output_dir, "train_log.jsonl")
     best_loss = float("inf")
     stale_epochs = 0
+    run_config = {
+        "arguments": vars(args),
+        "config": asdict(cfg),
+        "provenance": provenance,
+        "environment": environment_info(),
+    }
+    with open(os.path.join(cfg.output_dir, "run_config.json"), "w", encoding="utf-8") as stream:
+        json.dump(run_config, stream, indent=2, ensure_ascii=False)
 
     for epoch in range(cfg.epochs):
         quantizer.train()
@@ -487,7 +498,7 @@ def train():
         }
 
         pbar = tqdm(dataloader, desc=f"RVQ-SimVQ Epoch {epoch + 1}/{cfg.epochs}")
-        for raw_batch in pbar:
+        for epoch_step, raw_batch in enumerate(pbar, start=1):
             groups = raw_batch["positive_groups"]
             batch = tensor_batch(raw_batch, device)
 
@@ -572,7 +583,8 @@ def train():
             )
 
             if global_step % cfg.log_interval == 0:
-                denom = cfg.log_interval
+                # Metrics accumulate from the start of this epoch, not the last log.
+                denom = epoch_step
                 pbar.set_postfix({
                     "loss": f"{running['loss'] / denom:.4f}",
                     "task": f"{running['task'] / denom:.4f}",
@@ -584,9 +596,8 @@ def train():
                     "stage": f"{running['stage'] / denom:.4f}",
                     "ppl": f"{running['ppl'] / denom:.2f}",
                 })
-                for key in running:
-                    running[key] = 0.0
 
+        train_metrics = {key: value / max(len(dataloader), 1) for key, value in running.items()}
         validation_metrics = validate_quantizer(
             encoder, receiver, quantizer, validation_dataloader, cfg, device
         )
@@ -594,6 +605,7 @@ def train():
             "epoch": epoch + 1,
             "global_step": global_step,
             "learning_rate": optimizer.param_groups[0]["lr"],
+            "train": train_metrics,
             "validation": validation_metrics,
             "provenance": provenance,
         }
@@ -617,8 +629,10 @@ def train():
             stale_epochs += 1
             marker = f"stale={stale_epochs}"
         print(
-            f"[RVQ epoch {epoch + 1}] val_loss={validation_metrics['loss']:.5f}, "
-            f"task={validation_metrics['task']:.5f}, cosine={validation_metrics['cosine']:.5f}, {marker}"
+            f"[RVQ epoch {epoch + 1}] train_loss={train_metrics['loss']:.5f}, "
+            f"val_loss={validation_metrics['loss']:.5f}, "
+            f"task={validation_metrics['task']:.5f}, cosine={validation_metrics['cosine']:.5f}, "
+            f"ppl={validation_metrics['perplexity']:.1f}, {marker}"
         )
         if stale_epochs >= cfg.early_stopping_patience:
             print(f"[Early stop] no validation improvement for {stale_epochs} epochs")

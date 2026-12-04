@@ -19,9 +19,9 @@ from torch.utils.data import DataLoader
 from tqdm import tqdm
 
 from configs.quant_config import QuantTrainConfig
-from data.flickr30k import Flickr30KDataset, validate_disjoint_splits
+from data.flickr30k import CAPTION_PREPROCESSING, Flickr30KDataset, validate_disjoint_splits
 from modules.losses import multi_positive_contrastive_loss
-from modules.rvq_simvq import RVQSimVQ
+from modules.rvq_simvq import CODEBOOK_PARAMETERIZATION, RVQSimVQ
 from modules.ot_matching import ot_unit_matching_score
 from scripts.build_counterfactual_labels import collate
 from scripts.train_rvq_simvq import (
@@ -29,7 +29,7 @@ from scripts.train_rvq_simvq import (
     simple_kmeans,
     positive_mask,
 )
-from utils.common import l2norm, set_seed
+from utils.common import environment_info, l2norm, set_seed
 from utils.importance_io import file_fingerprint, load_frozen_rvq
 
 
@@ -221,10 +221,12 @@ def main():
         "train_split_sha256": file_fingerprint(cfg.train_split_file),
         "validation_split_sha256": file_fingerprint(cfg.validation_split_file),
         "training_source_sha256": file_fingerprint(__file__),
+        "caption_preprocessing": CAPTION_PREPROCESSING,
     }
     config = {"hidden_dim": encoder.proj_dim, "stages": args.stages, "codebook_size": args.codebook_size,
               "bits_per_anchor": args.stages * math.ceil(math.log2(args.codebook_size)), "seed": 20260922,
               "packetization": "atomic", "initialization": initialization,
+              "codebook_parameterization": CODEBOOK_PARAMETERIZATION,
               "frozen_initial_stages": preserved if not args.tune_initial_stages else 0}
     def save_checkpoint(epoch, metrics, name):
         saved = {"model_version": "global_anchor_rvq_v2", "state_dict": codec.state_dict(),
@@ -241,7 +243,7 @@ def main():
     log_path = output / "train_log.jsonl"
     with log_path.open("a", encoding="utf-8") as stream:
         stream.write(json.dumps({"epoch": 0, "event": "initialized", "validation": metrics}) + "\n")
-    (output / "run_config.json").write_text(json.dumps({"config": config, "arguments": vars(args), "provenance": provenance}, indent=2), encoding="utf-8")
+    (output / "run_config.json").write_text(json.dumps({"config": config, "arguments": vars(args), "provenance": provenance, "environment": environment_info()}, indent=2), encoding="utf-8")
     for epoch in range(1, args.epochs + 1):
         codec.train()
         running = 0.0

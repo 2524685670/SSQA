@@ -5,8 +5,19 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
+# Recorded in checkpoints; v0 (before this marker) trained the basis as well.
+CODEBOOK_PARAMETERIZATION = "simvq_frozen_basis_v1"
+
 
 class SimVQCodebook(nn.Module):
+    """SimVQ codebook: frozen basis B, learnable linear map W, codes = W(B).
+
+    Following SimVQ (Zhu et al., ICCV 2025), the basis is a buffer and never
+    receives gradients; optimizing W moves every code jointly instead of only
+    the nearest selected codes. The basis may be data-initialized (k-means)
+    before training and is then held fixed.
+    """
+
     def __init__(
         self,
         codebook_size: int,
@@ -18,7 +29,11 @@ class SimVQCodebook(nn.Module):
         self.hidden_dim = hidden_dim
         self.assignment_temperature = assignment_temperature
 
-        self.codebook = nn.Parameter(torch.randn(codebook_size, hidden_dim) / math.sqrt(hidden_dim))
+        # Buffer keeps the "codebook" state_dict key while excluding it from
+        # parameters(), so no optimizer can update the basis.
+        self.register_buffer(
+            "codebook", torch.randn(codebook_size, hidden_dim) / math.sqrt(hidden_dim)
+        )
         self.reparam = nn.Linear(hidden_dim, hidden_dim, bias=False)
         nn.init.eye_(self.reparam.weight)
 

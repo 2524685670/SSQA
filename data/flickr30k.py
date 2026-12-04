@@ -3,6 +3,7 @@ from __future__ import annotations
 import glob
 import os
 import random
+import re
 from collections import defaultdict
 from typing import List, Optional
 
@@ -11,10 +12,21 @@ from torch.utils.data import Dataset
 from transformers import CLIPProcessor
 
 SAMPLE_KEY_SCHEMA = "flickr30k-image-caption-ordinal-v1"
+# Recorded in checkpoints/manifests so features from the old markup-bearing
+# captions cannot be mistaken for features from cleaned captions.
+CAPTION_PREPROCESSING = "flickr30k_entities_markup_stripped_v1"
+
+# Flickr30k-Entities wraps phrases as "[/EN#<id>/<type>[/<type>...] <words>]".
+# Only the words are caption text; entity ids/types are annotations.
+_ENTITY_MARKUP = re.compile(r"\[/EN#\d+(?:/[^\s\[\]]+)+\s+([^\[\]]*)\]")
+
+
+def strip_entity_markup(caption: str) -> str:
+    return _ENTITY_MARKUP.sub(r"\1", caption)
 
 
 def normalize_caption(caption: str) -> str:
-    return " ".join(caption.strip().split())
+    return " ".join(strip_entity_markup(caption).strip().split())
 
 
 def stable_sample_key(image_id: str, caption_ordinal: int) -> str:

@@ -17,7 +17,7 @@ from tqdm import tqdm
 from transformers import CLIPProcessor
 
 from configs.train_config import TrainConfig
-from data.flickr30k import Flickr30KDataset, collate_fn, validate_disjoint_splits
+from data.flickr30k import CAPTION_PREPROCESSING, Flickr30KDataset, collate_fn, validate_disjoint_splits
 from models.semantic_unit_encoder import SemanticUnitEncoder
 from modules.losses import (
     assignment_regularization,
@@ -28,7 +28,7 @@ from modules.losses import (
 )
 from modules.ot_matching import ot_alignment_loss
 from receiver.retrieval_receiver import RetrievalReceiver
-from utils.common import set_seed
+from utils.common import environment_info, set_seed
 from utils.checkpoints import trainable_state_dict
 from utils.importance_io import config_fingerprint, file_fingerprint
 
@@ -103,6 +103,10 @@ def forward_losses(
     receiver_out = receiver(semantic_features)
     image_units = semantic_features["image_units"]
     text_units = semantic_features["text_units"]
+    # Captions with fewer valid tokens than units carry duplicate units
+    # (short-text rule); they still train retrieval/OT but are excluded from
+    # unit-pair regularizers.
+    text_full = ~semantic_features["text_aggregation"]["duplicate_unit_mask"].any(dim=-1)
 
     retr_loss = multi_positive_contrastive_loss(
         receiver_out["logits"],
@@ -117,10 +121,10 @@ def forward_losses(
     )
     div_loss = 0.5 * (
         diversity_loss(image_units, cfg.diversity_cosine_margin)
-        + diversity_loss(text_units, cfg.diversity_cosine_margin)
+        + diversity_loss(text_units, cfg.diversity_cosine_margin, sample_mask=text_full)
     )
     covariance_loss = 0.5 * (
-        unit_covariance_loss(image_units) + unit_covariance_loss(text_units)
+        unit_covariance_loss(image_units) + unit_covariance_loss(text_units, sample_mask=text_full)
     )
     image_assignment = assignment_regularization(
         semantic_features["image_aggregation"]["assignment"]
@@ -128,6 +132,7 @@ def forward_losses(
     text_assignment = assignment_regularization(
         semantic_features["text_aggregation"]["assignment"],
         key_padding_mask=semantic_features["text_key_padding_mask"],
+        sample_mask=text_full,
     )
     balance_loss = 0.5 * (image_assignment["balance"] + text_assignment["balance"])
     sharpness_loss = 0.5 * (
@@ -145,7 +150,9 @@ def forward_losses(
     )
     with torch.no_grad():
         image_stats = semantic_unit_statistics(image_units)
-        text_stats = semantic_unit_statistics(text_units)
+        text_stats = semantic_unit_statistics(
+            text_units[text_full] if bool(text_full.any()) else text_units
+        )
     return {
         "loss": total,
         "retrieval": retr_loss,
@@ -163,6 +170,7 @@ def forward_losses(
         "centered_effective_rank": 0.5
         * (image_stats["centered_effective_rank"] + text_stats["centered_effective_rank"]),
         "logit_scale": receiver_out["aux"]["logit_scale"],
+        "short_text_fraction": (~text_full).float().mean(),
     }
 
 
@@ -304,8 +312,12 @@ def train() -> None:
         "validation_split_sha256": file_fingerprint(cfg.validation_split_file),
         "train_pairs": len(train_dataset),
         "validation_pairs": len(validation_dataset),
+        "caption_preprocessing": CAPTION_PREPROCESSING,
     }
     log_path = os.path.join(cfg.output_dir, "train_log.jsonl")
+    with open(os.path.join(cfg.output_dir, "run_config.json"), "w", encoding="utf-8") as stream:
+        json.dump({"config": config_payload, "provenance": provenance,
+                   "environment": environment_info()}, stream, indent=2, ensure_ascii=False)
     best_loss = float("inf")
     stale_epochs = 0
     global_step = 0
