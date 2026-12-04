@@ -15,6 +15,7 @@ from tqdm import tqdm
 from transformers import CLIPProcessor
 
 from configs.train_config import TrainConfig
+from data.flickr30k import CAPTION_PREPROCESSING, _read_captions
 from models.semantic_unit_encoder import SemanticUnitEncoder
 from modules.losses import assignment_regularization, semantic_unit_statistics
 from modules.ot_matching import ot_unit_matching_score
@@ -131,16 +132,8 @@ def resolve_image_path(images_dir: str, image_id: str) -> Optional[str]:
 
 
 def read_captions(path: str) -> List[str]:
-    captions = []
-    with open(path, "r", encoding="utf-8", errors="ignore") as f:
-        for line in f:
-            line = line.strip()
-            if not line:
-                continue
-            if "\t" in line:
-                line = line.split("\t")[-1].strip()
-            captions.append(line)
-    return captions
+    # Share the training reader so evaluation captions are cleaned identically.
+    return _read_captions(path)
 
 
 def parse_ks(raw: str) -> Tuple[int, ...]:
@@ -240,10 +233,12 @@ def iter_chunks(total: int, chunk_size: int) -> Iterable[Tuple[int, int]]:
 def summarize_assignment(
     assignment: torch.Tensor,
     key_padding_mask: Optional[torch.Tensor] = None,
+    sample_mask: Optional[torch.Tensor] = None,
 ) -> Dict[str, float]:
     stats = assignment_regularization(
         assignment=assignment,
         key_padding_mask=key_padding_mask,
+        sample_mask=sample_mask,
     )
     return {
         name: float(value.detach().cpu().item())
@@ -333,11 +328,12 @@ def encode_texts_for_retrieval(
     texts: List[str],
     batch_size: int,
     device: torch.device,
-) -> Tuple[torch.Tensor, torch.Tensor, Dict[str, float]]:
+) -> Tuple[torch.Tensor, torch.Tensor, Dict[str, float], torch.Tensor]:
     all_globals = []
     all_units = []
     assignment_totals: Dict[str, float] = {}
     encoded_samples = 0
+    text_unit_samples = []
 
     for start, end in tqdm(list(iter_chunks(len(texts), batch_size)), desc="Encoding texts"):
         inputs = processor(
@@ -367,15 +363,18 @@ def encode_texts_for_retrieval(
             return_details=True,
         )
         current_count = text_units.size(0)
+        text_full = ~aggregation["duplicate_unit_mask"].any(dim=-1)
         accumulate_statistics(
             assignment_totals,
             summarize_assignment(
                 aggregation["assignment"],
                 key_padding_mask=text_key_padding_mask,
+                sample_mask=text_full,
             ),
             current_count,
         )
         encoded_samples += current_count
+        text_unit_samples.append(text_units[text_full])
 
         all_globals.append(l2norm(text_global, dim=-1).cpu())
         all_units.append(l2norm(text_units, dim=-1).cpu())
@@ -384,6 +383,7 @@ def encode_texts_for_retrieval(
         torch.cat(all_globals, dim=0),
         torch.cat(all_units, dim=0),
         average_statistics(assignment_totals, encoded_samples),
+        torch.cat(text_unit_samples, dim=0),
     )
 
 
@@ -687,7 +687,7 @@ def main() -> None:
         batch_size=batch_size,
         device=device,
     )
-    text_globals, text_units, text_assignment_stats = encode_texts_for_retrieval(
+    text_globals, text_units, text_assignment_stats, text_full_units = encode_texts_for_retrieval(
         encoder=encoder,
         processor=processor,
         texts=eval_data.captions,
@@ -696,7 +696,8 @@ def main() -> None:
     )
 
     image_unit_stats = summarize_semantic_units(image_units)
-    text_unit_stats = summarize_semantic_units(text_units)
+    # Unit statistics exclude short-text duplicate units, matching training.
+    text_unit_stats = summarize_semantic_units(text_full_units)
     print_semantic_unit_diagnostics(image_unit_stats, text_unit_stats)
     print_assignment_diagnostics(image_assignment_stats, text_assignment_stats)
 
@@ -725,6 +726,7 @@ def main() -> None:
             "device": str(device),
             "images_dir": images_dir,
             "sentences_dir": sentences_dir,
+            "caption_preprocessing": CAPTION_PREPROCESSING,
             "split_file": split_file,
             "split_sha256": file_fingerprint(split_file),
             "num_images": len(eval_data.images),

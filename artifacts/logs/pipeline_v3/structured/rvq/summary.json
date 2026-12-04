@@ -1,0 +1,16 @@
+{
+  "best_validation_loss": 0.33397274266315413,
+  "best_checkpoint": "rvq_simvq_ckpt_clean_v3/best/pytorch_model.bin",
+  "last_checkpoint": "rvq_simvq_ckpt_clean_v3/last/pytorch_model.bin",
+  "log": "rvq_simvq_ckpt_clean_v3/train_log.jsonl",
+  "provenance": {
+    "config_sha256": "c66074c56f0f00233f0720bd1b07410f2a919cd9b0d0db37bed36205a0b7b4ff",
+    "encoder_checkpoint_sha256": "6194dcc88182bc8656add99ced7fc807fdbe2bdebfe81b6768034f76bda3d4c8",
+    "train_split_sha256": "0f286e6d539c66e6c6990741eddaab6b8ee6658224de9b3abbe527e6bacc4857",
+    "validation_split_sha256": "2ec71fd7541eecbd3ebdd9261ef3b1895199ec4f78ad6ab59dbd7d2db9cd31eb",
+    "train_pairs": 148915,
+    "validation_pairs": 5000,
+    "caption_preprocessing": "flickr30k_entities_markup_stripped_v1",
+    "codebook_parameterization": "simvq_frozen_basis_v1"
+  }
+}

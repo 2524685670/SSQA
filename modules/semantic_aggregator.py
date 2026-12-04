@@ -50,12 +50,8 @@ class ContentDrivenSemanticSetAggregator(nn.Module):
         self,
         tokens: torch.Tensor,
         key_padding_mask: Optional[torch.Tensor],
-    ) -> Tuple[torch.Tensor, torch.Tensor]:
+    ) -> Tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
         batch_size, token_count, _ = tokens.shape
-        if token_count < self.num_units:
-            raise ValueError(
-                f"num_units={self.num_units} exceeds token_count={token_count}"
-            )
 
         if key_padding_mask is None:
             valid = torch.ones(
@@ -70,12 +66,8 @@ class ContentDrivenSemanticSetAggregator(nn.Module):
             valid = ~key_padding_mask
 
         valid_counts = valid.sum(dim=-1)
-        if torch.any(valid_counts < self.num_units):
-            minimum = int(valid_counts.min().item())
-            raise ValueError(
-                f"every sample needs at least num_units={self.num_units} valid tokens; "
-                f"minimum valid token count is {minimum}"
-            )
+        if torch.any(valid_counts < 1):
+            raise ValueError("every sample needs at least one valid token")
 
         candidates = self.seed_proj(self.seed_norm(tokens))
         normalized = torch.nn.functional.normalize(candidates, dim=-1).detach()
@@ -106,9 +98,18 @@ class ContentDrivenSemanticSetAggregator(nn.Module):
             min_distance.scatter_(1, selected, -torch.inf)
 
         seed_indices = torch.stack(selected_indices, dim=-1)
+        # Short-text rule: a sample with fewer valid tokens than num_units
+        # reuses its FPS seeds cyclically. The repeated units are exact
+        # duplicates at inference; duplicate_mask marks them so unit-pair
+        # regularizers can ignore those samples. Seeds picked after the
+        # valid tokens ran out are never used.
+        steps = torch.arange(self.num_units, device=tokens.device)
+        source = steps.unsqueeze(0) % valid_counts.unsqueeze(1)
+        seed_indices = torch.gather(seed_indices, dim=1, index=source)
+        duplicate_mask = steps.unsqueeze(0) >= valid_counts.unsqueeze(1)
         gather_index = seed_indices.unsqueeze(-1).expand(-1, -1, self.hidden_dim)
         seeds = torch.gather(candidates, dim=1, index=gather_index)
-        return seeds, seed_indices
+        return seeds, seed_indices, duplicate_mask
 
     def forward(
         self,
@@ -116,7 +117,7 @@ class ContentDrivenSemanticSetAggregator(nn.Module):
         key_padding_mask: Optional[torch.Tensor] = None,
         return_details: bool = False,
     ):
-        units, seed_indices = self._content_seeds(tokens, key_padding_mask)
+        units, seed_indices, duplicate_mask = self._content_seeds(tokens, key_padding_mask)
         assignments = []
 
         for layer in self.layers:
@@ -135,6 +136,7 @@ class ContentDrivenSemanticSetAggregator(nn.Module):
             "assignment": assignments[-1],
             "layer_assignments": torch.stack(assignments, dim=1),
             "seed_indices": seed_indices,
+            "duplicate_unit_mask": duplicate_mask,
         }
 
 

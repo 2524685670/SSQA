@@ -1,0 +1,51 @@
+{
+  "config": {
+    "hidden_dim": 512,
+    "stages": 16,
+    "codebook_size": 256,
+    "bits_per_anchor": 128,
+    "seed": 20260922,
+    "packetization": "atomic",
+    "initialization": null,
+    "codebook_parameterization": "simvq_frozen_basis_v1",
+    "frozen_initial_stages": 0
+  },
+  "arguments": {
+    "encoder_checkpoint": "clip_semantic_unit_ckpt_clean_v3/best",
+    "rvq_checkpoint": "rvq_simvq_ckpt_clean_v3/best",
+    "output_dir": "global_anchor_ckpt_v3",
+    "stages": 16,
+    "init_from": null,
+    "tune_initial_stages": false,
+    "init_batches": 64,
+    "codebook_size": 256,
+    "epochs": 12,
+    "batch_size": 64,
+    "num_workers": 4,
+    "lr": 2e-05,
+    "max_train_pairs": null,
+    "max_validation_pairs": null,
+    "device": "cuda"
+  },
+  "provenance": {
+    "encoder_checkpoint": "/home/yuhualong/SSQA/clip_semantic_unit_ckpt_clean_v3/best/pytorch_model.bin",
+    "encoder_sha256": "6194dcc88182bc8656add99ced7fc807fdbe2bdebfe81b6768034f76bda3d4c8",
+    "rvq_checkpoint": "/home/yuhualong/SSQA/rvq_simvq_ckpt_clean_v3/best/pytorch_model.bin",
+    "rvq_sha256": "0dd7bd3f554454afde86506d176c10a1490856a34aee208fa001b63a86163444",
+    "train_split_sha256": "0f286e6d539c66e6c6990741eddaab6b8ee6658224de9b3abbe527e6bacc4857",
+    "validation_split_sha256": "2ec71fd7541eecbd3ebdd9261ef3b1895199ec4f78ad6ab59dbd7d2db9cd31eb",
+    "training_source_sha256": "58d6cfa3200d84c263d3e5317ba31ddf8a8cb734bbab701f581d73ce5037bd06",
+    "caption_preprocessing": "flickr30k_entities_markup_stripped_v1"
+  },
+  "environment": {
+    "python": "3.12.12",
+    "torch": "2.9.0+cu128",
+    "transformers": "5.2.0",
+    "numpy": "2.2.6",
+    "cuda": "12.8",
+    "cudnn": 91002,
+    "device_name": "NVIDIA GeForce RTX 4090",
+    "device_total_memory_gib": 23.53,
+    "cuda_visible_devices": "1"
+  }
+}

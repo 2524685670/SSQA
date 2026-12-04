@@ -71,16 +71,22 @@ class SemanticUnitEncoder(nn.Module):
         return self.clip_backbone.clip
 
     def text_padding_mask(self, attention_mask):
-        """Mask padding and, when feasible, CLIP BOS/EOS boundary tokens."""
+        """Mask padding and CLIP boundary tokens.
+
+        CLIP's text encoder is causal, so the BOS hidden state is identical for
+        every caption and carries no content; BOS is never used as an
+        aggregator token. EOS is dropped only when enough content tokens remain;
+        otherwise it is kept, and captions still short of ``num_units`` are
+        handled by the aggregator's seed-reuse rule.
+        """
         text_key_padding_mask = attention_mask == 0
         valid_counts = attention_mask.sum(dim=1)
+        needed = self.shared_aggregator.num_units
         for row in range(attention_mask.size(0)):
-            remaining = int(valid_counts[row].item())
-            if remaining - 1 >= self.shared_aggregator.num_units:
-                text_key_padding_mask[row, 0] = True
-                remaining -= 1
+            remaining = int(valid_counts[row].item()) - 1
+            text_key_padding_mask[row, 0] = True
             eos_index = int(valid_counts[row].item()) - 1
-            if remaining - 1 >= self.shared_aggregator.num_units:
+            if remaining - 1 >= needed and eos_index > 0:
                 text_key_padding_mask[row, eos_index] = True
         return text_key_padding_mask
 

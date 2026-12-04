@@ -1,0 +1,138 @@
+{
+  "model_version": "joint_state_conditioned_task_utility_v3",
+  "importance_checkpoint": "/home/yuhualong/SSQA/importance_ckpt_v3_clean/best/pytorch_model.bin",
+  "importance_checkpoint_sha256": "12cb92e37b65026827c62d5e3a8fc97737090027f16b24f8ff0225f25ecc997a",
+  "encoder_sha256": "6194dcc88182bc8656add99ced7fc807fdbe2bdebfe81b6768034f76bda3d4c8",
+  "rvq_sha256": "0dd7bd3f554454afde86506d176c10a1490856a34aee208fa001b63a86163444",
+  "test_split": "/619_public/Dataset/flickr30k/splits/flickr30k_custom_test_1k.txt",
+  "test_split_sha256": "c178eb0f4cfe44b0d30775c57dec6192127d21d092d889220146bb2d39bb2c10",
+  "requested_max_batches": 0,
+  "evaluated_batches": 125,
+  "evaluated_pair_rows": 5000,
+  "evaluated_image_groups": 1000,
+  "equal_budget_results": {
+    "budget_0.250/predicted": {
+      "utility": 15.099973258972168,
+      "image_to_text_top1": 0.9866,
+      "text_to_image_top1": 0.9658
+    },
+    "budget_0.250/uniform": {
+      "utility": 12.357322029113769,
+      "image_to_text_top1": 0.982,
+      "text_to_image_top1": 0.9496
+    },
+    "budget_0.250/attention": {
+      "utility": 12.367548458099366,
+      "image_to_text_top1": 0.9656,
+      "text_to_image_top1": 0.9314
+    },
+    "budget_0.250/random": {
+      "utility": 12.361189823150635,
+      "image_to_text_top1": 0.9796,
+      "text_to_image_top1": 0.9452
+    },
+    "budget_0.500/predicted": {
+      "utility": 14.971827224731445,
+      "image_to_text_top1": 0.9924,
+      "text_to_image_top1": 0.9758
+    },
+    "budget_0.500/uniform": {
+      "utility": 12.61664086151123,
+      "image_to_text_top1": 0.987,
+      "text_to_image_top1": 0.9602
+    },
+    "budget_0.500/attention": {
+      "utility": 12.34169815826416,
+      "image_to_text_top1": 0.9756,
+      "text_to_image_top1": 0.9406
+    },
+    "budget_0.500/random": {
+      "utility": 12.54827677154541,
+      "image_to_text_top1": 0.9838,
+      "text_to_image_top1": 0.9604
+    },
+    "budget_0.750/predicted": {
+      "utility": 14.227647537231446,
+      "image_to_text_top1": 0.9898,
+      "text_to_image_top1": 0.9754
+    },
+    "budget_0.750/uniform": {
+      "utility": 12.918650764465331,
+      "image_to_text_top1": 0.99,
+      "text_to_image_top1": 0.9622
+    },
+    "budget_0.750/attention": {
+      "utility": 12.604485328674317,
+      "image_to_text_top1": 0.987,
+      "text_to_image_top1": 0.9564
+    },
+    "budget_0.750/random": {
+      "utility": 12.852204483032226,
+      "image_to_text_top1": 0.9896,
+      "text_to_image_top1": 0.9634
+    }
+  },
+  "paired_batch_utility_advantage": {
+    "budget_0.250": {
+      "uniform": {
+        "mean_utility_delta": 2.7426512241363525,
+        "ci95_low": 2.6345136165618896,
+        "ci95_high": 2.8507888317108154,
+        "batch_win_rate": 1.0
+      },
+      "attention": {
+        "mean_utility_delta": 2.732424736022949,
+        "ci95_low": 2.632387638092041,
+        "ci95_high": 2.8324618339538574,
+        "batch_win_rate": 1.0
+      },
+      "random": {
+        "mean_utility_delta": 2.738783597946167,
+        "ci95_low": 2.6514298915863037,
+        "ci95_high": 2.8261373043060303,
+        "batch_win_rate": 1.0
+      }
+    },
+    "budget_0.500": {
+      "uniform": {
+        "mean_utility_delta": 2.3551864624023438,
+        "ci95_low": 2.258720636367798,
+        "ci95_high": 2.4516522884368896,
+        "batch_win_rate": 1.0
+      },
+      "attention": {
+        "mean_utility_delta": 2.630129098892212,
+        "ci95_low": 2.516732931137085,
+        "ci95_high": 2.743525266647339,
+        "batch_win_rate": 1.0
+      },
+      "random": {
+        "mean_utility_delta": 2.423550605773926,
+        "ci95_low": 2.3370323181152344,
+        "ci95_high": 2.510068893432617,
+        "batch_win_rate": 1.0
+      }
+    },
+    "budget_0.750": {
+      "uniform": {
+        "mean_utility_delta": 1.3089966773986816,
+        "ci95_low": 1.2502336502075195,
+        "ci95_high": 1.3677597045898438,
+        "batch_win_rate": 1.0
+      },
+      "attention": {
+        "mean_utility_delta": 1.6231621503829956,
+        "ci95_low": 1.5360029935836792,
+        "ci95_high": 1.710321307182312,
+        "batch_win_rate": 1.0
+      },
+      "random": {
+        "mean_utility_delta": 1.3754429817199707,
+        "ci95_low": 1.3157144784927368,
+        "ci95_high": 1.4351714849472046,
+        "batch_win_rate": 1.0
+      }
+    }
+  },
+  "batch_log": "/home/yuhualong/SSQA/artifacts/evaluations/importance/allocation_eval_v3_clean_batches.jsonl"
+}

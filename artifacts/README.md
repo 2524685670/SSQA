@@ -17,7 +17,15 @@
 | [calibration/provenance](calibration/provenance/) | 质量优先重选必须保留的原始来源 |
 | [history](history/) | 默认保留的旧 STOP 独有原始测量 |
 
-## 正式结果与校准来源
+## 当前干净数据实验（v3_clean）
+
+- [实验记录：完成度、性能与日志勘误](../docs/pipeline_v3_clean.md#实验记录2026-11-12)
+- [训练配置、结构化日志与标签清单](logs/pipeline_v3/structured/)
+- [主网格原始结果](transmission/protected_rate_sweep_v3_clean.json)和[完整性报告](transmission/protected_rate_sweep_v3_clean_report/report_info.json)：1002/1002，未启用 STOP 或重传。
+
+下方为清洗文本标记之前的历史结果，仅保留溯源，不作为当前性能依据。
+
+## 历史结果与校准来源
 
 | 条件 | 测试 | 校准来源 |
 |---|---|---|

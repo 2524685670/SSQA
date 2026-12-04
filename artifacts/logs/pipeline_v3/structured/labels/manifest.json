@@ -1,0 +1,1583 @@
+{
+  "format_version": 2,
+  "target_type": "joint_state_conditioned_next_stage_with_vectors_plus_full_unit_erasure",
+  "encoder_checkpoint": "/home/yuhualong/SSQA/clip_semantic_unit_ckpt_clean_v3/best/pytorch_model.bin",
+  "rvq_checkpoint": "/home/yuhualong/SSQA/rvq_simvq_ckpt_clean_v3/best/pytorch_model.bin",
+  "encoder_sha256": "6194dcc88182bc8656add99ced7fc807fdbe2bdebfe81b6768034f76bda3d4c8",
+  "rvq_sha256": "0dd7bd3f554454afde86506d176c10a1490856a34aee208fa001b63a86163444",
+  "split_file": "/619_public/Dataset/flickr30k/splits/flickr30k_custom_train.txt",
+  "split_sha256": "0f286e6d539c66e6c6990741eddaab6b8ee6658224de9b3abbe527e6bacc4857",
+  "caption_preprocessing": "flickr30k_entities_markup_stripped_v1",
+  "hidden_dim": 512,
+  "num_stages": 8,
+  "num_units": 8,
+  "states_per_sample": 2,
+  "samples": 100000,
+  "shuffle_by_image": true,
+  "shards": [
+    {
+      "path": "shard_00000.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00001.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00002.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00003.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00004.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00005.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00006.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00007.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00008.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00009.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00010.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00011.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00012.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00013.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00014.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00015.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00016.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00017.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00018.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00019.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00020.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00021.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00022.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00023.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00024.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00025.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00026.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00027.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00028.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00029.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00030.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00031.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00032.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00033.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00034.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00035.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00036.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00037.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00038.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00039.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00040.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00041.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00042.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00043.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00044.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00045.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00046.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00047.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00048.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00049.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00050.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00051.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00052.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00053.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00054.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00055.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00056.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00057.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00058.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00059.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00060.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00061.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00062.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00063.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00064.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00065.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00066.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00067.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00068.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00069.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00070.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00071.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00072.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00073.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00074.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00075.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00076.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00077.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00078.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00079.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00080.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00081.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00082.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00083.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00084.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00085.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00086.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00087.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00088.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00089.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00090.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00091.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00092.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00093.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00094.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00095.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00096.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00097.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00098.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00099.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00100.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00101.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00102.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00103.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00104.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00105.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00106.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00107.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00108.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00109.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00110.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00111.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00112.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00113.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00114.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00115.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00116.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00117.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00118.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00119.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00120.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00121.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00122.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00123.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00124.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00125.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00126.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00127.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00128.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00129.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00130.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00131.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00132.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00133.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00134.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00135.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00136.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00137.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00138.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00139.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00140.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00141.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00142.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00143.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00144.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00145.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00146.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00147.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00148.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00149.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00150.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00151.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00152.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00153.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00154.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00155.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00156.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00157.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00158.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00159.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00160.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00161.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00162.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00163.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00164.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00165.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00166.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00167.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00168.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00169.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00170.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00171.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00172.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00173.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00174.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00175.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00176.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00177.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00178.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00179.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00180.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00181.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00182.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00183.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00184.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00185.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00186.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00187.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00188.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00189.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00190.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00191.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00192.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00193.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00194.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00195.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00196.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00197.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00198.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00199.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00200.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00201.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00202.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00203.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00204.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00205.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00206.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00207.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00208.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00209.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00210.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00211.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00212.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00213.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00214.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00215.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00216.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00217.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00218.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00219.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00220.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00221.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00222.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00223.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00224.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00225.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00226.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00227.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00228.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00229.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00230.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00231.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00232.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00233.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00234.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00235.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00236.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00237.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00238.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00239.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00240.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00241.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00242.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00243.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00244.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00245.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00246.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00247.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00248.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00249.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00250.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00251.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00252.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00253.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00254.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00255.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00256.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00257.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00258.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00259.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00260.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00261.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00262.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00263.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00264.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00265.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00266.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00267.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00268.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00269.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00270.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00271.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00272.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00273.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00274.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00275.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00276.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00277.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00278.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00279.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00280.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00281.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00282.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00283.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00284.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00285.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00286.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00287.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00288.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00289.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00290.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00291.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00292.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00293.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00294.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00295.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00296.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00297.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00298.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00299.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00300.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00301.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00302.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00303.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00304.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00305.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00306.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00307.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00308.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00309.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00310.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00311.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00312.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00313.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00314.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00315.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00316.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00317.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00318.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00319.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00320.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00321.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00322.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00323.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00324.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00325.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00326.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00327.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00328.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00329.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00330.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00331.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00332.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00333.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00334.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00335.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00336.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00337.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00338.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00339.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00340.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00341.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00342.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00343.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00344.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00345.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00346.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00347.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00348.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00349.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00350.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00351.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00352.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00353.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00354.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00355.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00356.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00357.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00358.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00359.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00360.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00361.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00362.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00363.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00364.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00365.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00366.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00367.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00368.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00369.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00370.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00371.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00372.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00373.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00374.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00375.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00376.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00377.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00378.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00379.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00380.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00381.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00382.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00383.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00384.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00385.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00386.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00387.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00388.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00389.pt",
+      "samples": 512
+    },
+    {
+      "path": "shard_00390.pt",
+      "samples": 320
+    }
+  ]
+}

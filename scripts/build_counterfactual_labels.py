@@ -24,7 +24,7 @@ from torch.utils.data import DataLoader
 from tqdm import tqdm
 
 from configs.quant_config import QuantTrainConfig
-from data.flickr30k import Flickr30KDataset
+from data.flickr30k import CAPTION_PREPROCESSING, Flickr30KDataset
 from modules.counterfactual_importance import gather_next_stage_vectors
 from modules.rvq_simvq import RVQSimVQ
 from scripts.train_rvq_simvq import build_frozen_semantic_system, resolve_checkpoint_path
@@ -209,6 +209,7 @@ def main() -> None:
         "rvq_sha256": file_fingerprint(rvq_path),
         "split_file": str(Path(args.split_file).resolve()),
         "split_sha256": file_fingerprint(args.split_file),
+        "caption_preprocessing": CAPTION_PREPROCESSING,
         "hidden_dim": encoder.proj_dim,
         "num_stages": quantizer.num_stages,
         "num_units": int(encoder_config["num_units"]),

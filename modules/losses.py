@@ -43,7 +43,19 @@ def multi_positive_contrastive_loss(
     )
 
 
-def unit_covariance_loss(units: torch.Tensor) -> torch.Tensor:
+def _masked_sample_mean(values: torch.Tensor, sample_mask: torch.Tensor | None) -> torch.Tensor:
+    """Mean over samples; ``sample_mask`` False rows are excluded."""
+    if sample_mask is None:
+        return values.mean()
+    keep = sample_mask.to(device=values.device, dtype=torch.bool)
+    if not bool(keep.any()):
+        return values.sum() * 0.0
+    return values[keep].mean()
+
+
+def unit_covariance_loss(
+    units: torch.Tensor, sample_mask: torch.Tensor | None = None
+) -> torch.Tensor:
     """Penalize squared cross-unit cosine covariance."""
     if units.dim() != 3:
         raise ValueError("units must be [batch, units, hidden_dim]")
@@ -51,21 +63,27 @@ def unit_covariance_loss(units: torch.Tensor) -> torch.Tensor:
     covariance = torch.bmm(normalized, normalized.transpose(1, 2))
     num_units = covariance.size(-1)
     off_diagonal = ~torch.eye(num_units, dtype=torch.bool, device=units.device)
-    return covariance[:, off_diagonal].pow(2).mean()
+    return _masked_sample_mean(covariance[:, off_diagonal].pow(2).mean(dim=-1), sample_mask)
 
 
-def diversity_loss(units: torch.Tensor, cosine_margin: float = 0.2) -> torch.Tensor:
+def diversity_loss(
+    units: torch.Tensor,
+    cosine_margin: float = 0.2,
+    sample_mask: torch.Tensor | None = None,
+) -> torch.Tensor:
     normalized = l2norm(units, dim=-1)
     num_units = normalized.size(1)
     similarity = torch.bmm(normalized, normalized.transpose(1, 2))
     off_diagonal = ~torch.eye(num_units, dtype=torch.bool, device=units.device)
     redundant_similarity = similarity[:, off_diagonal].abs()
-    return F.relu(redundant_similarity - cosine_margin).pow(2).mean()
+    per_sample = F.relu(redundant_similarity - cosine_margin).pow(2).mean(dim=-1)
+    return _masked_sample_mean(per_sample, sample_mask)
 
 
 def assignment_regularization(
     assignment: torch.Tensor,
     key_padding_mask: torch.Tensor | None = None,
+    sample_mask: torch.Tensor | None = None,
 ) -> Dict[str, torch.Tensor]:
     if assignment.dim() != 4:
         raise ValueError("assignment must be [batch, heads, units, tokens]")
@@ -86,7 +104,12 @@ def assignment_regularization(
     valid_token_count = valid.sum(dim=-1).clamp_min(1.0)
     unit_mass = (assignment * valid).sum(dim=-1) / valid_token_count
     relative_unit_mass = unit_mass * assignment.size(-2)
-    balance = (relative_unit_mass - 1.0).pow(2).mean()
+    # Each term is reduced per sample first, so samples whose units contain
+    # short-text duplicates can be excluded (duplicates split token mass and
+    # inflate entropy/overlap by construction).
+    balance = _masked_sample_mean(
+        (relative_unit_mass - 1.0).pow(2).mean(dim=(1, 2)), sample_mask
+    )
 
     token_entropy = -(
         assignment.clamp_min(1e-8) * assignment.clamp_min(1e-8).log()
@@ -97,7 +120,7 @@ def assignment_regularization(
     entropy_per_sample = entropy_per_sample / valid_per_head.sum(
         dim=(1, 2)
     ).clamp_min(1.0)
-    sharpness = entropy_per_sample.mean()
+    sharpness = _masked_sample_mean(entropy_per_sample, sample_mask)
 
     normalized_assignment = assignment / assignment.norm(
         dim=-1, keepdim=True
@@ -108,7 +131,9 @@ def assignment_regularization(
         dtype=torch.bool,
         device=assignment.device,
     )
-    overlap = overlap[..., off_diagonal].pow(2).mean()
+    overlap = _masked_sample_mean(
+        overlap[..., off_diagonal].pow(2).mean(dim=(1, 2)), sample_mask
+    )
 
     mean_unit_mass = unit_mass.mean(dim=1)
     relative_mean_unit_mass = mean_unit_mass * assignment.size(-2)
@@ -120,16 +145,17 @@ def assignment_regularization(
         "balance": balance,
         "sharpness": sharpness,
         "overlap": overlap,
-        "unit_mass_cv": unit_mass_cv.mean(),
-        "min_relative_unit_mass": relative_mean_unit_mass.min(
-            dim=-1
-        ).values.mean(),
-        "max_relative_unit_mass": relative_mean_unit_mass.max(
-            dim=-1
-        ).values.mean(),
-        "near_inactive_unit_fraction": (relative_mean_unit_mass < 0.1).to(
-            assignment.dtype
-        ).mean(),
+        "unit_mass_cv": _masked_sample_mean(unit_mass_cv, sample_mask),
+        "min_relative_unit_mass": _masked_sample_mean(
+            relative_mean_unit_mass.min(dim=-1).values, sample_mask
+        ),
+        "max_relative_unit_mass": _masked_sample_mean(
+            relative_mean_unit_mass.max(dim=-1).values, sample_mask
+        ),
+        "near_inactive_unit_fraction": _masked_sample_mean(
+            (relative_mean_unit_mass < 0.1).to(assignment.dtype).mean(dim=-1),
+            sample_mask,
+        ),
     }
 
 

@@ -1,0 +1,14 @@
+{"event": "start", "images": 1000, "captions": 5000, "ratios": [0.25, 0.5, 0.75], "policies": ["predicted", "uniform", "attention", "random"]}
+{"event": "completed", "key": "budget_0.250/predicted", "metrics": {"i2t_R@1": 71.1, "t2i_R@1": 54.56, "i2t_R@5": 92.1, "t2i_R@5": 83.6, "i2t_R@10": 96.6, "t2i_R@10": 91.24, "rsum": 489.2}}
+{"event": "completed", "key": "budget_0.250/uniform", "metrics": {"i2t_R@1": 61.3, "t2i_R@1": 47.14, "i2t_R@5": 86.8, "t2i_R@5": 78.76, "i2t_R@10": 93.2, "t2i_R@10": 87.5, "rsum": 454.7}}
+{"event": "completed", "key": "budget_0.250/attention", "metrics": {"i2t_R@1": 50.4, "t2i_R@1": 38.52, "i2t_R@5": 80.6, "t2i_R@5": 70.86, "i2t_R@10": 88.9, "t2i_R@10": 81.58, "rsum": 410.86}}
+{"event": "completed", "key": "budget_0.250/random", "metrics": {"i2t_R@1": 56.2, "t2i_R@1": 44.66, "i2t_R@5": 85.2, "t2i_R@5": 75.44, "i2t_R@10": 92.1, "t2i_R@10": 85.56, "rsum": 439.15999999999997}}
+{"event": "completed", "key": "budget_0.500/predicted", "metrics": {"i2t_R@1": 77.3, "t2i_R@1": 60.88, "i2t_R@5": 93.4, "t2i_R@5": 86.66, "i2t_R@10": 97.4, "t2i_R@10": 92.88, "rsum": 508.52}}
+{"event": "completed", "key": "budget_0.500/uniform", "metrics": {"i2t_R@1": 68.4, "t2i_R@1": 54.88, "i2t_R@5": 90.9, "t2i_R@5": 82.82, "i2t_R@10": 95.4, "t2i_R@10": 89.7, "rsum": 482.1}}
+{"event": "completed", "key": "budget_0.500/attention", "metrics": {"i2t_R@1": 57.0, "t2i_R@1": 45.82, "i2t_R@5": 85.8, "t2i_R@5": 76.7, "i2t_R@10": 92.2, "t2i_R@10": 85.94, "rsum": 443.46}}
+{"event": "completed", "key": "budget_0.500/random", "metrics": {"i2t_R@1": 67.3, "t2i_R@1": 53.36, "i2t_R@5": 90.3, "t2i_R@5": 82.38, "i2t_R@10": 94.7, "t2i_R@10": 89.4, "rsum": 477.44}}
+{"event": "completed", "key": "budget_0.750/predicted", "metrics": {"i2t_R@1": 77.0, "t2i_R@1": 61.32, "i2t_R@5": 94.7, "t2i_R@5": 86.64, "i2t_R@10": 96.9, "t2i_R@10": 92.68, "rsum": 509.24}}
+{"event": "completed", "key": "budget_0.750/uniform", "metrics": {"i2t_R@1": 71.4, "t2i_R@1": 57.74, "i2t_R@5": 92.4, "t2i_R@5": 84.18, "i2t_R@10": 96.3, "t2i_R@10": 91.02, "rsum": 493.04}}
+{"event": "completed", "key": "budget_0.750/attention", "metrics": {"i2t_R@1": 66.3, "t2i_R@1": 52.9, "i2t_R@5": 89.6, "t2i_R@5": 81.64, "i2t_R@10": 94.5, "t2i_R@10": 89.6, "rsum": 474.53999999999996}}
+{"event": "completed", "key": "budget_0.750/random", "metrics": {"i2t_R@1": 69.2, "t2i_R@1": 57.0, "i2t_R@5": 91.5, "t2i_R@5": 84.18, "i2t_R@10": 96.3, "t2i_R@10": 90.66, "rsum": 488.84000000000003}}
+{"event": "complete", "output": "/home/yuhualong/SSQA/artifacts/evaluations/importance/full_pool_retrieval_v3_clean.json"}

@@ -25,7 +25,7 @@ from modules.counterfactual_importance import (
     masked_huber_loss,
     ranking_metrics,
 )
-from utils.common import set_seed
+from utils.common import environment_info, set_seed
 
 
 class StateLabelDataset(Dataset):
@@ -358,6 +358,10 @@ def main() -> None:
     root.mkdir(parents=True, exist_ok=True)
     history, best_score, best_epoch, stale = [], -float("inf"), 0, 0
     log.write_text(json.dumps({"event": "start", "train": len(train_indices), "validation": len(validation_indices), "config": cfg.__dict__}) + "\n", encoding="utf-8")
+    (root / "run_config.json").write_text(
+        json.dumps({"config": cfg.__dict__, "environment": environment_info()}, indent=2),
+        encoding="utf-8",
+    )
 
     for epoch in range(1, cfg.epochs + 1):
         train_sampler = ShardAwareSubsetSampler(

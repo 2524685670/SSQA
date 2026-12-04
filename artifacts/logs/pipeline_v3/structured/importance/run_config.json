@@ -1,0 +1,41 @@
+{
+  "config": {
+    "labels_dir": "importance_labels_v3_clean",
+    "output_dir": "importance_ckpt_v3_clean",
+    "seed": 42,
+    "batch_size": 64,
+    "num_workers": 4,
+    "epochs": 16,
+    "model_dim": 128,
+    "num_heads": 4,
+    "num_layers": 2,
+    "dropout": 0.2,
+    "lr": 0.0001,
+    "weight_decay": 0.0005,
+    "grad_clip_norm": 1.0,
+    "huber_delta": 0.5,
+    "teacher_temperature": 0.5,
+    "ranking_min_delta": 0.05,
+    "lambda_stage_listwise": 1.0,
+    "lambda_stage_top1": 0.5,
+    "lambda_stage_ranking": 0.5,
+    "lambda_stage_regression": 0.1,
+    "lambda_stage_sign": 0.25,
+    "lambda_drop": 0.35,
+    "early_stopping_patience": 3,
+    "early_stopping_min_delta": 0.002,
+    "validation_fraction": 0.1,
+    "device": "cuda"
+  },
+  "environment": {
+    "python": "3.12.12",
+    "torch": "2.9.0+cu128",
+    "transformers": "5.2.0",
+    "numpy": "2.2.6",
+    "cuda": "12.8",
+    "cudnn": 91002,
+    "device_name": "NVIDIA GeForce RTX 4090",
+    "device_total_memory_gib": 23.53,
+    "cuda_visible_devices": "1"
+  }
+}
